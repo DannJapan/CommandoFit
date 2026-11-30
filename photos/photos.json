@@ -1,0 +1,23 @@
+[
+  {"file": "red-night.jpg", "use": "hero", "pos": "40% 35%", "credit": "Photo: 1st Lt. Robert Kunzig / U.S. Navy (public domain)"},
+  {"file": "arctic-boat.jpg", "use": "hero", "pos": "50% 55%", "credit": "Photo: PO Phot Si Ethell / MOD © Crown copyright (OGL)"},
+  {"file": "breach.jpg", "use": "hero", "pos": "65% 30%", "credit": "Photo: Sgt. Brandon Julson / U.S. Army (public domain)"},
+  {"file": "five.jpg", "use": "hero", "pos": "50% 60%", "credit": "Photo: LPhot James Clarke / MOD © Crown copyright (OGL)"},
+  {"file": "flash.jpg", "use": "hero", "pos": "40% 40%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "sand-smoke.jpg", "use": "hero", "pos": "50% 45%", "credit": "Photo: PO(Phot) Sean Clee / MOD © Crown copyright (OGL)"},
+  {"file": "aim.jpg", "use": "hero", "pos": "70% 30%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "drone.jpg", "use": "hero", "pos": "60% 40%", "credit": "Photo: PO Phot Si Ethell / MOD © Crown copyright (OGL)"},
+  {"file": "nvg-aim.jpg", "use": "hero", "pos": "45% 30%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "patrol.jpg", "use": "hero", "pos": "30% 25%", "credit": "Photo: UK MOD © Crown copyright (OGL)"},
+  {"file": "fast-rope.jpg", "use": "hero", "pos": "50% 35%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "zip.jpg", "use": "hero", "pos": "50% 55%", "credit": "Photo: L(Phot) Barry Wheeler / MOD © Crown copyright (OGL)"},
+  {"file": "aim-outdoor.jpg", "use": "hero", "pos": "50% 25%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "aim-flash.jpg", "use": "hero", "pos": "35% 35%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "l403a1.jpg", "use": "rank", "pos": "50% 14%", "credit": "Photo: LPhot Stainer-Hutchins / MOD © Crown copyright (OGL)"},
+  {"file": "nvg-portrait.jpg", "use": "promo", "pos": "50% 20%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "rope-crossing.jpg", "use": "bench", "pos": "60% 45%", "credit": "Photo: L(Phot) Barry Wheeler / MOD © Crown copyright (OGL)"},
+  {"file": "corridor.jpg", "use": "report", "pos": "55% 35%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "window.jpg", "use": "progress", "pos": "35% 30%", "credit": "Photo: LPhot Daniel Shepherd / MOD © Crown copyright (OGL)"},
+  {"file": "silhouettes.jpg", "use": "run", "hero": true, "pos": "50% 60%", "credit": "Photo: PO(Phot) Sean Clee / MOD © Crown copyright (OGL)"},
+  {"file": "swim.jpg", "use": "swim", "hero": true, "pos": "60% 50%", "credit": "Photo: Staff Sgt. Leon Branchaud (public domain)"}
+]
