@@ -309,6 +309,56 @@ section{margin:22px 0}
 .aostats div{border:1px solid var(--line);padding:6px 8px}.aostats span{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.aostats b{font-family:var(--head)}
 .verdict{font-family:var(--head);font-size:18px;margin:8px 0 2px}.verdict.gold{color:#f5c542}.verdict.silver{color:#dfe6ea}.verdict.bronze{color:#cd8b4f}.verdict.missed{color:#f1a99c}
 .brief h2.red{color:#e33;letter-spacing:.1em}
+/* mission log: Frostline cold-blue HUD */
+.mlog{margin:0 -16px;padding:14px 16px 24px;background:#03090c linear-gradient(rgba(140,220,235,.05) 1px,transparent 1px) 0 0/100% 28px;border-top:1px solid #12313a;font-family:Rajdhani,var(--head);color:#e8f6f9}
+.mlog .eyebrow{color:var(--amber);font-size:11px;letter-spacing:.16em}
+.mlrhead{display:inline-block;background:#f2f6f8;color:#05090c;font:700 17px/1 Rajdhani,var(--head);letter-spacing:.08em;padding:5px 10px 3px;margin:8px 0 6px}
+.mlname{font:700 30px/1.05 Rajdhani,var(--head);letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px;color:#fff}
+.mltask{font:600 14px/1.4 Rajdhani,var(--head);letter-spacing:.06em;color:#cfe3e8}.mltask b{color:#fff}
+.mlwarn{margin-top:8px;font-size:13px;color:#8fdcea}
+.mlseg{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0;border:1px solid rgba(111,211,230,.4)}
+.mlseg button{background:none;border:0;color:#7fa9b3;font:700 14px Rajdhani,var(--head);letter-spacing:.18em;padding:10px 0}
+.mlseg button.on{background:rgba(111,211,230,.16);color:#e8f6f9}
+.mlsec{margin-top:18px}
+.mlh{display:flex;align-items:center;gap:8px;font:700 13px Rajdhani,var(--head);letter-spacing:.2em;color:#8fdcea;border-bottom:1px solid rgba(111,211,230,.3);padding-bottom:5px;margin-bottom:8px}
+.mlh span{background:#8fdcea;color:#03090c;padding:1px 5px 0;font-size:12px}
+.mlli{display:flex;align-items:center;gap:10px;padding:7px 0;font:600 15px/1.3 Rajdhani,var(--head);letter-spacing:.03em;color:#cfe3e8}
+.mlli.on span{color:#6f8f96;text-decoration:line-through}
+.mlli.auto{color:#8fdcea;padding:4px 0 10px}
+.mlck{flex:0 0 26px;width:26px;height:26px;border:2px solid rgba(220,240,246,.75);background:rgba(4,14,18,.85);color:#03090c;font:700 16px/1 var(--head);padding:0;display:flex;align-items:center;justify-content:center}
+.mlck.on{background:#6fd3e6;border-color:#6fd3e6}
+.mlspd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mlspd label{display:flex;flex-direction:column;border:1px solid rgba(111,211,230,.35);background:rgba(4,14,18,.85);padding:8px 10px;margin:0}
+.mlspd span{font:700 11px Rajdhani,var(--head);letter-spacing:.18em;color:#8fdcea}
+.mlspd b,.mlspd input{font:700 30px/1.1 Rajdhani,var(--head);color:var(--amber);font-variant-numeric:tabular-nums}
+.mlspd input{background:none;border:0;border-bottom:1px dashed rgba(242,182,50,.5);padding:0;width:100%;height:auto;border-radius:0}
+.mlspd input:focus{outline:none;border-bottom-color:var(--amber)}
+.mlspd em{font-style:normal;font-size:12px;color:#9cc3dd;letter-spacing:.04em}
+.mlwhy{margin-top:8px;font:600 14px/1.35 Rajdhani,var(--head);color:#e8f6f9}
+.mlog .hint{color:#7fa9b3}
+.mltab{border:1px solid rgba(111,211,230,.3)}
+.mlrow{display:grid;grid-template-columns:30px 20px 1fr;align-items:center;gap:8px;padding:6px 8px;border-top:1px solid rgba(111,211,230,.15)}
+.mltab.tm .mlrow{grid-template-columns:30px 18px 1fr 52px 52px}
+.mlrow.hd{border-top:0;font:700 10px Rajdhani,var(--head);letter-spacing:.16em;color:#7fa9b3;padding:5px 8px}
+.mlrow.on{background:rgba(111,211,230,.08)}.mlrow.on .mlat b{color:#6f8f96}
+.mln{font:700 15px Rajdhani,var(--head);color:#8fdcea}
+.mlat b{display:block;font:700 18px/1.1 Rajdhani,var(--head);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.mlat em{font-style:normal;font-size:12px;color:#9cc3dd;font-variant-numeric:tabular-nums}
+.mlrow input{width:100%;height:34px;background:rgba(4,14,18,.9);border:1px solid rgba(111,211,230,.35);color:var(--amber);font:700 15px Rajdhani,var(--head);text-align:center;padding:0;border-radius:0}
+.mlcd{font:700 10px Rajdhani,var(--head);letter-spacing:.14em;color:#7fa9b3;text-align:center}
+.mlpaste{border:1px solid rgba(111,211,230,.35);padding:10px;margin-bottom:12px}
+.mlpaste summary,.mlsum{font:700 13px Rajdhani,var(--head);letter-spacing:.16em;color:#8fdcea;cursor:pointer}
+.mlog .form label{color:#9cc3dd;font-family:Rajdhani,var(--head);font-weight:600;letter-spacing:.04em}
+.mlog .form input,.mlog .form textarea,.mlog .datef{background:rgba(4,14,18,.9);border-color:rgba(111,211,230,.35);border-radius:0;color:#e8f6f9}
+.mlog .form input:focus,.mlog .form textarea:focus{border-color:#6fd3e6}
+.mlog .form input::placeholder{color:#5f8a94}
+.mlreps{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.mlreps span{flex:1;font:700 12px Rajdhani,var(--head);letter-spacing:.18em;color:#8fdcea}
+.mlreps b{font:700 24px Rajdhani,var(--head);min-width:70px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
+.mlreps button{width:40px;height:40px;background:rgba(4,14,18,.9);border:1px solid rgba(111,211,230,.5);color:#e8f6f9;font:700 22px var(--head)}
+.mlgo{display:block;width:100%;height:54px;background:#f2f6f8;color:#05090c;border:0;font:700 18px Rajdhani,var(--head);letter-spacing:.16em;margin-top:6px}
+.mlgo:active{background:#8fdcea}
+.cbtns{display:flex;gap:6px;flex:0 0 auto}
 .pri{font-family:var(--head);font-size:10px;letter-spacing:.14em;color:#ff6b6b;border:1px solid #ff6b6b;padding:1px 5px;margin-right:4px}
 .gm.gold{color:#f5c542}.gm.silver{color:#dfe6ea}.gm.bronze{color:#cd8b4f}
 details.mlog summary{cursor:pointer;list-style:none}
@@ -642,7 +692,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v47-local';
+const APP_VERSION = 'cf-v49-local';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -861,7 +911,7 @@ function render(){
   $('#phase').textContent = B.phase; $('#phase').className = 'badge ' + B.phase;
   updateSync();
   if (!fresh() && connected() && Date.now() - (render.lastStale || 0) > 15000) { render.lastStale = Date.now(); setTimeout(refreshBoot, 0); }
-  const fn = { more: vMore, rank: () => { progTab = 'rank'; return vProgress(); }, home: vHome, session: vSession, run: vRun, swim: vSwim, daily: vDaily, event: vEvent, bench: vBench, settings: vSettings, rank: vRank, schedule: vSchedule, inbody: vInBody, report: vReport, progress: vProgress, plans: vPlans, history: vHistory, ops: vOps }[route] || vHome;
+  const fn = { more: vMore, rank: () => { progTab = 'rank'; return vProgress(); }, home: vHome, session: vSession, run: vRun, swim: vSwim, daily: vDaily, event: vEvent, bench: vBench, settings: vSettings, rank: vRank, schedule: vSchedule, inbody: vInBody, report: vReport, progress: vProgress, plans: vPlans, history: vHistory, ops: vOps, mlog: vMlog }[route] || vHome;
   v.innerHTML = fn();
   tabbar();
   if (route === 'ops' && opsTab === 'map') { const keep = $('#aoMap') && aoView.placed ? Object.assign({}, aoView) : null; aoMount(); if (keep) { aoView = keep; aoApply(); } aoView.placed = true; } else aoView.placed = false;
@@ -949,14 +999,16 @@ function campaignState(){
   weeks.forEach((mon, w) => {
     const sun = addDaysStr(mon, 6);
     let pool = h.runs.filter(r => r.date >= mon && r.date <= sun && isRun(r)).sort(byDate);
-    const take = (pred, pick) => { const cand = pool.filter(pred); if (!cand.length) return null; const r = pick ? pick(cand) : cand[0]; pool = pool.filter(x => x !== r); return r; };
+    const take = (pred, pick, id) => { const cand = pool.filter(r => (!r.mission || r.mission === id) && pred(r)); if (!cand.length) return null; const r = pick ? pick(cand) : cand[0]; pool = pool.filter(x => x !== r); return r; };
     const assign = (m, from) => {
-      if (m.kind === 'intervals') m.run = take(r => r.date >= from && /interval|tempo/i.test(r.type || ''));
+      const own = take(r => r.mission === m.id && r.date >= from, null, m.id);
+      if (own) m.run = own;
+      else if (m.kind === 'intervals') m.run = take(r => r.date >= from && /interval|tempo/i.test(r.type || ''), null, m.id);
       else if (m.kind === 'long') {
-        m.run = take(r => r.date >= from && num(r.s) >= m.min * 48, cand => cand.reduce((a, b) => num(b.s) > num(a.s) ? b : a));
+        m.run = take(r => r.date >= from && num(r.s) >= m.min * 48, cand => cand.reduce((a, b) => num(b.s) > num(a.s) ? b : a), m.id);
         if (!m.run) m.live = h.events.find(e => e.status === 'done' && e.type === 'Airsoft' && e.date >= mon && e.date >= from && e.date <= sun && (num(e.duration_h) || 0) >= 3) || null;
       } else if (m.kind === 'test') m.bench = h.benches.find(b => b.test === 'Bleep test' && b.date >= addDaysStr(mon, -7) && b.date >= from && b.date <= sun) || null;
-      else m.run = take(r => r.date >= from);
+      else m.run = take(r => r.date >= from, null, m.id);
       m.done = !!(m.run || m.live || m.bench); m.doneDate = m.run ? m.run.date : m.live ? m.live.date : m.bench ? m.bench.date : null;
     };
     const wm = ms.filter(m => m.week === w), sortK = l => l.slice().sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
@@ -984,10 +1036,249 @@ function gradeOf(m){
   const s = num(m.run.s) || 0, z = num(m.run.z2p), full = s >= m.min * 57;
   if (m.kind === 'easy') return full ? (z !== '' && z >= 80 ? 'above' : 'met') : 'below';
   if (m.kind === 'long') return full && z !== '' && z >= 80 ? 'above' : 'met';
-  if (m.kind === 'intervals') return /\[all reps\]/i.test(m.run.notes || '') && /\[even\]/i.test(m.run.notes || '') ? 'above' : 'met';
+  if (m.kind === 'intervals') { const o = mlReps(m.run); if (o && o.of) return o.n >= o.of && o.even ? 'above' : 'met';
+    const pp = mlPast(m.run); if (pp && pp.all && pp.even) return 'above';
+    return /\[all reps\]/i.test(m.run.notes || '') && /\[even\]/i.test(m.run.notes || '') ? 'above' : 'met'; }
   return 'met';
 }
 const GRADE = { above: ['★', 'Above the standard', 'gold'], met: ['●', 'Met the standard', 'silver'], below: ['◐', 'Completed, below standard', 'bronze'] };
+/* ---------- Mission log: per-mission prep, speeds, switch chart and debrief ---------- */
+let mlId = null, ML = store.get('cf_mlog', null);
+const mlKeep = () => store.set('cf_mlog', ML);
+const r1 = v => Math.round(v * 10) / 10, r05 = v => Math.round(v * 2) / 2;
+const kmh = v => (Math.round(v * 10) / 10).toFixed(1);
+function mlSpec(m){
+  const d = m.detail || '', s = { kind: m.kind }; let x;
+  if (m.kind === 'intervals' && (x = d.match(/(\d+)\s*×\s*(\d+)\s*m\b.*?walk\s*(\d+)\s*m/i))) Object.assign(s, { mode: 'reps', of: +x[1], w: x[2] / 1000, r: x[3] / 1000, sharp: /quick/i.test(d) });
+  else if (m.kind === 'intervals' && (x = d.match(/(\d+)\s*×\s*(\d+)\s*min/i))) Object.assign(s, { mode: 'shuttle', of: +x[1], secs: x[2] * 60 });
+  else if (m.kind === 'strides') { x = d.match(/(\d+)\s*min.*?(\d+)\s*×\s*(\d+)\s*s/i); Object.assign(s, { mode: 'strides', easy: x ? +x[1] : 20, of: x ? +x[2] : 6, secs: x ? +x[3] : 20 }); }
+  else s.mode = 'steady';
+  return s;
+}
+function mlReps(r){ try { return r && r.reps ? JSON.parse(r.reps) : null; } catch (e) { return null; } }
+// what an earlier interval run tells us: work distance, speeds, all reps, even
+function mlPast(r){
+  const o = mlReps(r);
+  if (o && o.ws && o.ws.length) return { date: r.date, w: o.w, ws: o.ws[0], rs: (o.rs || [])[0], all: o.n >= o.of, even: !!o.even, n: o.n, of: o.of, effort: num(r.effort) };
+  if (!/interval/i.test(r.type || '') || r.surface !== 'Treadmill') return null;
+  const t = r.notes || '', sp = t.match(/(\d{1,2}(?:\.\d)?)\s*km\/h\s*work/i), d = t.match(/(\d+)\s*[×x]\s*(\d{3,4})\s*m/i), rs = t.match(/walk at\s*(\d(?:\.\d)?)/i);
+  if (!sp || !d) return null;
+  const all = /\[all reps\]|done in full/i.test(t);
+  return { date: r.date, w: d[2] / 1000, ws: +sp[1], rs: rs ? +rs[1] : null, all, even: all || /\[even\]/i.test(t), n: all ? +d[1] : null, of: +d[1], effort: num(r.effort) };
+}
+function mlEasySpeed(){
+  const rs = HX().runs.filter(r => /zone 2|easy|long/i.test(r.type || '') && num(r.pace) > 0).sort(byDate).slice(-3);
+  if (!rs.length) { const lv = window.LOCAL ? (store.get('local_cfg', {}) || {}).run : ''; return { new: 7, some: 7.5 }[lv] || 8; }
+  const v = rs.map(r => 3600 / r.pace).sort((a, b) => a - b); return r1(v[Math.floor(v.length / 2)]);
+}
+function mlRec(m, sp, own){
+  const runs = HX().runs.filter(r => r !== own && r.mission !== m.id).sort(byDate), easy = mlEasySpeed();
+  const z2top = (runs.slice().reverse().find(r => /\d+\s*[-–]\s*\d+/.test(r.z2r || '')) || {}).z2r;
+  const top = z2top ? z2top.split(/[-–]/)[1].trim() : '';
+  if (sp.mode === 'steady' || sp.mode === 'strides') {
+    const tm = runs.filter(r => r.surface === 'Treadmill' && /zone 2|easy|long/i.test(r.type || '') && num(r.pace) > 0).pop();
+    let v = easy, why = 'From your recent easy-run pace.';
+    if (tm) { v = r1(3600 / tm.pace); const z = num(tm.z2p);
+      if (z !== '' && z < 60) { v = r1(v - 0.4); why = `Last treadmill run was ${z}% zone 2. Ease off a touch.`; }
+      else if (z !== '' && z < 80) { v = r1(v - 0.2); why = `Last treadmill run was ${z}% zone 2. Slightly slower.`; }
+      else why = z !== '' ? `Last treadmill run held ${z}% zone 2. Same again.` : 'Same as your last treadmill run.'; }
+    const fast = mlPastList(runs).filter(p => p.w <= 0.4).pop();
+    return { sp: v, why, top, pick: Math.min(14, r05((fast ? fast.ws : easy * 1.55) - 0.5)) };
+  }
+  if (sp.mode === 'shuttle') return { top };
+  const past = mlPastList(runs), same = past.filter(p => Math.abs(p.w - sp.w) < 0.01).pop(), other = past[past.length - 1];
+  const cap = sp.w <= 0.4 ? 15 : 14.5;
+  let ws, why, step = 0;
+  if (sp.sharp && past.filter(p => p.w <= 0.4).length) { ws = past.filter(p => p.w <= 0.4).pop().ws; why = 'Quick but comfortable: your last 400 m speed, no step-up.'; }
+  else if (same) {
+    ws = same.ws;
+    if (same.all && same.even && !(same.effort >= 9)) { step = 0.5; why = `Last time: every rep at ${kmh(same.ws)}, even pace. Step up 0.5.`; }
+    else if (same.n !== null && same.n < Math.ceil(same.of * 0.75)) { step = -0.5; why = `Last time: ${same.n} of ${same.of} reps. Drop 0.5 and finish them all.`; }
+    else why = `Hold ${kmh(same.ws)} until every rep is done at an even pace.`;
+  } else if (other) { ws = other.ws + (sp.w > other.w ? -0.5 : 0.5); why = `Your ${Math.round(other.w * 1000)} m speed (${kmh(other.ws)}) ${sp.w > other.w ? 'minus' : 'plus'} 0.5 for ${Math.round(sp.w * 1000)} m bounds.`; }
+  else { ws = r05(easy * (sp.w <= 0.4 ? 1.55 : 1.5)); why = 'First session: worked out from your easy-run pace.'; }
+  ws = Math.max(8, Math.min(cap, ws + step));
+  const rs = (same && same.rs) || (other && other.rs) || 5.5;
+  return { ws, rs, why, step, top, easy };
+}
+function mlPastList(runs){ return runs.map(mlPast).filter(Boolean); }
+function mlMission(id){ const S = campaignState(); return S.ms.find(x => x.id === id) || null; }
+function mlOpen(id){ mlId = id; shots = []; go('mlog'); }
+function mlInit(m, sp, R){
+  if (ML && ML.id === m.id) return ML;
+  const n = sp.of || 0;
+  ML = { id: m.id, sf: m.kind === 'long' || sp.mode === 'shuttle' ? 'Road' : 'Treadmill', prep: {}, tick: [], f: {},
+    W: R.ws || '', Rr: R.rs || '', ws: Array(n).fill(R.ws || ''), rs: Array(n).fill(R.rs || ''), n: null, even: false, sp: R.sp || '', wu: '' };
+  mlKeep(); return ML;
+}
+// main-set plan from the speeds: [{up, down, tUp, tDown}] in km and seconds
+function mlPlan(sp, st){
+  const out = []; let d = 0, t = 0;
+  for (let i = 0; i < sp.of; i++) {
+    const ws = num(st.ws[i]) || num(st.W) || 12, rs = num(st.rs[i]) || num(st.Rr) || 5.5;
+    const row = { up: d, tUp: t }; d += sp.w; t += sp.w / ws * 3600; row.down = d; row.tDown = t;
+    if (i < sp.of - 1) { d += sp.r; t += sp.r / rs * 3600; }
+    out.push(row);
+  }
+  return out;
+}
+function mlDone(sp, st){ return st.n !== null && st.n !== undefined ? st.n : st.tick.filter(Boolean).length || sp.of; }
+function mlEven(sp, st){
+  if (st.sf !== 'Treadmill' || sp.mode !== 'reps') return !!st.even;
+  const n = mlDone(sp, st), v = st.ws.slice(0, n).map(x => num(x) || num(st.W));
+  return n > 0 && v[v.length - 1] >= v[0];
+}
+function mlDist(sp, st){
+  const n = mlDone(sp, st);
+  return r1((n * sp.w + Math.max(0, n - 1) * sp.r + (num(st.wu) || 0)) * 100) / 100;
+}
+const mlSteadyKm = (st, t) => st.sf === 'Treadmill' && num(st.sp) && t ? (num(st.sp) * t / 3600).toFixed(2) : '';
+function mlEst(sp, st){ const p = mlPlan(sp, st), n = mlDone(sp, st); return n ? p[n - 1].tDown : 0; }
+const mlPrepItems = (m, sp, st, R) => {
+  const tm = st.sf === 'Treadmill', L = [];
+  if (sp.mode === 'steady') {
+    if (m.kind === 'long') L.push('Eat something 60–90 min before, and have water ready');
+    L.push(tm ? `Incline 1%, speed ${kmh(R.sp)} km/h` : 'Route planned, watch on Outdoor Run');
+    L.push('Glute primer (optional): 10 bridges, 10 clamshells each side');
+    return L;
+  }
+  L.push('Glute primer: 10 bridges, then 10 clamshells each side, left first');
+  if (sp.mode === 'shuttle') return L.concat(['Mark out 20 m with cones or lines', '10 min easy jog, then 2 × 20 s strides', 'Watch started before the warm-up (keeps it a 20+ min run)']);
+  if (sp.mode === 'strides') return L.concat([tm ? 'Incline 1%' : 'Flat stretch of path for the pick-ups']);
+  L.push(tm ? `10 min easy at ${kmh(R.easy - 0.5)}–${kmh(R.easy)} km/h, 1% incline` : '10 min easy jog');
+  L.push(tm ? `2 × 20 s strides to ${kmh(Math.max(10, R.ws - 1))} km/h` : '2 × 20 s strides, quick and relaxed');
+  if (tm) L.push('Reset the treadmill display to 0.00 before rep 1');
+  return L;
+};
+function vMlog(){
+  const m = mlMission(mlId); if (!m || m.kind === 'test') { mlId = null; return vHome(); }
+  const sp = mlSpec(m), R = mlRec(m, sp, m.run), st = mlInit(m, sp, R), tm = st.sf === 'Treadmill', mi = OPS_MIN.findIndex(x => x.id === m.id);
+  const ck = (on, attr) => `<button type="button" class="mlck ${on ? 'on' : ''}" ${attr}>${on ? '✓' : ''}</button>`;
+  const sec = (n, t, body) => `<section class="mlsec"><div class="mlh"><span>${n}</span>${t}</div>${body}</section>`;
+  const prep = mlPrepItems(m, sp, st, R).map((t, i) => `<div class="mlli ${st.prep[i] ? 'on' : ''}">${ck(st.prep[i], `data-ml="prep" data-i="${i}"`)}<span>${esc(t)}</span></div>`).join('');
+  const seg = sp.mode === 'shuttle' ? '' : `<div class="mlseg">${[['Treadmill', 'TREADMILL'], ['Road', 'OUTDOOR']].map(([v, l]) => `<button type="button" class="${st.sf === v ? 'on' : ''}" data-ml="sf" data-v="${v}">${l}</button>`).join('')}</div>`;
+  let speeds = '', chart = '';
+  if (sp.mode === 'reps') {
+    const wt = sp.w / (num(st.W) || R.ws) * 3600, rt = sp.r / (num(st.Rr) || R.rs) * 3600;
+    speeds = tm ? `<div class="mlspd"><label><span>WORK</span><input inputmode="decimal" data-ml="W" value="${esc(String(st.W))}"><em>km/h · ${fmtTime(wt)} per ${Math.round(sp.w * 1000)} m</em></label>
+        <label><span>WALK</span><input inputmode="decimal" data-ml="Rr" value="${esc(String(st.Rr))}"><em>km/h · ${fmtTime(rt)} per ${Math.round(sp.r * 1000)} m</em></label></div>
+        <div class="mlwhy">${R.step > 0 ? '▲ ' : R.step < 0 ? '▼ ' : '■ '}${esc(R.why)}</div><div class="hint">Changing these sets every rep. Edit a single rep in the chart if one was different.</div>`
+      : `<div class="mlspd"><label><span>BOUND</span><b>${fmtTime(wt)}</b><em>per ${Math.round(sp.w * 1000)} m (${kmh(num(st.W) || R.ws)} km/h effort)</em></label><label><span>RECOVER</span><b>Walk</b><em>${Math.round(sp.r * 1000)} m</em></label></div><div class="mlwhy">${esc(R.why)}</div>`;
+    const P = mlPlan(sp, st);
+    chart = `<div class="mltab ${tm ? 'tm' : 'out'}"><div class="mlrow hd"><span></span><span>#</span><span>${tm ? 'UP → DOWN' : 'TARGET'}</span>${tm ? '<span>WORK</span><span>WALK</span>' : ''}</div>
+      ${P.map((p, i) => `<div class="mlrow ${st.tick[i] ? 'on' : ''}">${ck(st.tick[i], `data-ml="tick" data-i="${i}"`)}<span class="mln">${i + 1}</span>
+        ${tm ? `<span class="mlat"><b>${p.up.toFixed(2)} → ${p.down.toFixed(2)}</b><em id="mlt${i}">${fmtTime(p.tUp)} → ${fmtTime(p.tDown)}</em></span>
+        <input inputmode="decimal" data-ml="ws" data-i="${i}" value="${esc(String(st.ws[i]))}">${i < sp.of - 1 ? `<input inputmode="decimal" data-ml="rs" data-i="${i}" value="${esc(String(st.rs[i]))}">` : '<span class="mlcd">COOL</span>'}`
+        : `<span class="mlat"><b>${Math.round(sp.w * 1000)} m in ${fmtTime(sp.w / (num(st.W) || R.ws) * 3600)}</b><em>then walk ${Math.round(sp.r * 1000)} m</em></span>`}</div>`).join('')}</div>
+      <div class="hint">${tm ? 'Press the speed change about 0.02 km early so the belt has time to ramp. Tap ✓ as each rep is done. ' : 'Tap ✓ as each bound is done. '}Stopping early? Walk it out from that rep${tm ? '’s down mark' : ''}: it still counts.</div>`;
+  } else if (sp.mode === 'strides') {
+    speeds = `<div class="mlspd"><label><span>EASY</span>${tm ? `<input inputmode="decimal" data-ml="sp" value="${esc(String(st.sp))}">` : '<b>Zone 2</b>'}<em>${sp.easy} min${R.top ? ' · HR under ' + esc(R.top) : ''}</em></label>
+      <label><span>PICK-UP</span><b>${tm ? kmh(R.pick) : 'Quick'}</b><em>${tm ? 'km/h · ' : ''}${sp.secs} s, relaxed</em></label></div>`;
+    chart = `<div class="mltab out">${[...Array(sp.of)].map((_, i) => `<div class="mlrow ${st.tick[i] ? 'on' : ''}">${ck(st.tick[i], `data-ml="tick" data-i="${i}"`)}<span class="mln">${i + 1}</span><span class="mlat"><b>${sp.secs} s pick-up</b><em>then 60–90 s easy</em></span></div>`).join('')}</div>`;
+  } else if (sp.mode === 'shuttle') {
+    speeds = `<div class="mlspd"><label><span>LEVEL 9</span><b>5.8 s</b><em>per 20 m line · 12.5 km/h</em></label><label><span>LEVEL 10</span><b>5.5 s</b><em>per 20 m line · 13 km/h</em></label></div>
+      <div class="mlwhy">About 10–11 lines a minute. Touch every line and turn hard.</div>`;
+    chart = `<div class="mltab out">${[...Array(sp.of)].map((_, i) => `<div class="mlrow ${st.tick[i] ? 'on' : ''}">${ck(st.tick[i], `data-ml="tick" data-i="${i}"`)}<span class="mln">${i + 1}</span><span class="mlat"><b>1 min shuttles</b><em>then 1 min rest</em></span></div>`).join('')}</div>`;
+  } else {
+    speeds = `<div class="mlspd"><label><span>${tm ? 'SPEED' : 'EFFORT'}</span>${tm ? `<input inputmode="decimal" data-ml="sp" value="${esc(String(st.sp))}">` : '<b>Zone 2</b>'}<em>${tm ? 'km/h · 1% incline' : 'conversation pace'}</em></label>
+      <label><span>TIME</span><b>${m.min} min</b><em>${R.top ? 'HR under ' + esc(R.top) : 'stay in zone 2'}</em></label></div><div class="mlwhy">${esc(tm ? R.why : 'Walk the hills if your heart rate climbs out of zone 2.')}</div>`;
+  }
+  const f = st.f, val = k => esc(f[k] || '');
+  const repsUI = sp.of ? `<div class="mlreps"><span>${sp.mode === 'strides' ? 'PICK-UPS' : sp.mode === 'shuttle' ? 'ROUNDS' : 'REPS'} DONE</span><button type="button" data-ml="n" data-v="-1">−</button><b id="mlN">${mlDone(sp, st)} / ${sp.of}</b><button type="button" data-ml="n" data-v="1">＋</button></div>` : '';
+  const evenUI = sp.mode === 'reps' && tm ? `<div class="mlli auto" id="mlEven">${mlEven(sp, st) ? '✓ Even pace: last rep as fast as the first' : '✗ Last rep slower than the first'}</div>`
+    : sp.mode === 'reps' || sp.mode === 'shuttle' ? `<div class="mlli ${st.even ? 'on' : ''}">${ck(st.even, 'data-ml="even"')}<span>Last ${sp.mode === 'shuttle' ? 'round' : 'rep'} as fast as the first</span></div>` : '';
+  const distAuto = sp.mode === 'reps' && tm;
+  const debrief = `<details class="mlpaste"><summary>PASTE FROM CLAUDE</summary><div class="hint">Send Claude your watch screenshots and paste the block back here.</div>
+      <textarea id="runPaste" placeholder="Paste the block here" style="min-height:70px;font-family:monospace;font-size:13px;margin-top:8px"></textarea>
+      <button class="btn block" type="button" style="margin-top:8px" data-a="run-paste">Fill in below</button></details>
+    <form class="form" id="f" onsubmit="return false"><div class="f"><label>Date</label>${dateField('name="date"', f.date || todayStr())}</div>
+    ${repsUI}${evenUI}
+    ${distAuto ? `<div class="f"><label>Warm-up km on the watch (if you started it before rep 1)</label><input name="wu" data-ml="wu" inputmode="decimal" placeholder="0" value="${esc(String(st.wu || ''))}"></div>` : ''}
+    <div class="two"><div class="f"><label>Distance (km)${distAuto || (tm && sp.mode !== 'shuttle') ? ' · treadmill' : ''}</label><input name="distance_km" inputmode="decimal" value="${val('distance_km')}" placeholder="${distAuto ? mlDist(sp, st).toFixed(2) : mlSteadyKm(st, parseTime(f.workout_time))}"></div>
+      <div class="f"><label>Workout time</label><input name="workout_time" value="${val('workout_time')}" placeholder="${distAuto ? fmtTime(mlEst(sp, st)) : 'mm:ss'}"></div></div>
+    <div class="two"><div class="f"><label>Avg HR</label><input name="avg_hr" inputmode="numeric" value="${val('avg_hr')}"></div>
+      <div class="f"><label>Effort (1–10)</label><input name="effort" inputmode="numeric" value="${val('effort')}"></div></div>
+    <details><summary class="mlsum">Heart-rate zones and more</summary>
+      <div class="two" style="margin-top:10px"><div class="f"><label>Zone 1</label><input name="z1" value="${val('z1')}"></div><div class="f"><label>Zone 2</label><input name="z2" value="${val('z2')}"></div></div>
+      <div class="two"><div class="f"><label>Zone 3</label><input name="z3" value="${val('z3')}"></div><div class="f"><label>Zone 4</label><input name="z4" value="${val('z4')}"></div></div>
+      <div class="two"><div class="f"><label>Zone 5</label><input name="z5" value="${val('z5')}"></div><div class="f"><label>Zone 2 range</label><input name="z2_range" value="${val('z2_range')}" placeholder="134-145"></div></div>
+      <div class="three"><div class="f"><label>Cadence</label><input name="cadence_spm" inputmode="numeric" value="${val('cadence_spm')}"></div><div class="f"><label>HR −1 min</label><input name="hr_drop_1min" inputmode="numeric" value="${val('hr_drop_1min')}"></div><div class="f"><label>HR −2 min</label><input name="hr_drop_2min" inputmode="numeric" value="${val('hr_drop_2min')}"></div></div>
+    </details>
+    <div class="f"><label>Notes</label><textarea name="notes">${val('notes')}</textarea></div>
+    <button class="mlgo" type="button" data-ml="save">LOG MISSION</button></form>`;
+  const status = m.done ? `<div class="mlwarn">Already complete${m.grade ? ': ' + GRADE[m.grade][1].toLowerCase() : ''}. Logging again adds another run.</div>` : '';
+  return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>
+  <div class="mlog"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1} // MISSION ${m.n + 1}</div>
+    <div class="mlrhead">OBJECTIVE ${NATO[mi]}</div><h1 class="mlname">${esc(m.name)}</h1><div class="mltask">// <b>TASK</b>: ${esc(m.detail)}</div>${status}${seg}
+    ${sec('01', 'PREP', prep)}
+    ${sec('02', sp.mode === 'steady' ? 'PACE' : 'SPEEDS', speeds)}
+    ${chart ? sec('03', sp.mode === 'reps' ? (tm ? 'SWITCH CHART' : 'BOUNDS') : sp.mode === 'shuttle' ? 'ROUNDS' : 'PICK-UPS', chart) : ''}
+    ${sec(chart ? '04' : '03', 'DEBRIEF', debrief)}</div>`;
+}
+// refresh the bits that depend on speeds or reps without re-rendering (keeps the keyboard up)
+function mlLive(){
+  const m = mlMission(mlId); if (!m) return; const sp = mlSpec(m), st = ML;
+  if (sp.mode === 'reps' && st.sf === 'Treadmill') {
+    mlPlan(sp, st).forEach((p, i) => { const e = $('#mlt' + i); if (e) e.textContent = fmtTime(p.tUp) + ' → ' + fmtTime(p.tDown); });
+    const d = $('#f [name=distance_km]'), t = $('#f [name=workout_time]');
+    if (d) d.placeholder = mlDist(sp, st).toFixed(2); if (t) t.placeholder = fmtTime(mlEst(sp, st));
+    const e = $('#mlEven'); if (e) e.textContent = mlEven(sp, st) ? '✓ Even pace: last rep as fast as the first' : '✗ Last rep slower than the first';
+  }
+  else if (sp.mode === 'steady' || sp.mode === 'strides') { const d = $('#f [name=distance_km]'), t = $('#f [name=workout_time]'); if (d && t) d.placeholder = mlSteadyKm(st, parseTime(t.value)); }
+  const n = $('#mlN'); if (n && sp.of) n.textContent = mlDone(sp, st) + ' / ' + sp.of;
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-ml]'); if (!el || route !== 'mlog' || !ML) return;
+  const k = el.dataset.ml, i = Number(el.dataset.i), m = mlMission(mlId), sp = m && mlSpec(m);
+  if (!m) return;
+  mlForm();
+  if (k === 'prep') { ML.prep[i] = !ML.prep[i]; }
+  else if (k === 'tick') { ML.tick[i] = !ML.tick[i]; ML.n = null; }
+  else if (k === 'even') ML.even = !ML.even;
+  else if (k === 'sf') ML.sf = el.dataset.v;
+  else if (k === 'n') { ML.n = Math.max(0, Math.min(sp.of, mlDone(sp, ML) + Number(el.dataset.v))); mlKeep(); return mlLive(); }
+  else if (k === 'save') return mlSave(m, sp);
+  else return;
+  mlKeep(); const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+function mlForm(){ const fm = $('#f'); if (!fm || !ML) return; const o = formData(); delete o.wu; ML.f = o; }
+document.addEventListener('input', e => {
+  if (route !== 'mlog' || !ML) return; const el = e.target, k = el.dataset.ml, i = Number(el.dataset.i);
+  if (k === 'W' || k === 'Rr') { ML[k] = el.value; const key = k === 'W' ? 'ws' : 'rs'; ML[key] = ML[key].map(() => el.value);
+    document.querySelectorAll(`[data-ml="${key}"]`).forEach(x => { x.value = el.value; }); }
+  else if (k === 'ws' || k === 'rs') ML[k][i] = el.value;
+  else if (k === 'sp' || k === 'wu') ML[k] = el.value;
+  if (el.closest('#f')) mlForm();
+  mlKeep(); mlLive();
+});
+function mlSave(m, sp){
+  mlForm();
+  const st = ML, f = Object.assign({}, st.f), tm = st.sf === 'Treadmill', n = sp.of ? mlDone(sp, st) : 0;
+  if (sp.mode === 'reps' && tm) {
+    if (!f.distance_km) f.distance_km = mlDist(sp, st).toFixed(2);
+    if (!f.workout_time) f.workout_time = fmtTime(mlEst(sp, st));
+  }
+  if (!num(f.distance_km)) f.distance_km = mlSteadyKm(st, parseTime(f.workout_time));
+  if (!num(f.distance_km)) return toast('Add the distance', true);
+  if (!parseTime(f.workout_time)) return toast('Add the workout time', true);
+  const even = sp.of ? mlEven(sp, st) : false, all = sp.of ? n >= sp.of : false;
+  let reps = '', sum = '';
+  if (sp.mode === 'reps') {
+    const ws = tm ? st.ws.slice(0, n).map(x => num(x) || num(st.W)) : [], rs = tm ? st.rs.slice(0, Math.max(0, n - 1)).map(x => num(x) || num(st.Rr)) : [];
+    reps = JSON.stringify({ of: sp.of, n, w: sp.w, r: sp.r, ws, rs, even: even ? 1 : 0 });
+    const uniq = a => [...new Set(a)].map(kmh).join('/');
+    sum = `${n}/${sp.of} × ${Math.round(sp.w * 1000)} m${tm ? ` at ${uniq(ws)} km/h, walk ${uniq(rs) || '-'} km/h` : ''}.`;
+  } else if (sp.mode === 'shuttle' || sp.mode === 'strides') { reps = JSON.stringify({ of: sp.of, n, even: even ? 1 : 0 }); sum = `${n}/${sp.of} ${sp.mode === 'shuttle' ? 'rounds' : 'pick-ups'}.`; }
+  else if (tm && num(st.sp)) { reps = JSON.stringify({ sp: num(st.sp) }); sum = `Treadmill ${kmh(num(st.sp))} km/h, 1%.`; }
+  const tags = (all ? ' [all reps]' : '') + (even && sp.mode !== 'strides' ? ' [even]' : '');
+  f.notes = [m.name + ': ' + sum + tags, f.notes].filter(Boolean).join(' ').trim();
+  f.run_type = sp.kind === 'intervals' ? 'Intervals' : sp.kind === 'long' ? 'Long' : sp.kind === 'strides' ? 'Easy' : 'Zone 2';
+  f.surface = sp.mode === 'shuttle' ? 'Track' : st.sf;
+  const p = runPayload(f); p.mission = m.id; p.reps = reps;
+  submit('saveRun', p, 'Run');
+  ML = null; store.set('cf_mlog', null); mlId = null; shots = [];
+  toast(m.name + ' logged'); go('home');
+}
 function ringState(){
   const h = HX(), today = todayStr(), med = medicalDays();
   const count = (mon) => h.runs.filter(r => r.date >= mon && r.date <= addDaysStr(mon, 6) && isRun(r)).length;
@@ -1186,7 +1477,7 @@ function aoNode(id){
     : m.kind === 'test' ? `Bleep test ${esc(m.bench.result)}. Standard: beat 8.5. Above: 9.7 or better.`
     : m.kind === 'easy' ? `${Math.round((num(r.s) || 0) / 60)} of ${m.min} min${num(r.z2p) !== '' ? ', ' + r.z2p + '% in zone 2' : ', zone 2 not logged'}. Above standard needs the full time with 80%+ in zone 2.`
     : m.kind === 'long' ? `${Math.round((num(r.s) || 0) / 60)} of ${m.min} min${num(r.z2p) !== '' ? ', ' + r.z2p + '% in zone 2' : ''}. Above standard needs the full time with 80%+ in zone 2.`
-    : m.kind === 'intervals' ? 'Above standard: every rep done and the last rep as fast as the first (tick both when you log the run).' : '';
+    : m.kind === 'intervals' ? (o => (o && o.of ? `${o.n} of ${o.of} reps${o.ws && o.ws.length ? ' at ' + [...new Set(o.ws)].map(kmh).join('/') + ' km/h' : ''}, ${o.even ? 'even pace' : 'last rep slower than the first'}. ` : '') + 'Above standard: every rep done and the last rep as fast as the first.')(mlReps(r)) : '';
   const stats = r ? `<div class="aostats">${[['Date', fmtDay(r.date)], ['Distance', r.km ? r.km + ' km' : '—'], ['Time', r.s ? fmtTime(r.s) : '—'], ['Pace', r.pace ? fmtTime(r.pace) + '/km' : '—'], ['Avg HR', r.hr || '—'], ['Zone 2', num(r.z2p) !== '' ? r.z2p + '%' : '—']]
     .map(([k, v]) => `<div><span>${k}</span><b>${esc(String(v))}</b></div>`).join('')}</div>` : '';
   const state = m.done ? `<div class="verdict ${g[2]}">${g[0]} ${g[1]}</div><div class="muted small">${why}</div>${stats}`
@@ -1197,7 +1488,8 @@ function aoNode(id){
   openModal(`<div class="brief"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1} // ${m.kind === 'test' ? 'FINAL OBJECTIVE' : 'MISSION ' + (m.n + 1)}</div>
     <div class="rhead">${m.kind === 'test' ? 'FINAL OBJECTIVE' : 'OBJECTIVE ' + NATO[mi]}</div><h2 class="rname">${esc(m.name)}</h2>
     <div class="rrow">// <b>TASK</b>: ${esc(m.detail)}</div><div class="rrow" style="margin-bottom:8px">// <b>GRID</b>: ${cineGrid(AO.nodes[id])}</div>${state}
-    <div class="two" style="margin-top:14px"><button class="btn block go" data-a="ops-brief" data-v="${m.id}">▶ Play briefing</button><button class="btn block" data-a="ops-close">Close</button></div></div>`);
+    ${m.kind !== 'test' && (m.status === 'open' || m.status === 'done') ? `<button class="mlgo" style="margin-top:14px" data-a="ml-open" data-v="${m.id}">${m.status === 'done' ? 'MISSION LOG' : 'PREP + LOG MISSION'}</button>` : ''}
+    <div class="two" style="margin-top:10px"><button class="btn block go" data-a="ops-brief" data-v="${m.id}">▶ Play briefing</button><button class="btn block" data-a="ops-close">Close</button></div></div>`);
 }
 
 /* ---------- Briefing cinematic (portrait, RAID style): 3D map world, projected text, Ace Combat outer grid ---------- */
@@ -1573,7 +1865,7 @@ function vCampaignBox(){
   const pips = wm.map(m => `<i class="${m.done ? 'dn' : m.status === 'missed' ? 'ms' : ''}"></i>`).join('');
   return `<div class="cbox"><div class="ch2"><span>OP ${esc(c.short)} // ${S2.started ? 'SECTOR ' + (S2.wi + 1) + ' · ' + esc(c.phases[S2.wi]).toUpperCase() : 'INSERTION'}</span>
       <span class="cclk"><small>${S2.started ? (lastWeek ? 'EXTRACTION IN' : 'NEXT SECTOR IN') : 'STARTS IN'}</small>${aoClockText(nextAt)}</span></div>
-    ${rec ? `<div class="crec"><span><small>// RECOMMENDED${rec.priority ? ' · PRIORITY' : ''}</small><b>${esc(rec.name.toUpperCase())}</b><em>${esc(rec.detail)}</em></span><button class="tb" data-a="ops-brief" data-v="${rec.id}">Brief</button></div>` : `<div class="crec"><span><b>All missions done this week</b></span></div>`}
+    ${rec ? `<div class="crec"><span><small>// RECOMMENDED${rec.priority ? ' · PRIORITY' : ''}</small><b>${esc(rec.name.toUpperCase())}</b><em>${esc(rec.detail)}</em></span><div class="cbtns">${S2.started && rec.kind !== 'test' ? `<button class="tb" data-a="ml-open" data-v="${rec.id}">Prep</button>` : ''}<button class="tb" data-a="ops-brief" data-v="${rec.id}">Brief</button></div></div>` : `<div class="crec"><span><b>All missions done this week</b></span></div>`}
     <button class="cruns" data-a="go" data-v="ops">${S2.started ? `<span class="pips">${pips}</span><span>${wm.filter(m => m.done).length}/3 missions this week</span>` : `<span>3 missions a week · 6 weeks</span>`}<span class="arr">Map ›</span></button></div>`;
 }
 function vNextEvent(){
@@ -1599,11 +1891,8 @@ function vTodayOps(){
   const hasRest = items.some(x => /^rest/i.test(x));
   const restMsg = hasRest ? '<div class="trest">Rest day. Stand easy: the streak holds.</div>' : '';
   const main = infos.find(f => !f.done) || null;
-  const S2 = campaignState(), live = !CAMPAIGN.off && S2.started && !S2.ended;
-  const objFor = f => { if (!live || f.kind !== 'run') return '';
-    const wm = S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed');
-    const want = /interval/i.test(f.v) ? 'intervals' : /long/i.test(f.v) ? 'long' : /stride/i.test(f.v) ? 'strides' : 'easy';
-    const m = wm.find(x => x.priority) || wm.find(x => x.kind === want) || wm[0]; return m ? '→ ' + m.name.toUpperCase() : ''; };
+  const S2 = campaignState();
+  const objFor = f => { if (f.kind !== 'run') return ''; const m = runMission(f.v, S2); return m ? '→ ' + m.name.toUpperCase() : ''; };
   const sub = f => f.kind === 'start' && B.templates[f.v] ? (B.templates[f.v].kind === 'circuit' ? B.templates[f.v].rounds + ' rounds' : B.templates[f.v].kind === 'drill' ? 'Stretches + glute and core' : B.templates[f.v].items.length + ' exercises') : '';
   const rows = infos.filter(f => !/^rest/i.test(f.it)).map(f => `<button class="trow ${f.done ? 'done' : ''} ${f === main ? 'main' : ''}" ${f.kind === 'dailyc' ? 'data-a="go" data-v="daily"' : `data-a="plan-item" data-v="${esc(f.it)}"`}>
       <span class="ck">${f.done ? '✓' : ''}</span><span class="tl"><b>${esc(f.label)}</b><em>${esc(objFor(f) || sub(f))}</em></span><span class="tgo">${f.done ? '' : f === main ? (f.kind === 'start' ? 'START' : 'LOG') : '›'}</span></button>`).join('');
@@ -1612,6 +1901,13 @@ function vTodayOps(){
   return `<div class="tops"><div class="th2"><span class="eyebrow2">TODAY // ${fmtDay(today).toUpperCase()}</span><span class="tleft">${infos.length ? (left ? left + ' TO DO' : 'ALL DONE') : ''}</span></div>
     <div class="tlist">${restMsg || rows || '<div class="muted small">Nothing planned today.</div>'}</div>
     <div class="tnext">Tomorrow: ${esc(tom)} · <a href="#" data-a="go" data-v="schedule">Edit week</a></div></div>`;
+}
+// the open Frostline mission a planned run counts towards
+function runMission(v, S2){
+  S2 = S2 || campaignState(); if (CAMPAIGN.off || !S2.started || S2.ended) return null;
+  const wm = S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed' && m.kind !== 'test');
+  const want = /interval/i.test(v) ? 'intervals' : /long/i.test(v) ? 'long' : /stride/i.test(v) ? 'strides' : 'easy';
+  return wm.find(x => x.priority) || wm.find(x => x.kind === want) || wm[0] || null;
 }
 // this week's missions as chips + the run ring; tap for the AO map
 function vOpsStrip(){
@@ -1915,7 +2211,6 @@ function vSession(){
 
 /* ---- Lunch Drill: guided stretches (30 s holds, time to reposition, narration + optional music) ---- */
 const STRETCH = [
-  { id: 'catcow', name: 'Cat-cow', how: 'Hands under shoulders, knees under hips.', cue: 'Round up as you breathe out, sink as you breathe in. Slow and smooth.' },
   { id: 'child', name: "Child's pose side reach", sides: ['Reach left', 'Reach right'], how: 'Sit back onto your heels and walk both hands to one side.', cue: 'Sink the hips back and breathe into the opposite ribs.' },
   { id: 'hipflex', name: 'Half-kneeling hip flexor', sides: ['Right knee down', 'Left knee down'], how: 'One knee down, other foot forward, body tall.', cue: 'Squeeze the glute of the back leg and tuck the tailbone under. Small move, big stretch.' },
   { id: 'fig4', name: 'Lying figure-4', sides: ['Right ankle over', 'Left ankle over'], how: 'On your back, cross one ankle over the opposite knee.', cue: 'Pull the bottom thigh towards your chest. Head and shoulders stay down.' },
@@ -1923,6 +2218,13 @@ const STRETCH = [
   { id: 'twist', name: 'Lumbar rotation', sides: ['Knees left', 'Knees right'], how: 'On your back, knees bent together. Let both knees drop to one side.', cue: 'Both shoulders stay on the mat. Breathe out and sink a little further.' }
 ];
 const ZEN_LINES = {
+  intro2: 'Stretches. Thirty seconds a hold, with time to move between each one. Breathe slow, and never force a stretch into pain.',
+  outro2: "That's the drill done. Good work. Back to it.",
+  child_cue2: 'Same again on this side. Let your hips sink back towards your heels, and breathe into the ribs on the open side.',
+  hipflex_cue2: 'Again, the stretch comes from the glute squeeze, not from leaning forward. Stay tall, tailbone tucked.',
+  fig4_cue2: 'Same on this side. Ease the thigh a little closer with each breath out, and keep your head resting on the mat.',
+  ham_cue2: 'Again, soft knee and the other leg flat. If you feel it behind the knee, back off a touch and let it build in the hamstring.',
+  twist_cue2: 'Same again. If your neck is happy, look away from your knees, and let the lower back unwind with each breath.',
   intro: 'Lunch drill. Roll out the mat. Thirty seconds a hold, with time to move between each one. Breathe slow, and never force a stretch into pain.',
   catcow_in: 'Cat-cow. On all fours, hands under shoulders, knees under hips.', catcow_cue: 'Round the back up as you breathe out. Let it sink as you breathe in. Slow and smooth.',
   child_in: "Child's pose with a side reach. Sit back onto your heels and walk both hands over to the left.", child_cue: 'Sink your hips back and breathe into the side of your ribs.',
@@ -1932,13 +2234,14 @@ const ZEN_LINES = {
   twist_in: 'Lumbar rotation. On your back, knees bent together. Let both knees drop to the left.', twist_cue: 'Keep both shoulders on the mat and let gravity do the work. Breathe out and sink a little further.',
   switch: 'And switch sides.', outro: "That's the stretches done. Up you get. Push-ups next."
 };
+const zKey = k => { const m = ZEN.map || {}; if (m[k]) return k; if (/_cue2$/.test(k)) return k.slice(0, -1); if (k === 'intro2') return 'intro'; return k === 'outro2' ? null : k; };
 const zClip = k => (ZEN.buf && ZEN.map && ZEN.map[k]) ? ZEN.map[k][1] : 0;
 const zFit = (d, k) => Math.max(d, Math.ceil(zClip(k) + 1.5));
 function zenSteps(){
-  const st = [{ t: 'intro', d: zFit(8, 'intro'), say: 'intro' }];
+  const st = [{ t: 'intro', d: zFit(8, zKey('intro2')), say: 'intro2' }];
   STRETCH.forEach(x => { st.push({ t: 'set', d: zFit(10, x.id + '_in'), x, side: 0, say: x.id + '_in' }); st.push({ t: 'hold', d: 30, x, side: 0, cue: x.id + '_cue' });
-    if (x.sides) { st.push({ t: 'set', d: 8, x, side: 1, say: 'switch' }); st.push({ t: 'hold', d: 30, x, side: 1, cue: x.id + '_cue' }); } });
-  st.push({ t: 'outro', d: zFit(6, 'outro'), say: 'outro' });
+    if (x.sides) { st.push({ t: 'set', d: 8, x, side: 1, say: 'switch' }); st.push({ t: 'hold', d: 30, x, side: 1, cue: x.id + '_cue2' }); } });
+  st.push({ t: 'outro', d: zFit(6, zKey('outro2')), say: 'outro2' });
   return st;
 }
 const zenTotal = () => zenSteps().reduce((a, s) => a + s.d, 0);
@@ -1957,7 +2260,8 @@ function loadZen(){ const a = audio(); if (ZEN.ctx === a) return Promise.resolve
     loadBuf('audio/zen.mp3', a).then(b => { ZEN.music = b; }).catch(() => { ZEN.music = null; })]); }
 let ZP = null;
 function zenSay(key){
-  if (!ZP) return; const a = audio(), dur = ZEN.buf && ZEN.map && ZEN.map[key] ? ZEN.map[key][1] : 0;
+  if (!ZP) return; if (ZEN.buf && ZEN.map) { key = zKey(key); if (!key) return; }
+  const a = audio(), dur = ZEN.buf && ZEN.map && ZEN.map[key] ? ZEN.map[key][1] : 0;
   const duck = d => { if (ZP.mg) { ZP.mg.gain.setTargetAtTime(0.10, a.currentTime, 0.2); ZP.mg.gain.setTargetAtTime(zenMuted() ? 0 : 0.28, a.currentTime + d, 0.6); } };
   if (dur) { if (ZP.vo) { try { ZP.vo.stop(); } catch (e) {} } const [o] = ZEN.map[key], s = a.createBufferSource(); s.buffer = ZEN.buf; s.connect(out()); s.start(a.currentTime + 0.05, o, dur); ZP.srcs.push(s); ZP.vo = s; duck(dur + 0.2); return; }
   if (settings.voice === false || !window.speechSynthesis) return;
@@ -2020,12 +2324,12 @@ function zenLoop(){
   const holds = ZP.steps.filter(x => x.t === 'hold'), hi = holds.indexOf(st), nextHold = ZP.steps.slice(ZP.k + 1).find(x => x.t === 'set' || x.t === 'outro');
   const set = (id, v) => { const e = document.getElementById(id); if (e && e.textContent !== v) e.textContent = v; };
   set('zStep', st.t === 'intro' ? 'Lunch Drill' : st.t === 'outro' ? 'Complete' : 'Stretch ' + (STRETCH.indexOf(st.x) + 1) + ' of ' + STRETCH.length);
-  set('zName', st.x ? st.x.name : st.t === 'intro' ? 'Roll out the mat' : 'Stretches done');
+  set('zName', st.x ? st.x.name : st.t === 'intro' ? 'Cool-down stretches' : 'Drill complete');
   set('zSide', st.x && st.x.sides ? st.x.sides[st.side] + (st.side ? ' · 2 of 2' : ' · 1 of 2') : '');
   const tt = fmtTime(left), ze = document.getElementById('zTime'); if (ze && ze.dataset.t !== tt) { ze.dataset.t = tt; ze.innerHTML = zClock(tt); }
   set('zPhase', st.t === 'hold' ? 'HOLD' : st.t === 'set' ? (st.side ? 'SWITCH' : 'POSITION') : st.t === 'intro' ? 'READY' : 'DONE');
   const ph = document.getElementById('zPhase'); if (ph) ph.className = 'cad-phase zphase ' + (st.t === 'hold' ? 'hold' : 'zmove');
-  set('zHow', st.t === 'hold' ? st.x.cue : st.x ? st.x.how : ZEN_LINES[st.say] || '');
+  set('zHow', st.t === 'hold' ? (st.side ? ZEN_LINES[st.cue] || st.x.cue : st.x.cue) : st.x ? st.x.how : ZEN_LINES[st.say] || '');
   set('zNext', nextHold && nextHold.x && nextHold.x !== st.x ? 'Next: ' + nextHold.x.name : '');
   const zb = document.getElementById('zBar'); if (zb) { zb.style.width = Math.min(100, ZP.el / st.d * 100) + '%'; zb.className = st.t === 'hold' ? 'hold' : ''; }
   const done = ZP.steps.slice(0, ZP.k).reduce((a, x) => a + x.d, 0) + ZP.el, pr = document.getElementById('zProg'); if (pr) pr.style.width = (done / zenTotal() * 100) + '%';
@@ -2366,8 +2670,11 @@ function finishSave(){
 function formData(){ const o = {}; new FormData($('#f')).forEach((v, k) => o[k] = String(v).trim()); return o; }
 function saveRun(){
   const f = formData();
+  if (!num(f.distance_km) && !shots.length) return toast('Add distance + time, or a screenshot', true);
+  submit('saveRun', runPayload(f), 'Run'); shots = []; go('home');
+}
+function runPayload(f){
   const ws = parseTime(f.workout_time), dist = num(f.distance_km), z2 = parseTime(f.z2);
-  if (!dist && !shots.length) return toast('Add distance + time, or a screenshot', true);
   const pace = ws && dist ? ws / dist : '';
   const splits = (f.splits || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
     const p = l.split(/\s+/); let d = 1;
@@ -2384,7 +2691,7 @@ function saveRun(){
     cadence_spm: num(f.cadence_spm), power_w: num(f.power_w), elev_m: num(f.elev_m), effort: num(f.effort),
     hr_drop_1min: num(f.hr_drop_1min), hr_drop_2min: num(f.hr_drop_2min), splits, notes: f.notes, shots: shots.slice()
   };
-  submit('saveRun', payload, 'Run'); shots = []; go('home');
+  return payload;
 }
 function saveSwim(){
   const f = formData(); const t = parseTime(f.time), d = num(f.distance_m);
@@ -2879,6 +3186,7 @@ document.addEventListener('click', e => {
     case 'plan-item': {
       const f = itemInfo(v);
       if (f.kind === 'start') { if (S && S.template === v) go('session'); else if (S) confirmBox('Session in progress', 'Discard ' + S.template + ' and start ' + v + '?', 'Discard & start', () => { S = null; audio(); startSession(v); }); else { audio(); startSession(v); } }
+      else if (f.kind === 'run' && runMission(v)) mlOpen(runMission(v).id);
       else if (f.kind === 'run') { shots = []; formPrefill = { run: { type: /zone ?2/i.test(v) ? 'Zone 2' : /interval/i.test(v) ? 'Intervals' : /long/i.test(v) ? 'Long' : 'Zone 2', surface: /treadmill/i.test(v) ? 'Treadmill' : 'Road' } }; go('run'); }
       else if (f.kind === 'swim') { shots = []; formPrefill = { swim: { type: /endurance/i.test(v) ? 'Endurance' : 'Recovery' } }; go('swim'); }
       else if (f.kind === 'daily') { dailyState = null; go('daily'); }
@@ -3610,6 +3918,7 @@ document.addEventListener('click', e => {
     case 'ops-say': if (v === 'intro' || OPS_MIN.some(m => m.id === v)) cinePlay(v); else sayOps([v]); break;
     case 'ops-stop': stopOps(); break;
     case 'ops-close': stopOps(); closeModal(); break;
+    case 'ml-open': stopOps(); closeModal(); mlOpen(v); break;
     case 'ops-debrief': sayOps(opsQueue.map(a => a.clip).filter(Boolean)); break;
     case 'chit-open': chitModal(); break;
     case 'chit-len': document.querySelectorAll('#chitLen button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); break;

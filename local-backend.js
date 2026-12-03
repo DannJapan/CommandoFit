@@ -93,7 +93,7 @@ const SCREENSHOT_FOLDER = 'BARKER Screenshots';
 const TABS = {
   Sessions:   ['session_id','date','start_time','type','template','phase','duration_min','bodyweight_kg','rpe','notes','logged_at'],
   Sets:       ['session_id','date','phase','template','exercise','set_no','round','measure','reps','split','weight_kg','load_note','time_s','distance_m','cadence','target_reps','target_weight','status','niggle','note'],
-  Runs:       ['run_id','date','phase','run_type','surface','distance_km','workout_time','workout_s','elapsed_time','pace','pace_s_km','avg_hr','z1_s','z2_s','z3_s','z4_s','z5_s','z2_pct','z2_range','cadence_spm','power_w','elev_m','effort','hr_drop_1min','hr_drop_2min','screenshots','status','notes','logged_at'],
+  Runs:       ['run_id','date','phase','run_type','surface','distance_km','workout_time','workout_s','elapsed_time','pace','pace_s_km','avg_hr','z1_s','z2_s','z3_s','z4_s','z5_s','z2_pct','z2_range','cadence_spm','power_w','elev_m','effort','hr_drop_1min','hr_drop_2min','screenshots','status','notes','logged_at','mission','reps'],
   Splits:     ['run_id','date','split_no','distance_km','time','time_s','pace','avg_hr'],
   Swims:      ['swim_id','date','phase','swim_type','distance_m','time','time_s','pace_100m','pool_m','avg_hr','screenshots','status','notes','logged_at'],
   Daily:      ['date','phase','commute_walk','stretch_sessions','deadbugs','work_pushups','bodyweight_kg','notes','logged_at','deadbug_reps'],
@@ -297,6 +297,7 @@ function setup() {
   if (s1 && ss.getSheets().length > 1 && s1.getLastRow() === 0) ss.deleteSheet(s1);
   addLunchDrill_();
   lunchCadence_();
+  lunchOrder_();
   getFolder_();
   showKey();
   return 'Setup complete';
@@ -305,17 +306,19 @@ function setup() {
 // One-off: the weekday Lunch Drill (guided stretches + glute/core bodyweight work) and its exercises
 const LUNCH_EXERCISES = [
   ['Guided stretches','time','','','Mobility'],
+  ['Cat-cow','time','warm-up','','Mobility'],
   ['Single-leg glute bridge','reps','reps per side','','Core'],
   ['Side plank','time','per side','','Core'],
   ['Bird dog','reps','reps per side','','Core']
 ];
 const LUNCH_TEMPLATE = [
-  ['Lunch Drill','drill',1,45,1,'Guided stretches',1,'','',450,'','','Press play for the guided routine'],
+  ['Lunch Drill','drill',1,45,0,'Cat-cow',1,'','',30,'','','Warm-up: slow, with your breathing'],
   ['Lunch Drill','drill',1,45,2,'Push-ups',3,15,'','','','RMC press-up',''],
   ['Lunch Drill','drill',1,45,3,'Deadbugs',2,20,'','','','Deadbugs','Alternating: 10 per side'],
   ['Lunch Drill','drill',1,45,4,'Single-leg glute bridge',2,10,'','','','Single-leg glute bridge','10 per side, 2 s squeeze at the top'],
   ['Lunch Drill','drill',1,45,5,'Side plank',2,'','',30,'','','30 s per side'],
-  ['Lunch Drill','drill',1,45,6,'Bird dog',2,8,'','','','Bird dog','8 per side, hips level']
+  ['Lunch Drill','drill',1,45,6,'Bird dog',2,8,'','','','Bird dog','8 per side, hips level'],
+  ['Lunch Drill','drill',1,45,99,'Guided stretches',1,'','',420,'','','Cool-down: press play for the guided routine']
 ];
 // One-off: cadences for the Lunch Drill's deadbugs, glute bridges and bird dogs
 function lunchCadence_() {
@@ -335,6 +338,24 @@ function lunchCadence_() {
     if (changed) sh.getRange(2, 1, last - 1, cols).setValues(vals);
   }
   props.setProperty('MIG_LUNCH_CAD', '1');
+}
+// One-off: Lunch Drill becomes cat-cow warm-up → strength → guided stretches as the cool-down
+function lunchOrder_() {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('MIG_LUNCH_ORDER') === '1') return;
+  if (!readObjects_('Exercises').some(function (e) { return e.exercise === 'Cat-cow'; })) { const ex = sheet_('Exercises'); ex.getRange(ex.getLastRow() + 1, 1, 1, 5).setValues([['Cat-cow','time','warm-up','','Mobility']]); }
+  const sh = sheet_('Templates'), last = sh.getLastRow(), cols = sh.getLastColumn();
+  if (last > 1) {
+    const head = sh.getRange(1, 1, 1, cols).getValues()[0], c = function (h) { return head.indexOf(h); };
+    const vals = sh.getRange(2, 1, last - 1, cols).getValues(); let drill = false, cat = false;
+    vals.forEach(function (r) { if (r[c('template')] !== 'Lunch Drill') return; drill = true;
+      if (r[c('exercise')] === 'Guided stretches') { r[c('order')] = 99; r[c('note')] = 'Cool-down: press play for the guided routine'; r[c('time_s')] = 420; }
+      if (r[c('exercise')] === 'Cat-cow') cat = true; });
+    sh.getRange(2, 1, last - 1, cols).setValues(vals);
+    if (drill && !cat) { const row = TABS.Templates.map(function (h) { return { template: 'Lunch Drill', kind: 'drill', rounds: 1, rest_s: 45, order: 0, exercise: 'Cat-cow', sets: 1, time_s: 30, note: 'Warm-up: slow, with your breathing' }[h]; }).map(function (v) { return v === undefined ? '' : v; });
+      sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]); }
+  }
+  props.setProperty('MIG_LUNCH_ORDER', '1');
 }
 function addLunchDrill_() {
   const props = PropertiesService.getScriptProperties();
@@ -357,7 +378,7 @@ function addLunchDrill_() {
 }
 
 // New tabs appear automatically after an update: no need to re-run setup by hand.
-const SCHEMA_VER = '18';   // bump when a tab gains a column, so the column is added on the next request
+const SCHEMA_VER = '20';   // bump when a tab gains a column, so the column is added on the next request
 function ensureSchema_() {
   const ss = SpreadsheetApp.getActive();
   const missing = Object.keys(TABS).some(function (n) { return !ss.getSheetByName(n); });
@@ -557,7 +578,8 @@ function buildHistory_(d) {
       rpe: n(r.rpe), dur: n(r.duration_min), bw: n(r.bodyweight_kg), notes: r.notes || '', start: String(r.start_time || '') }; }),
     lifts: lifts,
     runs: d.runs.filter(keep).map(function (r) { return { id: r.run_id, date: fmtDate_(r.date), phase: r.phase, type: r.run_type, surface: r.surface, km: n(r.distance_km),
-      s: n(r.workout_s), pace: n(r.pace_s_km), hr: n(r.avg_hr), z2: n(r.z2_s), z2p: n(r.z2_pct), drop1: n(r.hr_drop_1min), notes: r.notes || '', shots: r.screenshots ? 1 : 0 }; }),
+      s: n(r.workout_s), pace: n(r.pace_s_km), hr: n(r.avg_hr), z2: n(r.z2_s), z2p: n(r.z2_pct), drop1: n(r.hr_drop_1min), notes: r.notes || '', shots: r.screenshots ? 1 : 0,
+      effort: n(r.effort), z2r: String(r.z2_range || ''), mission: String(r.mission || ''), reps: String(r.reps || '') }; }),
     swims: d.swims.filter(keep).map(function (r) { return { id: r.swim_id, date: fmtDate_(r.date), type: r.swim_type, m: n(r.distance_m), s: n(r.time_s), notes: r.notes || '' }; }),
     benches: d.benches.filter(keep).map(function (r) { return { date: fmtDate_(r.date), test: r.test, result: String(r.result), logged_at: String(r.logged_at || ''), notes: r.notes || '' }; }),
     events: d.events.map(function (r) { return { date: fmtDate_(r.date), name: r.name, type: r.type, status: r.status, result: String(r.result || ''), notes: r.notes || '',
@@ -602,7 +624,8 @@ function saveRun(p) {
       z1_s: p.z1_s, z2_s: p.z2_s, z3_s: p.z3_s, z4_s: p.z4_s, z5_s: p.z5_s, z2_pct: p.z2_pct,
       z2_range: txt_(p.z2_range), cadence_spm: p.cadence_spm, power_w: p.power_w, elev_m: p.elev_m,
       effort: p.effort, hr_drop_1min: p.hr_drop_1min, hr_drop_2min: p.hr_drop_2min,
-      screenshots: shots, status: (shots && !p.distance_km) ? 'needs numbers' : 'complete', notes: p.notes, logged_at: now_()
+      screenshots: shots, status: (shots && !p.distance_km) ? 'needs numbers' : 'complete', notes: p.notes, logged_at: now_(),
+      mission: p.mission || '', reps: txt_(p.reps || '')
     }]);
     appendObjects_('Splits', (p.splits || []).map(function (s, i) {
       return { run_id: p.id, date: p.date, split_no: i + 1, distance_km: s.distance_km, time: txt_(s.time), time_s: s.time_s, pace: txt_(s.pace), avg_hr: s.avg_hr };
@@ -1242,7 +1265,7 @@ function testNudge() {
   const pad = n => String(n).padStart(2, '0'), isoD = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const dump = () => { const o = {}; __sheets.forEach(sh => { o[sh.name] = sh.data.map(r => r.map(v => v instanceof Date ? { $d: v.getTime() } : v)); }); return o; };
   const load = o => __sheets.forEach(sh => { if (o[sh.name]) sh.data = o[sh.name].map(r => r.map(v => v && typeof v === 'object' && '$d' in v ? new Date(v.$d) : v)); });
-  const propKeys = ['API_KEY', 'MIG_LUNCH', 'MIG_LUNCH_CAD', 'SCHEMA_VER'];
+  const propKeys = ['API_KEY', 'MIG_LUNCH', 'MIG_LUNCH_CAD', 'MIG_LUNCH_ORDER', 'SCHEMA_VER'];
   const persist = () => { const p = {}; propKeys.forEach(k => { const v = props.getProperty(k); if (v != null) p[k] = v; });
     if (!LS.set('sheets', JSON.stringify(dump())) || !LS.set('props', JSON.stringify(p))) console.warn('storage full'); };
   // never seed Dann's own events, race phases, overrides or plans into a friend's log
@@ -1299,7 +1322,7 @@ function testNudge() {
     SEED_EXERCISES = BASE_EX.concat(EXTRA_EX);
     SEED_TEMPLATES = templates(c); SEED_SCHEDULE = schedule(c, SEED_TEMPLATES);
     props.setProperty('API_KEY', 'local');
-    if (!c.lunch) { props.setProperty('MIG_LUNCH', '1'); props.setProperty('MIG_LUNCH_CAD', '1'); }
+    if (!c.lunch) { props.setProperty('MIG_LUNCH', '1'); props.setProperty('MIG_LUNCH_CAD', '1'); props.setProperty('MIG_LUNCH_ORDER', '1'); }
     setup(); props.setProperty('SCHEMA_VER', SCHEMA_VER); persist();
   }
   const real = window.fetch.bind(window);
