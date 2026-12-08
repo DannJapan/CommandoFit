@@ -1,6 +1,6 @@
 // Commando Fit service worker: lets the app open with no signal.
 // Bump VERSION whenever index.html changes so phones pick up the new version.
-const VERSION = 'cff-v49';
+const VERSION = 'cff-v51';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'local-backend.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/mark-sm.png', 'audio/voice.mp3', 'audio/voice.json'];
 
 self.addEventListener('install', e => {

@@ -359,6 +359,38 @@ section{margin:22px 0}
 .mlgo{display:block;width:100%;height:54px;background:#f2f6f8;color:#05090c;border:0;font:700 18px Rajdhani,var(--head);letter-spacing:.16em;margin-top:6px}
 .mlgo:active{background:#8fdcea}
 .cbtns{display:flex;gap:6px;flex:0 0 auto}
+/* SITREP */
+.sitpill{margin-left:auto;margin-right:8px;background:none;border:1px solid rgba(143,220,234,.45);color:#8fdcea;font:700 11px Rajdhani,var(--head);letter-spacing:.16em;padding:3px 8px 2px}
+.sitpill.due{background:#8fdcea;color:#03090c;border-color:#8fdcea}
+.sitst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sits{border:1px solid rgba(111,211,230,.35);background:rgba(4,14,18,.85);padding:7px 8px;display:flex;flex-direction:column}
+.sits span{font:700 10px Rajdhani,var(--head);letter-spacing:.16em;color:#8fdcea}.sits b{font:700 22px/1.1 Rajdhani,var(--head);color:#fff;font-variant-numeric:tabular-nums}.sits em{font-style:normal;font-size:11px;color:#9cc3dd}
+.sitord{margin-top:6px;font:600 14px/1.45 Rajdhani,var(--head);color:#cfe3e8}
+.sitops{margin-top:10px;border:1px solid rgba(111,211,230,.3);padding:6px 10px}
+.sitk{font:700 11px Rajdhani,var(--head);letter-spacing:.16em;color:var(--amber);margin-bottom:2px}
+.sitm{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:4px 0;font-family:Rajdhani,var(--head)}
+.sitm span{color:#6fd3e6;font-weight:700}.sitm b{font-size:15px;letter-spacing:.06em;text-transform:uppercase}.sitm em{font-style:normal;font-size:12px;color:#9cc3dd}
+.sitm.ms span,.sitm.ms em{color:#e35d5d}
+.sitln{margin-top:8px;font:600 14px Rajdhani,var(--head);color:#cfe3e8}.sitln b{color:#fff}
+.sitlink{background:none;border:0;color:#8fdcea;font:700 13px Rajdhani,var(--head);letter-spacing:.12em;padding:10px 0 0}
+.sitw{border:1px solid rgba(111,211,230,.35);background:rgba(4,14,18,.85);padding:9px 10px;margin-bottom:8px}
+.sitwh{display:flex;justify-content:space-between;align-items:center;font-family:Rajdhani,var(--head)}.sitwh b{font-size:17px;color:#fff;letter-spacing:.03em}
+.sitwh span{font-weight:700;font-size:12px;letter-spacing:.14em;color:#6fd3e6}.sitw.down .sitwh span{color:var(--amber)}
+.sitwy{font-size:12px;color:#9cc3dd;margin:2px 0 8px}
+.sitwr{display:flex;align-items:center;gap:6px;font:700 16px Rajdhani,var(--head);color:#cfe3e8}.sitwr i{flex:1}
+.sitwr input{width:64px;height:36px;background:rgba(4,14,18,.9);border:1px solid rgba(242,182,50,.6);color:var(--amber);font:700 18px Rajdhani,var(--head);text-align:center;border-radius:0;padding:0}
+.sitb2{height:36px;padding:0 12px;background:none;border:1px solid rgba(220,240,246,.5);color:#e8f6f9;font:700 12px Rajdhani,var(--head);letter-spacing:.14em}
+.sitb2.go{background:#f2f6f8;color:#05090c;border-color:#f2f6f8}
+.sitwk{border:1px solid rgba(111,211,230,.3)}
+.sitd{display:grid;grid-template-columns:46px 1fr 18px;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(111,211,230,.15);padding:8px 10px;color:#e8f6f9}
+.sitd:first-child{border-top:0}.sitd.past{opacity:.45}.sitd.now{background:rgba(111,211,230,.08)}
+.sdn{font:700 14px Rajdhani,var(--head);letter-spacing:.12em;color:#8fdcea;display:flex;flex-direction:column;line-height:1.1}.sdn em{font-style:normal;color:#e8f6f9;font-size:18px;letter-spacing:0}
+.sdp{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.sdp i{font-style:normal;font:600 14px Rajdhani,var(--head);background:rgba(232,246,249,.08);padding:2px 7px;letter-spacing:.02em}
+.sdp i.rest{color:#7fa9b3;background:none;padding-left:0}.sdp b{width:100%;font:700 12px Rajdhani,var(--head);letter-spacing:.14em;color:var(--amber)}
+.sde{color:#8fdcea;font-size:14px;text-align:right}
+.sitg{margin-top:10px}.sitcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sitc{background:var(--s1);border:1px solid var(--line2);color:var(--muted);font:600 14px Rajdhani,var(--head);padding:8px 11px;letter-spacing:.03em}
+.sitc.on{background:#8fdcea;border-color:#8fdcea;color:#03090c}
 .pri{font-family:var(--head);font-size:10px;letter-spacing:.14em;color:#ff6b6b;border:1px solid #ff6b6b;padding:1px 5px;margin-right:4px}
 .gm.gold{color:#f5c542}.gm.silver{color:#dfe6ea}.gm.bronze{color:#cd8b4f}
 details.mlog summary{cursor:pointer;list-style:none}
@@ -692,7 +724,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v49-local';
+const APP_VERSION = 'cf-v51-local';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -910,8 +942,9 @@ function render(){
   if (!B) { v.innerHTML = '<section><div class="card">Loading… <span class="muted small">The first load needs signal.</span></div></section>'; return; }
   $('#phase').textContent = B.phase; $('#phase').className = 'badge ' + B.phase;
   updateSync();
+  if (route === 'home' && sitDue()) { store.set('cf_sit_seen', mondayOf(todayStr())); navStack = ['home']; route = 'sitrep'; lastRoute = route; }
   if (!fresh() && connected() && Date.now() - (render.lastStale || 0) > 15000) { render.lastStale = Date.now(); setTimeout(refreshBoot, 0); }
-  const fn = { more: vMore, rank: () => { progTab = 'rank'; return vProgress(); }, home: vHome, session: vSession, run: vRun, swim: vSwim, daily: vDaily, event: vEvent, bench: vBench, settings: vSettings, rank: vRank, schedule: vSchedule, inbody: vInBody, report: vReport, progress: vProgress, plans: vPlans, history: vHistory, ops: vOps, mlog: vMlog }[route] || vHome;
+  const fn = { more: vMore, rank: () => { progTab = 'rank'; return vProgress(); }, home: vHome, session: vSession, run: vRun, swim: vSwim, daily: vDaily, event: vEvent, bench: vBench, settings: vSettings, rank: vRank, schedule: vSchedule, inbody: vInBody, report: vReport, progress: vProgress, plans: vPlans, history: vHistory, ops: vOps, mlog: vMlog, sitrep: vSitrep }[route] || vHome;
   v.innerHTML = fn();
   tabbar();
   if (route === 'ops' && opsTab === 'map') { const keep = $('#aoMap') && aoView.placed ? Object.assign({}, aoView) : null; aoMount(); if (keep) { aoView = keep; aoApply(); } aoView.placed = true; } else aoView.placed = false;
@@ -1107,7 +1140,7 @@ function mlOpen(id){ mlId = id; shots = []; go('mlog'); }
 function mlInit(m, sp, R){
   if (ML && ML.id === m.id) return ML;
   const n = sp.of || 0;
-  ML = { id: m.id, sf: m.kind === 'long' || sp.mode === 'shuttle' ? 'Road' : 'Treadmill', prep: {}, tick: [], f: {},
+  ML = { id: m.id, sf: m.kind === 'long' || sp.mode === 'shuttle' || /lunch/i.test(planFor(todayStr())) ? 'Road' : 'Treadmill', prep: {}, tick: [], f: {},
     W: R.ws || '', Rr: R.rs || '', ws: Array(n).fill(R.ws || ''), rs: Array(n).fill(R.rs || ''), n: null, even: false, sp: R.sp || '', wu: '' };
   mlKeep(); return ML;
 }
@@ -1898,7 +1931,7 @@ function vTodayOps(){
       <span class="ck">${f.done ? '✓' : ''}</span><span class="tl"><b>${esc(f.label)}</b><em>${esc(objFor(f) || sub(f))}</em></span><span class="tgo">${f.done ? '' : f === main ? (f.kind === 'start' ? 'START' : 'LOG') : '›'}</span></button>`).join('');
   const left = infos.filter(f => !f.done).length;
   const tom = planItems(planFor(addDaysStr(today, 1))).map(x => itemInfo(x).label).join(' + ') || 'nothing planned';
-  return `<div class="tops"><div class="th2"><span class="eyebrow2">TODAY // ${fmtDay(today).toUpperCase()}</span><span class="tleft">${infos.length ? (left ? left + ' TO DO' : 'ALL DONE') : ''}</span></div>
+  return `<div class="tops"><div class="th2"><span class="eyebrow2">TODAY // ${fmtDay(today).toUpperCase()}</span><button class="sitpill ${sitDone() ? '' : 'due'}" data-a="sit-open">SITREP</button><span class="tleft">${infos.length ? (left ? left + ' TO DO' : 'ALL DONE') : ''}</span></div>
     <div class="tlist">${restMsg || rows || '<div class="muted small">Nothing planned today.</div>'}</div>
     <div class="tnext">Tomorrow: ${esc(tom)} · <a href="#" data-a="go" data-v="schedule">Edit week</a></div></div>`;
 }
@@ -3566,6 +3599,125 @@ function vReport(){
   ${w.niggles.length ? `<section><div class="label">Niggles</div><div class="card list" style="padding:4px 16px">${w.niggles.map(n => `<div class="item"><span><b>${esc(n.ex)}</b><br><span class="muted small">${esc(n.text)}</span></span><span class="muted small">${weekdayOf(n.date)}</span></div>`).join('')}</div></section>` : ''}
   <section><button class="btn block" data-a="rep-copy">Copy report as text</button><div class="hint">Paste it into Notes, a message, or any AI chat for a second opinion.</div></section>`;
 }
+
+/* ---------- Monday SITREP: last week, weight changes, this week's plan ---------- */
+let sitDraft = null, sitPick = null;
+function sitDue(){
+  if (!fresh() || !B.history) return false;
+  const mon = mondayOf(todayStr()), h = HX();
+  if (store.get('cf_sit_seen', '') === mon) return false;
+  return h.sessions.length + h.runs.length > 0;               // nothing to report on a brand-new log
+}
+const sitDone = () => store.get('cf_sit_done', '') === mondayOf(todayStr());
+function sitInit(){
+  const mon = mondayOf(todayStr());
+  if (sitDraft && sitDraft.mon === mon) return sitDraft;
+  sitDraft = { mon, days: DAYS.map((d, i) => { const date = addDaysStr(mon, i); return { day: d, date, plan: planOn(date) || 'Rest' }; }), usual: false };
+  return sitDraft;
+}
+// where each of this week's Frostline missions most likely lands
+function sitMissions(days){
+  if (CAMPAIGN.off) return { at: {}, loose: [] };
+  const S = campaignState(), mon = mondayOf(todayStr());
+  const wi = S.started ? S.wi : (CAMPAIGN.start === mon ? 0 : -1);
+  if (wi < 0 || S.ended) return { at: {}, loose: [] };
+  const ms = S.ms.filter(m => m.week === wi && m.kind !== 'test'), used = {}, at = {}, loose = [];
+  const fits = (m, p) => m.kind === 'intervals' ? /interval/i.test(p) : m.kind === 'long' ? /long/i.test(p) : /run/i.test(p) && !/interval|long/i.test(p);
+  ms.forEach(m => { const d = days.find(x => !used[x.date] && fits(m, x.plan)) || (m.kind !== 'intervals' && m.kind !== 'long' ? days.find(x => !used[x.date] && /run/i.test(x.plan) && !/interval/i.test(x.plan)) : null);
+    if (d) { used[d.date] = 1; at[d.date] = m; } else loose.push(m); });
+  return { at, loose };
+}
+function sitOptions(cur){
+  const fixed = ['Run: Easy', 'Run: Easy (lunch)', 'Run: Intervals', 'Run: Long', 'Swim: Recovery', 'Event: Airsoft'];
+  const fromSched = (B.schedule || []).flatMap(r => planItems(r.plan)).filter(x => !/^rest/i.test(x));
+  const tmpl = Object.keys(B.templates || {});
+  return [...new Set(tmpl.concat(fixed, fromSched, planItems(cur).filter(x => !/^rest/i.test(x))))];
+}
+function sitPickHtml(){
+  const d = sitDraft.days[sitPick], on = planItems(d.plan), opts = sitOptions(d.plan);
+  const chip = (x, lab) => `<button class="sitc ${on.includes(x) ? 'on' : ''}" data-a="sit-tog" data-v="${esc(x)}">${esc(lab || x)}</button>`;
+  const grp = (t, list) => list.length ? `<div class="sitg"><div class="label">${t}</div><div class="sitcs">${list.map(x => chip(x, x.replace(/^(run|swim|event):\s*/i, ''))).join('')}</div></div>` : '';
+  return `<h2>${esc(fmtDay(d.date))}</h2>
+    ${grp('Gym and drills', opts.filter(x => B.templates && B.templates[x]))}
+    ${grp('Runs', opts.filter(x => /^run/i.test(x)))}
+    ${grp('Other', opts.filter(x => /^(swim|event)/i.test(x)))}
+    <div class="sitg"><div class="sitcs">${chip('Rest', 'Rest day')}</div></div>
+    <button class="btn block go" style="margin-top:12px" data-a="sit-pickdone">Done</button>`;
+}
+function vSitrep(){
+  const mon = mondayOf(todayStr()), last = addDaysStr(mon, -7), w = weekData(last), P = B.progress || {}, st = sitInit();
+  const sec = (n, t, body) => `<section class="mlsec"><div class="mlh"><span>${n}</span>${t}</div>${body}</section>`;
+  const stat = (k, v, s) => `<div class="sits"><span>${k}</span><b>${v}</b>${s ? `<em>${s}</em>` : ''}</div>`;
+  // 01 last week
+  const ratio = w.planned ? w.hit / w.planned : 1;
+  const verdict = !w.planned && !w.active ? 'Quiet week: nothing was logged.' : ratio >= 1 ? 'Full week. Every planned session done.' : ratio >= 0.75 ? 'Solid week, with a gap or two.' : ratio >= 0.5 ? 'Patchy week. Tighten it up.' : 'Week lost. Reset and go again.';
+  const mc = {}; w.missed.forEach(x => { const k = x.replace(/^\w{3} /, ''); mc[k] = (mc[k] || 0) + 1; });
+  const missed = Object.keys(mc).length ? 'Missed: ' + Object.keys(mc).map(k => k + (mc[k] > 1 ? ' ×' + mc[k] : '')).join(', ') + '.' : '';
+  const orders = [missed].concat(weekOrders(w).filter(x => !/target|^Missed:/i.test(x) && !/^Full week|^Nothing flagged/.test(x))).filter(Boolean).slice(0, 4);
+  let ops = '';
+  if (!CAMPAIGN.off) { const S = campaignState(), lw = S.started ? S.wi - 1 : -1;
+    const ms = lw >= 0 || S.ended ? S.ms.filter(m => m.week === (S.ended ? CAMPAIGN.weeks - 1 : lw)) : [];
+    if (ms.length) ops = `<div class="sitops"><div class="sitk">OP ${esc(CAMPAIGN.short)} // SECTOR ${ms[0].week + 1}</div>${ms.map(m => `<div class="sitm ${m.done ? 'ok' : m.status === 'missed' ? 'ms' : ''}"><span>${m.done && m.grade ? GRADE[m.grade][0] : m.done ? '✓' : '✗'}</span><b>${esc(m.name)}</b><em>${m.done && m.grade ? GRADE[m.grade][1] : m.done ? 'Complete' : 'Missed'}</em></div>`).join('')}</div>`; }
+  const ib = (B.inbody || []).filter(x => x.weight_kg), ibl = ib[ib.length - 1], ibp = ib[ib.length - 2];
+  const dlt = (a, b, u) => a !== null && b !== null && a !== undefined && b !== undefined ? ` (${a - b > 0 ? '+' : ''}${Math.round((a - b) * 10) / 10}${u})` : '';
+  const body = ibl && ibl.date >= addDaysStr(last, -7) ? `<div class="sitln">InBody ${esc(fmtDay(ibl.date))}: <b>${ibl.weight_kg} kg</b>${ibp ? dlt(ibl.weight_kg, ibp.weight_kg, '') : ''}${ibl.pbf_pct ? ` · <b>${ibl.pbf_pct}%</b> fat${ibp && ibp.pbf_pct ? dlt(ibl.pbf_pct, ibp.pbf_pct, '') : ''}` : ''}</div>` : '';
+  const s1 = `<div class="sitst">${stat('SESSIONS', w.planned ? w.hit + '/' + w.planned : w.hit || '0')}${stat('RUN', w.km + ' km', w.runs + ' run' + (w.runs === 1 ? '' : 's'))}${stat('XP', w.xp)}${stat('STREAK', P.streak || 0, 'days')}</div>
+    <div class="mlwhy">${esc(verdict)}</div>
+    ${orders.length ? `<div class="sitord">${orders.map(x => `<div>▸ ${esc(x)}</div>`).join('')}</div>` : ''}
+    ${ops}${body}${w.pbs.length ? `<div class="sitln">★ ${w.pbs.map(esc).join(' · ')}</div>` : ''}
+    <button class="sitlink" data-a="sit-report">Full report ›</button>`;
+  // 02 weights
+  sugCache = targetSuggestions();
+  const s2 = sugCache.length ? sugCache.map((s, i) => `<div class="sitw ${s.dir}"><div class="sitwh"><b>${esc(s.ex)}</b><span>${s.dir === 'up' ? '▲ UP' : '▼ EASE OFF'}</span></div>
+      <div class="sitwy">${esc(s.why)}.</div>
+      <div class="sitwr"><span>${s.from} →</span><input inputmode="decimal" id="sug${i}" value="${s.to}"><span>${s.unit || 'kg'}</span><i></i>
+        <button class="sitb2" data-a="tg-hold" data-v="${i}">HOLD</button><button class="sitb2 go" data-a="tg-ok" data-v="${i}">APPLY</button></div></div>`).join('')
+    : '<div class="mlwhy">■ No changes due. Hold every weight this week.</div><div class="hint">A weight goes up after a session where every set hit the target.</div>';
+  // 03 this week
+  const M = sitMissions(st.days), today = todayStr();
+  const usual = d => ((B.schedule || []).find(x => x.day === d.day) || {}).plan || 'Rest';
+  const s3 = `<div class="sitwk">${st.days.map((d, i) => { const items = planItems(d.plan).filter(x => !/^rest/i.test(x)), m = M.at[d.date], ch = d.plan !== usual(d);
+      return `<button class="sitd ${d.date < today ? 'past' : ''} ${d.date === today ? 'now' : ''}" data-a="sit-day" data-v="${i}"><span class="sdn">${d.day.toUpperCase()}<em>${new Date(d.date + 'T00:00:00').getDate()}</em></span>
+        <span class="sdp">${items.length ? items.map(x => `<i>${esc(itemInfo(x).label.replace(/^Rest day.*/, 'Rest'))}</i>`).join('') : '<i class="rest">Rest</i>'}${m ? `<b>→ ${esc(m.name.toUpperCase())}</b>` : ''}</span>
+        <span class="sde">${ch ? '●' : '›'}</span></button>`; }).join('')}</div>
+    ${M.loose.length ? `<div class="hint">No run day yet for: ${M.loose.map(m => esc(m.name)).join(', ')}.</div>` : ''}
+    <div class="mlli ${st.usual ? 'on' : ''}" style="margin-top:6px"><button type="button" class="mlck ${st.usual ? 'on' : ''}" data-a="sit-usual">${st.usual ? '✓' : ''}</button><span>Make this my usual week</span></div>
+    <div class="hint">Tap a day to change it. Changes only apply to this week unless you tick the box. ● marks a day that differs from your usual week.</div>`;
+  return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>
+  <div class="mlog sit"><div class="eyebrow">COMMANDO FIT // WEEK OF ${esc(fmtDay(mon).toUpperCase())}</div>
+    <div class="mlrhead">SITREP</div><h1 class="mlname">Monday briefing</h1>${sitDone() ? '<div class="mlwarn">Already confirmed this week. Changes save when you confirm again.</div>' : ''}
+    ${sec('01', 'LAST WEEK', s1)}${sec('02', 'WEIGHTS', s2)}${sec('03', 'THIS WEEK', s3)}
+    <button class="mlgo" data-a="sit-ok" style="margin-top:22px">CONFIRM ORDERS</button></div>`;
+}
+function sitSave(){
+  const st = sitInit(), today = todayStr(), usualOf = d => ((B.schedule || []).find(x => x.day === d.day) || {}).plan || 'Rest';
+  const inWeek = dt => dt >= st.mon && dt <= addDaysStr(st.mon, 6);
+  const notes = {}; (B.overrides || []).forEach(o => { notes[o.date] = o.note || ''; });
+  let week = B.schedule || [];
+  if (st.usual) week = DAYS.map(day => { const d = st.days.find(x => x.day === day); return { day, plan: /(^|\+)\s*event:/i.test(d.plan) ? usualOf(d) : d.plan, note: ((B.schedule || []).find(x => x.day === day) || {}).note || '' }; });
+  const usual = d => ((week.find(x => x.day === d.day) || {}).plan) || 'Rest';
+  const keep = (B.overrides_all || B.overrides || []).filter(o => !inWeek(o.date)).map(o => ({ date: o.date, plan: o.plan, note: notes[o.date] || '' }));
+  const mine = st.days.filter(d => d.plan !== usual(d)).map(d => ({ date: d.date, plan: d.plan, note: notes[d.date] || 'Set in the SITREP' }));
+  const ov = keep.concat(mine).sort((a, b) => a.date < b.date ? -1 : 1);
+  submit('saveSchedule', { week, overrides: ov }, 'Week plan');
+  B.schedule = week; B.overrides_all = ov.map(o => ({ date: o.date, plan: o.plan })); B.overrides = ov.filter(o => o.date >= today);
+  store.set('barker_boot', B); store.set('cf_sit_done', st.mon); store.set('cf_sit_seen', st.mon); sitDraft = null;
+  try { audio(); loadSfxB().then(() => { sfxB('hit', 0.3); setTimeout(() => sfxB('chirp', 0.07, 0.8), 220); }); } catch (e) {}
+  toast('Orders confirmed. Good week.'); go('home');
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a^="sit-"]'); if (!el) return;
+  const a = el.dataset.a, v = el.dataset.v;
+  if (a === 'sit-report') { repOffset = -1; go('report'); }
+  else if (a === 'sit-open') { sitDraft = null; go('sitrep'); }
+  else if (a === 'sit-day') { sitInit(); sitPick = Number(v); openModal(sitPickHtml()); }
+  else if (a === 'sit-tog') { const d = sitDraft.days[sitPick]; let it = planItems(d.plan).filter(x => !/^rest/i.test(x));
+    if (v === 'Rest') it = []; else it = it.includes(v) ? it.filter(x => x !== v) : it.concat([v]);
+    d.plan = it.length ? it.join(' + ') : 'Rest'; openModal(sitPickHtml()); render(); }
+  else if (a === 'sit-pickdone') { closeModal(); render(); }
+  else if (a === 'sit-usual') { sitInit().usual = !sitDraft.usual; render(); }
+  else if (a === 'sit-ok') sitSave();
+});
 
 /* ---------- progress charts ---------- */
 let progTab = 'rank', progEx = null, progMenu = false;

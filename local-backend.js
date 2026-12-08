@@ -298,6 +298,7 @@ function setup() {
   addLunchDrill_();
   lunchCadence_();
   lunchOrder_();
+  decPlan_();
   getFolder_();
   showKey();
   return 'Setup complete';
@@ -377,8 +378,44 @@ function addLunchDrill_() {
   props.setProperty('MIG_LUNCH', '1');
 }
 
+// One-off (Dann's sheet only): glute work for legs day, a Monday single-leg RDL add-on, the December week,
+// and the Bulgarian split squats from 3 Dec that were noted rather than logged.
+function decPlan_() {
+  if (typeof window !== 'undefined') return;                         // never in the on-device (friends) build
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('MIG_DEC_PLAN') === '1') return;
+  const T = readObjects_('Templates');
+  if (!T.some(function (t) { return t.template === 'Legs & Core'; })) { props.setProperty('MIG_DEC_PLAN', '1'); return; }
+  const exNames = readObjects_('Exercises').map(function (e) { return e.exercise; });
+  const addEx = [['Bulgarian split squat','reps_weight','per DB, reps per side','','Legs'], ['Single-leg RDL','reps_weight','one DB, reps per side','','Legs']]
+    .filter(function (r) { return exNames.indexOf(r[0]) === -1; });
+  if (addEx.length) { const ex = sheet_('Exercises'); ex.getRange(ex.getLastRow() + 1, 1, addEx.length, 5).setValues(addEx); }
+  const rows = [];
+  if (!T.some(function (t) { return t.template === 'Legs & Core' && t.exercise === 'Bulgarian split squat'; }))
+    rows.push({ template: 'Legs & Core', kind: 'gym', rounds: 1, rest_s: 90, order: 0, exercise: 'Bulgarian split squat', sets: 3, reps: 8, weight_kg: 12, note: '8 per leg, left first. Weight is per hand' });
+  if (!T.some(function (t) { return t.template === 'RDL add-on'; }))
+    rows.push({ template: 'RDL add-on', kind: 'gym', rounds: 1, rest_s: 60, order: 1, exercise: 'Single-leg RDL', sets: 3, reps: 8, weight_kg: 14, note: 'One DB in the opposite hand. 8 per leg, left first' });
+  appendObjects_('Templates', rows);
+  upsertTargets_([{ exercise: 'Bulgarian split squat', sets: 3, reps: 8, weight_kg: 12, note: '8 per leg, left first' },
+                  { exercise: 'Single-leg RDL', sets: 3, reps: 8, weight_kg: 14, note: '8 per leg, left first' }]);
+  // the December week, only if the schedule still has the old Monday push/pull
+  const sch = readObjects_('Schedule'), mon = sch.filter(function (r) { return r.day === 'Mon'; })[0];
+  if (mon && /^push\/pull/i.test(String(mon.plan || ''))) writeRows_('Schedule', [
+    ['Mon', 'Run: Easy (lunch) + RDL add-on', 'Easy run at lunch; RDL after work'], ['Tue', 'Push/Pull + Lunch Drill', ''], ['Wed', 'Run: Intervals + Lunch Drill', ''],
+    ['Thu', 'Legs & Core + Lunch Drill', ''], ['Fri', 'Rest', 'Gym closed'], ['Sat', 'Run: Long', 'Swap with Sunday if there is airsoft'], ['Sun', 'Pre-race circuit', 'Optional']]);
+  // 3 Dec: split squats were added to the session note, not the sets
+  const ses = readObjects_('Sessions').filter(function (r) { return fmtDate_(r.date) === '2026-12-03' && r.template === 'Legs & Core'; })[0];
+  if (ses && !readObjects_('Sets').some(function (r) { return r.session_id === ses.session_id && r.exercise === 'Bulgarian split squat'; })) {
+    const sets = [1, 2, 3].map(function (n) { return { session_id: ses.session_id, date: '2026-12-03', phase: ses.phase, template: 'Legs & Core', exercise: 'Bulgarian split squat',
+      set_no: n, measure: 'reps_weight', reps: 8, weight_kg: 12, load_note: 'per DB, reps per side', target_reps: 8, target_weight: 12, status: 'done',
+      note: n === 1 ? 'First time. Added from the session note' : '' }; });
+    appendObjects_('Sets', sets);
+  }
+  props.setProperty('MIG_DEC_PLAN', '1');
+}
+
 // New tabs appear automatically after an update: no need to re-run setup by hand.
-const SCHEMA_VER = '20';   // bump when a tab gains a column, so the column is added on the next request
+const SCHEMA_VER = '21';   // bump when a tab gains a column, so the column is added on the next request
 function ensureSchema_() {
   const ss = SpreadsheetApp.getActive();
   const missing = Object.keys(TABS).some(function (n) { return !ss.getSheetByName(n); });
