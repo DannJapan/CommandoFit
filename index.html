@@ -388,6 +388,12 @@ section{margin:22px 0}
 .sdp{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.sdp i{font-style:normal;font:600 14px Rajdhani,var(--head);background:rgba(232,246,249,.08);padding:2px 7px;letter-spacing:.02em}
 .sdp i.rest{color:#7fa9b3;background:none;padding-left:0}.sdp b{width:100%;font:700 12px Rajdhani,var(--head);letter-spacing:.14em;color:var(--amber)}
 .sde{color:#8fdcea;font-size:14px;text-align:right}
+.sitpill.wk{margin-left:0}
+.wpnav1{text-align:center;font:600 13px Rajdhani,var(--head);letter-spacing:.06em;color:#9cc3dd;margin:-4px 0 8px}.wpnav1 em{font-style:normal}
+.wpnav{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;text-align:center;margin-bottom:8px}
+.wpnav b{font:700 15px Rajdhani,var(--head);letter-spacing:.18em;color:#fff;display:block}.wpnav em{grid-column:2;font-style:normal;font-size:12px;color:#9cc3dd}
+.wpnav button{grid-row:1/3;height:40px;background:none;border:1px solid rgba(111,211,230,.45);color:#e8f6f9;font:700 22px var(--head)}.wpnav button:disabled{opacity:.25}
+.wpnav button:last-child{grid-column:3}
 .sitg{margin-top:10px}.sitcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .sitc{background:var(--s1);border:1px solid var(--line2);color:var(--muted);font:600 14px Rajdhani,var(--head);padding:8px 11px;letter-spacing:.03em}
 .sitc.on{background:#8fdcea;border-color:#8fdcea;color:#03090c}
@@ -724,7 +730,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v51-local';
+const APP_VERSION = 'cf-v52-local';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -944,7 +950,7 @@ function render(){
   updateSync();
   if (route === 'home' && sitDue()) { store.set('cf_sit_seen', mondayOf(todayStr())); navStack = ['home']; route = 'sitrep'; lastRoute = route; }
   if (!fresh() && connected() && Date.now() - (render.lastStale || 0) > 15000) { render.lastStale = Date.now(); setTimeout(refreshBoot, 0); }
-  const fn = { more: vMore, rank: () => { progTab = 'rank'; return vProgress(); }, home: vHome, session: vSession, run: vRun, swim: vSwim, daily: vDaily, event: vEvent, bench: vBench, settings: vSettings, rank: vRank, schedule: vSchedule, inbody: vInBody, report: vReport, progress: vProgress, plans: vPlans, history: vHistory, ops: vOps, mlog: vMlog, sitrep: vSitrep }[route] || vHome;
+  const fn = { more: vMore, rank: () => { progTab = 'rank'; return vProgress(); }, home: vHome, session: vSession, run: vRun, swim: vSwim, daily: vDaily, event: vEvent, bench: vBench, settings: vSettings, rank: vRank, schedule: vSchedule, inbody: vInBody, report: vReport, progress: vProgress, plans: vPlans, history: vHistory, ops: vOps, mlog: vMlog, sitrep: vSitrep, defweek: vSchedule }[route] || vHome;
   v.innerHTML = fn();
   tabbar();
   if (route === 'ops' && opsTab === 'map') { const keep = $('#aoMap') && aoView.placed ? Object.assign({}, aoView) : null; aoMount(); if (keep) { aoView = keep; aoApply(); } aoView.placed = true; } else aoView.placed = false;
@@ -1931,7 +1937,7 @@ function vTodayOps(){
       <span class="ck">${f.done ? '✓' : ''}</span><span class="tl"><b>${esc(f.label)}</b><em>${esc(objFor(f) || sub(f))}</em></span><span class="tgo">${f.done ? '' : f === main ? (f.kind === 'start' ? 'START' : 'LOG') : '›'}</span></button>`).join('');
   const left = infos.filter(f => !f.done).length;
   const tom = planItems(planFor(addDaysStr(today, 1))).map(x => itemInfo(x).label).join(' + ') || 'nothing planned';
-  return `<div class="tops"><div class="th2"><span class="eyebrow2">TODAY // ${fmtDay(today).toUpperCase()}</span><button class="sitpill ${sitDone() ? '' : 'due'}" data-a="sit-open">SITREP</button><span class="tleft">${infos.length ? (left ? left + ' TO DO' : 'ALL DONE') : ''}</span></div>
+  return `<div class="tops"><div class="th2"><span class="eyebrow2">TODAY // ${fmtDay(today).toUpperCase()}</span><button class="sitpill ${sitDone() ? '' : 'due'}" data-a="sit-open">SITREP</button><button class="sitpill wk" data-a="go" data-v="schedule">WEEK</button><span class="tleft">${infos.length ? (left ? left + ' TO DO' : 'ALL DONE') : ''}</span></div>
     <div class="tlist">${restMsg || rows || '<div class="muted small">Nothing planned today.</div>'}</div>
     <div class="tnext">Tomorrow: ${esc(tom)} · <a href="#" data-a="go" data-v="schedule">Edit week</a></div></div>`;
 }
@@ -1973,7 +1979,7 @@ function vMore(){
   </div></section>
   <section><div class="label">Set-up</div><div class="mlist">
     ${row('go', 'plans', 'Plans and targets', 'Edit sessions and phases')}
-    ${row('go', 'schedule', 'Weekly schedule', 'What happens each day')}
+    ${row('go', 'schedule', 'This week', 'Change a day for life getting in the way')}
     ${row('go', 'settings', 'Settings', 'Audio, reminders and connection')}
   </div></section>
   ${(B.recent || []).length ? `<section><div class="label">Recent sessions</div><div class="card list" style="padding:4px 16px">${B.recent.map(r => `<div class="item"><b>${esc(r.template || r.type)}</b><span class="muted">${fmtDay(r.date)} · ${esc(r.phase)}</span></div>`).join('')}</div></section>` : ''}`;
@@ -2164,21 +2170,6 @@ function planSelect(val, attrs){
   const opts = planOptions(); if (val && !opts.includes(val)) opts.push(val);
   return `<select ${attrs}><option value="">—</option>${opts.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
 }
-function vSchedule(){
-  if (!schedDraft) schedDraft = { week: DAYS.map(d => ({ day: d, plan: ((B.schedule || []).find(x => x.day === d) || {}).plan || 'Rest' })), overrides: (B.overrides || []).map(o => Object.assign({}, o)) };
-  const wk = schedDraft.week.map((d, i) => { const it = planItems(d.plan);
-    return `<div class="sched-row"><b>${d.day}</b>${planSelect(it[0] || '', `data-sw="${i}" data-slot="0"`)}${planSelect(it[1] || '', `data-sw="${i}" data-slot="1"`)}</div>`; }).join('');
-  const ov = schedDraft.overrides.sort((a, b) => a.date < b.date ? -1 : 1).map((o, i) => `<div class="item"><span><b>${fmtDay(o.date)}</b> · ${esc(o.plan)}</span><button class="mini" data-a="ov-del" data-v="${i}">✕</button></div>`).join('');
-  return `<div class="line-title"><button class="back" data-a="back">← Back</button></div><div class="page-h"><h1>Schedule</h1><div class="sub">Your default week. The home screen shows today's plan from this.</div></div>
-  <section><div class="label">Default week</div>${wk}</section>
-  <section><div class="label">One-off days</div>
-    ${ov ? `<div class="card list" style="padding:4px 16px;margin-bottom:10px">${ov}</div>` : '<div class="hint" style="margin-bottom:10px">None. Use these for race day, taper tweaks or a swapped session.</div>'}
-    <div class="form"><div class="f"><label>Date</label>${dateField('id="ovDate"')}</div>
-      <div class="two"><div class="f"><label>Plan</label>${planSelect('', 'id="ovA"')}</div><div class="f"><label>Plus</label>${planSelect('', 'id="ovB"')}</div></div>
-      <button class="btn block" type="button" data-a="ov-add">Add one-off day</button></div></section>
-  <section><button class="btn block go fwd" data-a="sched-save">Save schedule</button></section>`;
-}
-
 function setFields(it, i, j, s){
   const d = `data-i="${i}" data-j="${j}"`;
   const repsField = s.splitOn
@@ -2626,7 +2617,7 @@ function vSettings(){
   <section class="form"><div class="two"><div class="f"><label>Time to get in position (sec)</label><input id="setupT" inputmode="numeric" value="${esc(settings.setup)}"></div>
   <div class="f"><label>Countdown beeps (non-voice)</label><input id="leadIn" inputmode="numeric" value="${esc(settings.lead)}"></div></div>
   <div class="hint">Start → "Push-up cadence" → "Adopt the position" → this many seconds → "Stand by" → 3, 2, 1.</div></section>
-  <section><div class="label">Weekly schedule</div><button class="btn block" data-a="go" data-v="schedule">Edit week and one-off days</button></section>
+  <section><div class="label">Weekly schedule</div><button class="btn block" data-a="go" data-v="defweek">Change default week</button><div class="hint">Your usual week. Adjust a single week from the WEEK button on Home or in the Monday SITREP.</div></section>
   ${window.LOCAL ? LOCAL.settingsHtml() : vNudges()}
   <section><div class="label">App</div><div class="card small"><span class="muted">Version ${esc(APP_VERSION)}</span>
     <div class="big-btns"><button class="btn" data-a="app-update">Check for update</button>${window.LOCAL ? '' : '<button class="btn" data-a="app-backup">Back up my sheet</button>'}</div>
@@ -3204,7 +3195,7 @@ document.addEventListener('click', e => {
   const a = el.dataset.a, v = el.dataset.v, i = el.dataset.i, j = el.dataset.j;
   const it = S && i !== undefined ? S.items[Number(i)] : null;
   switch (a) {
-    case 'go': e.preventDefault(); if (v === 'run' || v === 'swim') { shots = []; formPrefill = {}; } if (v === 'event') formPrefill = {}; if (v === 'daily') { dailyState = null; dailyDate = null; } if (v === 'schedule') schedDraft = null; go(v); break;
+    case 'go': e.preventDefault(); if (v === 'run' || v === 'swim') { shots = []; formPrefill = {}; } if (v === 'event') formPrefill = {}; if (v === 'daily') { dailyState = null; dailyDate = null; } if (v === 'schedule' || v === 'defweek') { schedDraft = null; wp = null; wpTab = v === 'defweek' ? 'usual' : 'week'; wpOff = 0; } go(v); break;
     case 'rank-view': closeModal(); go('rank'); break;
     case 'log-sheet': logSheet(); break;
     case 'zen-play': zenPlay(Number(el.dataset.i)); break;
@@ -3681,8 +3672,7 @@ function vSitrep(){
         <span class="sdp">${items.length ? items.map(x => `<i>${esc(itemInfo(x).label.replace(/^Rest day.*/, 'Rest'))}</i>`).join('') : '<i class="rest">Rest</i>'}${m ? `<b>→ ${esc(m.name.toUpperCase())}</b>` : ''}</span>
         <span class="sde">${ch ? '●' : '›'}</span></button>`; }).join('')}</div>
     ${M.loose.length ? `<div class="hint">No run day yet for: ${M.loose.map(m => esc(m.name)).join(', ')}.</div>` : ''}
-    <div class="mlli ${st.usual ? 'on' : ''}" style="margin-top:6px"><button type="button" class="mlck ${st.usual ? 'on' : ''}" data-a="sit-usual">${st.usual ? '✓' : ''}</button><span>Make this my usual week</span></div>
-    <div class="hint">Tap a day to change it. Changes only apply to this week unless you tick the box. ● marks a day that differs from your usual week.</div>`;
+    <div class="hint">Tap a day to change it. Changes only apply to this week. ● marks a day that differs from your default week (Settings → Change default week).</div>`;
   return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>
   <div class="mlog sit"><div class="eyebrow">COMMANDO FIT // WEEK OF ${esc(fmtDay(mon).toUpperCase())}</div>
     <div class="mlrhead">SITREP</div><h1 class="mlname">Monday briefing</h1>${sitDone() ? '<div class="mlwarn">Already confirmed this week. Changes save when you confirm again.</div>' : ''}
@@ -3717,6 +3707,87 @@ document.addEventListener('click', e => {
   else if (a === 'sit-pickdone') { closeModal(); render(); }
   else if (a === 'sit-usual') { sitInit().usual = !sitDraft.usual; render(); }
   else if (a === 'sit-ok') sitSave();
+});
+
+/* ---------- Week plan: this week (one-off changes) and usual week ---------- */
+let wp = null, wpTab = 'week', wpOff = 0, wpPick = null;
+function wpInit(){
+  if (wp) return wp;
+  const notes = {}; (B.overrides || []).forEach(o => { notes[o.date] = o.note || ''; });
+  wp = { usual: {}, ov: {}, note: notes, dirty: false };
+  DAYS.forEach(d => { wp.usual[d] = ((B.schedule || []).find(x => x.day === d) || {}).plan || 'Rest'; });
+  (B.overrides_all || B.overrides || []).forEach(o => { wp.ov[o.date] = o.plan || 'Rest'; });
+  return wp;
+}
+const wpPlan = date => wp.ov[date] !== undefined ? wp.ov[date] : wp.usual[weekdayOf(date)] || 'Rest';
+function wpChips(plan){
+  const opts = sitOptions(plan).concat((B.upcoming || []).map(e => 'Event: ' + e.name)), on = planItems(plan);
+  const uniq = [...new Set(opts)];
+  const chip = x => `<button class="sitc ${on.includes(x) ? 'on' : ''}" data-a="wp-tog" data-v="${esc(x)}">${esc(x.replace(/^(run|swim|event):\s*/i, ''))}</button>`;
+  const grp = (t, list) => list.length ? `<div class="sitg"><div class="label">${t}</div><div class="sitcs">${list.map(chip).join('')}</div></div>` : '';
+  return grp('Gym and drills', uniq.filter(x => B.templates && B.templates[x])) + grp('Runs', uniq.filter(x => /^run/i.test(x)))
+    + grp('Events and other', uniq.filter(x => /^(swim|event)/i.test(x))) + `<div class="sitg"><div class="sitcs"><button class="sitc ${on.length && !on.every(x => /^rest/i.test(x)) ? '' : 'on'}" data-a="wp-tog" data-v="Rest">Rest day</button></div></div>`;
+}
+function wpPickHtml(){
+  const p = wpPick, plan = p.date ? wpPlan(p.date) : wp.usual[p.day];
+  const title = p.date ? fmtDay(p.date) : 'Every ' + p.day;
+  const back = p.date && wp.ov[p.date] !== undefined ? `<button class="btn block" style="margin-top:8px" data-a="wp-reset1">Back to default: ${esc(wp.usual[weekdayOf(p.date)])}</button>` : '';
+  return `<h2>${esc(title)}</h2>${p.date ? '<div class="hint">Only changes this date.</div>' : '<div class="hint">Changes every week from now on. Changes made to a single week stay as they are.</div>'}
+    ${wpChips(plan)}${back}<button class="btn block go" style="margin-top:12px" data-a="wp-done">Done</button>`;
+}
+function vSchedule(){
+  wpInit();
+  const today = todayStr(), mon = addDaysStr(mondayOf(today), wpOff * 7);
+  const row = (key, lab, sub, plan, changed, extra, dim, now) => { const items = planItems(plan).filter(x => !/^rest/i.test(x));
+    return `<button class="sitd ${dim ? 'past' : ''} ${now ? 'now' : ''}" data-a="wp-day" data-v="${key}"><span class="sdn">${lab}<em>${sub}</em></span>
+      <span class="sdp">${items.length ? items.map(x => `<i>${esc(itemInfo(x).label.replace(/^Rest day.*/, 'Rest'))}</i>`).join('') : '<i class="rest">Rest</i>'}${extra || ''}</span><span class="sde">${changed ? '●' : '›'}</span></button>`; };
+  let body;
+  if (wpTab === 'week') {
+    const days = DAYS.map((d, i) => { const date = addDaysStr(mon, i); return { day: d, date, plan: wpPlan(date) }; });
+    const M = wpOff === 0 ? sitMissions(days) : { at: {}, loose: [] };
+    const any = days.some(d => wp.ov[d.date] !== undefined && !/(^|\+\s*)event:/i.test(wp.ov[d.date]));
+    body = `<div class="wpnav1"><em>${esc(fmtDay(mon))} – ${esc(fmtDay(addDaysStr(mon, 6)))}</em></div>
+      <div class="sitwk">${days.map(d => row(d.date, d.day.toUpperCase(), new Date(d.date + 'T00:00:00').getDate(), d.plan, wp.ov[d.date] !== undefined && wp.ov[d.date] !== wp.usual[d.day],
+        M.at[d.date] ? `<b>→ ${esc(M.at[d.date].name.toUpperCase())}</b>` : '', d.date < today, d.date === today)).join('')}</div>
+      ${M.loose.length ? `<div class="hint">No run day yet for: ${M.loose.map(m => esc(m.name)).join(', ')}.</div>` : ''}
+      <div class="hint">Tap a day to change just that date. ● marks a change from your default week, which lives in Settings.</div>
+      ${any ? '<button class="sitlink" data-a="wp-resetwk">Reset this week to default ›</button>' : ''}`;
+  } else {
+    body = `<div class="sitwk">${DAYS.map(d => row(d, d.toUpperCase(), '', wp.usual[d], false, '', false, false)).join('')}</div>
+      <div class="hint">Every week starts from this. Use the WEEK button on Home or the Monday SITREP to change a single week.</div>`;
+  }
+  return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>
+  <div class="mlog sit"><div class="eyebrow">COMMANDO FIT // ${wpTab === 'week' ? 'ORDERS' : 'SETTINGS'}</div><div class="mlrhead">${wpTab === 'week' ? 'THIS WEEK' : 'DEFAULT WEEK'}</div>
+    <section class="mlsec">${body}</section>
+    <button class="mlgo" data-a="wp-save" style="margin-top:20px">${wp.dirty ? 'SAVE CHANGES' : 'DONE'}</button></div>`;
+}
+function wpSave(){
+  if (!wp.dirty) { wp = null; return goBack(); }
+  const today = todayStr();
+  const week = DAYS.map(d => ({ day: d, plan: wp.usual[d] || 'Rest', note: ((B.schedule || []).find(x => x.day === d) || {}).note || '' }));
+  const ov = Object.keys(wp.ov).filter(dt => wp.ov[dt] !== wp.usual[weekdayOf(dt)] || /(^|\+\s*)event:/i.test(wp.ov[dt])).sort()
+    .map(dt => ({ date: dt, plan: wp.ov[dt], note: wp.note[dt] || '' }));
+  submit('saveSchedule', { week, overrides: ov }, 'Week plan');
+  B.schedule = week; B.overrides_all = ov.map(o => ({ date: o.date, plan: o.plan })); B.overrides = ov.filter(o => o.date >= today);
+  store.set('barker_boot', B); wp = null; sitDraft = null; toast('Week plan saved'); goBack();
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a^="wp-"]'); if (!el || !wp) return;
+  const a = el.dataset.a, v = el.dataset.v;
+  if (a === 'wp-tab') { wpTab = v; render(); }
+  else if (a === 'wp-wk') { wpOff = Math.max(0, Math.min(4, wpOff + Number(v))); render(); }
+  else if (a === 'wp-day') { wpPick = /^\d{4}-/.test(v) ? { date: v } : { day: v }; openModal(wpPickHtml()); }
+  else if (a === 'wp-tog') { const p = wpPick, cur = p.date ? wpPlan(p.date) : wp.usual[p.day];
+    let it = planItems(cur).filter(x => !/^rest/i.test(x)); it = v === 'Rest' ? [] : it.includes(v) ? it.filter(x => x !== v) : it.concat([v]);
+    const plan = it.length ? it.join(' + ') : 'Rest';
+    if (p.date) { if (plan === wp.usual[weekdayOf(p.date)]) delete wp.ov[p.date]; else wp.ov[p.date] = plan; } else wp.usual[p.day] = plan;
+    wp.dirty = true; openModal(wpPickHtml()); render(); }
+  else if (a === 'wp-reset1') { delete wp.ov[wpPick.date]; wp.dirty = true; openModal(wpPickHtml()); render(); }
+  else if (a === 'wp-done') { closeModal(); render(); }
+  else if (a === 'wp-resetwk') { const mon = addDaysStr(mondayOf(todayStr()), wpOff * 7);
+    for (let i = 0; i < 7; i++) { const dt = addDaysStr(mon, i); if (wp.ov[dt] !== undefined && !/(^|\+\s*)event:/i.test(wp.ov[dt])) delete wp.ov[dt]; }
+    wp.dirty = true; render(); }
+  else if (a === 'wp-save') wpSave();
 });
 
 /* ---------- progress charts ---------- */
@@ -3796,7 +3867,7 @@ function vPlans(){
       <div class="f"><label>Phase</label><select id="phType">${opt(['Recovery', 'Deload', 'Taper', 'Race', 'Build', 'Medical'], 'Recovery')}</select></div>
       <button class="btn block" type="button" data-a="ph2-add">Add phase</button></div>
     <div class="hint">Anything outside these dates counts as Build. Taper, Race, Recovery and Deload weeks are shaded on charts, ignored for target changes, and don't count against your rank.</div></section>
-  <section><div class="label">Schedule</div><button class="btn block" data-a="go" data-v="schedule">Edit weekly schedule</button></section>`;
+  <section><div class="label">Schedule</div><button class="btn block" data-a="go" data-v="defweek">Change default week</button></section>`;
 }
 function draftFrom(t){
   return { old: t.name, name: t.name, kind: t.kind || 'gym', rounds: t.rounds || 1, rest_s: t.rest_s || 90, items: t.items.map(i => { const tg = (t.kind !== 'circuit' && B.targets[i.exercise]) || {};
