@@ -730,7 +730,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v52-local';
+const APP_VERSION = 'cf-v54-local';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1023,9 +1023,77 @@ const CAMPAIGN = {"id": "frostline", "name": "Operation Frostline", "short": "FR
 const RUN_MIN_S = 1200;
 const isRun = r => r && r.type !== 'Yomp' && num(r.s) >= RUN_MIN_S;
 const OPS_MIN = CAMPAIGN.missions.map((m, i) => ({ id: m[0], kind: m[1], min: m[2], name: m[3], detail: m[4], brief: m[5], week: Math.floor(i / 3), n: i % 3 }));
-function opsText(id){ if (id === 'intro') return CAMPAIGN.intro; const m = OPS_MIN.find(x => x.id === id); return m ? m.brief : (CAMPAIGN.lines[id] || ''); }
+function opsText(id){ if (id === 'intro') return CAMPAIGN.intro; if (/c$/.test(id) && COMBAT[id.slice(0, -1)]) return COMBAT[id.slice(0, -1)][1]; const m = OPS_MIN.find(x => x.id === id); return m ? m.brief : (CAMPAIGN.lines[id] || ''); }
 function medicalDays(){ const o = {}; (B.phases || []).filter(p => p.phase === 'Medical').forEach(p => { for (let x = p.start; x && x <= p.end; x = addDaysStr(x, 1)) o[x] = p.notes || 'Medical'; }); return o; }
 function activeChit(){ const t = todayStr(); return (B.phases || []).find(p => p.phase === 'Medical' && p.start <= t && p.end >= t) || null; }
+
+/* ---------- Combat days: an airsoft game in a long-run week replaces that week's long run ---------- */
+const COMBAT = {
+  w2m3: ['WHITE WOLF', "Mission three, codename White Wolf. Situation: the road network is mapped, and an enemy patrol has walked straight into it. Command is sending us in. Mission: a full day of live contact. Execution: short rushes, cover to cover, and stay low. Drink between every engagement, eat at lunch, and keep moving all day. Five hours in the field earns the star."],
+  w3m3: ['QUIET STORM', "Mission three, codename Quiet Storm. Situation: the lie-up has been compromised, and we fight our way out. Mission: a day of live contact. Execution: this is still a lie-up week, so pick your moments. Sprint when it matters, walk when it doesn't, and drink at every opportunity. Five hours in the field earns the star."],
+  w4m3: ['DEEP STRIKE', "Mission three, codename Deep Strike. Situation: we've found them, and command wants it finished before the new year. Mission: the biggest day of the operation, in live contact. Execution: eat well the night before, have breakfast early, and pace yourself across the whole day. The last fight counts as much as the first. Five hours in the field earns the star."],
+  w5m3: ['IRON DAWN', "Mission three, codename Iron Dawn. Situation: new year, and the target is in sight. Mission: a full day of live contact on the objective. Execution: move with purpose, stay low, and keep your head up. Look after your legs, because the final objective is one week out. Five hours in the field earns the star."]
+};
+const combatEvt = (mon, sun) => { const all = (HX().events || []).concat(B.upcoming || []);
+  return all.filter(e => e.type === 'Airsoft' && e.date >= mon && e.date <= sun).sort((a, b) => (b.status === 'done') - (a.status === 'done') || (a.date < b.date ? -1 : 1))[0] || null; };
+function combatMark(m, mon, sun){
+  if (m.kind !== 'long' || !COMBAT[m.id] || CAMPAIGN.id !== 'frostline') return;
+  const e = combatEvt(mon, sun); if (!e) return;
+  m.combat = e; m.longName = m.name; m.name = COMBAT[m.id][0]; m.brief = COMBAT[m.id][1];
+  m.detail = `Combat day: ${e.name}, ${fmtDay(e.date)}. 5+ hours in the field (or a ${m.min} min long run)`;
+}
+const combatGrade = e => { const h = num(e.duration_h); return h === '' || h === 0 ? 'met' : h >= 5 ? 'above' : h >= 3 ? 'met' : 'below'; };
+let CB = null;
+function vCombatLog(m){
+  const e = m.combat, mi = OPS_MIN.findIndex(x => x.id === m.id);
+  if (!CB || CB.id !== m.id) CB = store.get('cf_cblog', null); if (!CB || CB.id !== m.id) CB = { id: m.id, prep: {}, f: {} };
+  const ck = (on, attr) => `<button type="button" class="mlck ${on ? 'on' : ''}" ${attr}>${on ? '✓' : ''}</button>`;
+  const sec = (n, t, body) => `<section class="mlsec"><div class="mlh"><span>${n}</span>${t}</div>${body}</section>`;
+  const prep = ['Kit packed: gun charged, mags loaded, eye protection', 'Water: 2–3 L, plus electrolytes', 'Breakfast 2–3 hours before, and snacks for between games',
+    'Warm up before game one: leg swings, hip openers, 3 short sprints', 'Watch: start an "Other" workout when the first game starts', 'Afterwards: eat within an hour, and do the stretches tonight']
+    .map((t, i) => `<div class="mlli ${CB.prep[i] ? 'on' : ''}">${ck(CB.prep[i], `data-cb="prep" data-i="${i}"`)}<span>${esc(t)}</span></div>`).join('');
+  const val = k => esc(CB.f[k] || '');
+  const std = `<div class="mlspd"><label><span>STANDARD</span><b>3 h</b><em>in the field</em></label><label><span>ABOVE ★</span><b>5 h+</b><em>in the field</em></label></div>
+    <div class="mlwhy">Count the hours from the first game to the last, breaks included. No game after all? A ${m.min} min long run still completes the mission.</div>`;
+  const done = m.done && m.live ? `<div class="mlwarn">Logged: ${esc(m.live.name)}, ${num(m.live.duration_h) || '?'} h. ${GRADE[m.grade][0]} ${GRADE[m.grade][1]}.</div>` : '';
+  const deb = `<details class="mlpaste"><summary>PASTE FROM CLAUDE</summary><div class="hint">Send Claude your watch screenshots and paste the block back here.</div>
+      <textarea id="cbPaste" placeholder="Paste the block here" style="min-height:70px;font-family:monospace;font-size:13px;margin-top:8px"></textarea>
+      <button class="btn block" type="button" style="margin-top:8px" data-cb="paste">Fill in below</button></details>
+    <form class="form" id="f" onsubmit="return false"><div class="f"><label>Date</label>${dateField('name="date"', CB.f.date || e.date)}</div>
+    <div class="two"><div class="f"><label>Hours in the field</label><input name="duration_h" inputmode="decimal" value="${val('duration_h')}" placeholder="6"></div>
+      <div class="f"><label>Distance (km, watch)</label><input name="distance_km" inputmode="decimal" value="${val('distance_km')}"></div></div>
+    <div class="three"><div class="f"><label>Avg HR</label><input name="avg_hr" inputmode="numeric" value="${val('avg_hr')}"></div>
+      <div class="f"><label>Effort 1–10</label><input name="effort" inputmode="numeric" value="${val('effort')}"></div>
+      <div class="f"><label>Kit kg</label><input name="kit_kg" inputmode="decimal" value="${val('kit_kg')}"></div></div>
+    <div class="f"><label>Result</label><input name="result" value="${val('result')}" placeholder="games played, wins, best moment"></div>
+    <div class="f"><label>Notes</label><textarea name="notes">${val('notes')}</textarea></div>
+    <button class="mlgo" type="button" data-cb="save">LOG COMBAT DAY</button></form>`;
+  return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>
+  <div class="mlog"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1} // COMBAT DAY</div>
+    <div class="mlrhead">OBJECTIVE ${NATO[mi]}</div><h1 class="mlname">${esc(m.name)}</h1><div class="mltask">// <b>TASK</b>: ${esc(e.name)}, ${esc(fmtDay(e.date))}. A full day of live contact.</div>${done}
+    ${sec('01', 'PREP', prep)}${sec('02', 'STANDARD', std)}${sec('03', 'DEBRIEF', deb)}</div>`;
+}
+function cbForm(){ if (!$('#f') || !CB) return; CB.f = formData(); store.set('cf_cblog', CB); }
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-cb]'); if (!el || route !== 'mlog' || !CB) return;
+  const k = el.dataset.cb, m = mlMission(mlId); if (!m || !m.combat) return;
+  cbForm();
+  if (k === 'prep') { const i = el.dataset.i; CB.prep[i] = !CB.prep[i]; store.set('cf_cblog', CB); const y = scrollY; render(); scrollTo(0, y); }
+  else if (k === 'paste') { let o; try { o = JSON.parse(($('#cbPaste').value || '').trim()); } catch (e) { return toast("That block doesn't look right", true); }
+    ['date', 'duration_h', 'distance_km', 'avg_hr', 'effort', 'kit_kg', 'result', 'notes'].forEach(x => { if (o[x] !== undefined) CB.f[x] = String(o[x]); });
+    if (o.hr && !o.avg_hr) CB.f.avg_hr = String(o.hr); store.set('cf_cblog', CB); render(); toast('Filled in. Check and log it'); }
+  else if (k === 'save') {
+    const f = CB.f; if (!num(f.duration_h)) return toast('Add the hours in the field', true);
+    const extra = [num(f.avg_hr) ? 'Avg HR ' + num(f.avg_hr) + '.' : '', num(f.effort) ? 'Effort ' + num(f.effort) + '/10.' : ''].filter(Boolean).join(' ');
+    const p = { date: f.date || m.combat.date, name: m.combat.name, type: 'Airsoft', status: 'done', duration_h: num(f.duration_h), distance_km: num(f.distance_km), kit_kg: num(f.kit_kg),
+      result: f.result || '', notes: [m.name + ' (combat day).', extra, f.notes].filter(Boolean).join(' ') };
+    submit('saveEvent', p, m.combat.name);
+    const h = B.history; if (h && h.events) { h.events = h.events.filter(x => !(x.type === 'Airsoft' && x.date === p.date && x.status === 'upcoming')).concat([p]); }
+    B.upcoming = (B.upcoming || []).filter(x => !(x.type === 'Airsoft' && x.date === p.date));
+    store.set('barker_boot', B); CB = null; store.set('cf_cblog', null); mlId = null; toast(m.name + ' logged'); go('home');
+  }
+});
+document.addEventListener('input', ev => { if (route === 'mlog' && CB && ev.target.closest('#f')) cbForm(); });
 
 // Missions inside a week can be done in any order, except: a slot missed last week becomes this week's PRIORITY TARGET,
 // and the other missions stay locked until it's done.
@@ -1037,12 +1105,15 @@ function campaignState(){
   let prevMissed = [];
   weeks.forEach((mon, w) => {
     const sun = addDaysStr(mon, 6);
+    ms.filter(m => m.week === w).forEach(m => combatMark(m, mon, sun));
     let pool = h.runs.filter(r => r.date >= mon && r.date <= sun && isRun(r)).sort(byDate);
     const take = (pred, pick, id) => { const cand = pool.filter(r => (!r.mission || r.mission === id) && pred(r)); if (!cand.length) return null; const r = pick ? pick(cand) : cand[0]; pool = pool.filter(x => x !== r); return r; };
     const assign = (m, from) => {
       const own = take(r => r.mission === m.id && r.date >= from, null, m.id);
       if (own) m.run = own;
       else if (m.kind === 'intervals') m.run = take(r => r.date >= from && /interval|tempo/i.test(r.type || ''), null, m.id);
+      else if (m.kind === 'strides') m.run = take(r => r.date >= from && /stride/i.test((r.type || '') + ' ' + (r.notes || '')), null, m.id);
+      else if (m.kind === 'long' && m.combat && (m.live = h.events.find(e => e.status === 'done' && e.type === 'Airsoft' && e.date >= mon && e.date >= from && e.date <= sun) || null)) {}
       else if (m.kind === 'long') {
         m.run = take(r => r.date >= from && num(r.s) >= m.min * 48, cand => cand.reduce((a, b) => num(b.s) > num(a.s) ? b : a), m.id);
         if (!m.run) m.live = h.events.find(e => e.status === 'done' && e.type === 'Airsoft' && e.date >= mon && e.date >= from && e.date <= sun && (num(e.duration_h) || 0) >= 3) || null;
@@ -1070,10 +1141,11 @@ function campaignState(){
 // met / above / below the standard for a completed mission
 function gradeOf(m){
   if (!m.done) return null;
-  if (m.live) return 'met';
+  if (m.live) return m.combat ? combatGrade(m.live) : 'met';
   if (m.kind === 'test') { const v = bleepNum(m.bench.result); return v >= bleepNum('9.7') ? 'above' : v > bleepNum('8.5') ? 'met' : 'below'; }
   const s = num(m.run.s) || 0, z = num(m.run.z2p), full = s >= m.min * 57;
   if (m.kind === 'easy') return full ? (z !== '' && z >= 80 ? 'above' : 'met') : 'below';
+  if (m.kind === 'strides') { const o = mlReps(m.run); if (!full) return 'below'; return o && o.of ? (o.n >= o.of ? 'above' : 'met') : /all (6|six)|\[all reps\]/i.test(m.run.notes || '') ? 'above' : 'met'; }
   if (m.kind === 'long') return full && z !== '' && z >= 80 ? 'above' : 'met';
   if (m.kind === 'intervals') { const o = mlReps(m.run); if (o && o.of) return o.n >= o.of && o.even ? 'above' : 'met';
     const pp = mlPast(m.run); if (pp && pp.all && pp.even) return 'above';
@@ -1191,6 +1263,7 @@ const mlPrepItems = (m, sp, st, R) => {
 };
 function vMlog(){
   const m = mlMission(mlId); if (!m || m.kind === 'test') { mlId = null; return vHome(); }
+  if (m.combat) return vCombatLog(m);
   const sp = mlSpec(m), R = mlRec(m, sp, m.run), st = mlInit(m, sp, R), tm = st.sf === 'Treadmill', mi = OPS_MIN.findIndex(x => x.id === m.id);
   const ck = (on, attr) => `<button type="button" class="mlck ${on ? 'on' : ''}" ${attr}>${on ? '✓' : ''}</button>`;
   const sec = (n, t, body) => `<section class="mlsec"><div class="mlh"><span>${n}</span>${t}</div>${body}</section>`;
@@ -1311,7 +1384,7 @@ function mlSave(m, sp){
   else if (tm && num(st.sp)) { reps = JSON.stringify({ sp: num(st.sp) }); sum = `Treadmill ${kmh(num(st.sp))} km/h, 1%.`; }
   const tags = (all ? ' [all reps]' : '') + (even && sp.mode !== 'strides' ? ' [even]' : '');
   f.notes = [m.name + ': ' + sum + tags, f.notes].filter(Boolean).join(' ').trim();
-  f.run_type = sp.kind === 'intervals' ? 'Intervals' : sp.kind === 'long' ? 'Long' : sp.kind === 'strides' ? 'Easy' : 'Zone 2';
+  f.run_type = sp.kind === 'intervals' ? 'Intervals' : sp.kind === 'long' ? 'Long' : sp.kind === 'strides' ? 'Strides' : 'Zone 2';
   f.surface = sp.mode === 'shuttle' ? 'Track' : st.sf;
   const p = runPayload(f); p.mission = m.id; p.reps = reps;
   submit('saveRun', p, 'Run');
@@ -1375,7 +1448,7 @@ function sfxB(name, gain, rate){
   try { const a = audio(); if (!SFXB.buf || SFXB.ctx !== a || !SFXB.map[name]) return; const [o, d] = SFXB.map[name];
     const s = a.createBufferSource(), g = a.createGain(); s.buffer = SFXB.buf; s.playbackRate.value = rate || 1; g.gain.value = gain; s.connect(g).connect(out()); s.start(a.currentTime, o, d); } catch (e) {}
 }
-const bedFor = (id, m) => id === 'intro' ? 'intro' : m.kind === 'test' ? 'final' : m.kind === 'easy' || m.kind === 'long' ? 'chill' : 'drive';
+const bedFor = (id, m) => id === 'intro' ? 'intro' : m.kind === 'test' ? 'final' : m.combat ? 'drive' : m.kind === 'easy' || m.kind === 'long' ? 'chill' : 'drive';
 function stopOps(){ (ops.srcs || []).forEach(s => { try { s.stop(); } catch (e) {} }); ops.srcs = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
 async function sayOps(ids){
   stopOps(); await loadOps();
@@ -1512,8 +1585,9 @@ function aoNode(id){
   if (!open) return openModal(`<div class="brief"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1}</div><div class="rhead cls">CLASSIFIED</div><h2 class="rname">${REDACT}</h2>
     <p>Classified. This sector unlocks on ${fmtDay(m.mon)}${S.started ? ', once the operation reaches it' : ''}.</p><button class="btn block" data-a="ops-close">Close</button></div>`);
   const r = m.run, g = m.grade && GRADE[m.grade];
-  const why = !m.done ? '' : m.live ? 'Live exercise: ' + esc(m.live.name || 'airsoft day') + ' counted for this mission.'
+  const why = !m.done ? '' : m.live && m.combat ? `Combat day: ${esc(m.live.name || 'airsoft')}, ${num(m.live.duration_h) || '?'} h in the field. Standard 3 h, above 5 h.` : m.live ? 'Live exercise: ' + esc(m.live.name || 'airsoft day') + ' counted for this mission.'
     : m.kind === 'test' ? `Bleep test ${esc(m.bench.result)}. Standard: beat 8.5. Above: 9.7 or better.`
+    : m.kind === 'strides' ? (o => `${Math.round((num(r.s) || 0) / 60)} of ${m.min} min${o && o.of ? ', ' + o.n + ' of ' + o.of + ' pick-ups' : ''}. Above standard: the full time and every pick-up.`)(mlReps(r))
     : m.kind === 'easy' ? `${Math.round((num(r.s) || 0) / 60)} of ${m.min} min${num(r.z2p) !== '' ? ', ' + r.z2p + '% in zone 2' : ', zone 2 not logged'}. Above standard needs the full time with 80%+ in zone 2.`
     : m.kind === 'long' ? `${Math.round((num(r.s) || 0) / 60)} of ${m.min} min${num(r.z2p) !== '' ? ', ' + r.z2p + '% in zone 2' : ''}. Above standard needs the full time with 80%+ in zone 2.`
     : m.kind === 'intervals' ? (o => (o && o.of ? `${o.n} of ${o.of} reps${o.ws && o.ws.length ? ' at ' + [...new Set(o.ws)].map(kmh).join('/') + ' km/h' : ''}, ${o.even ? 'even pace' : 'last rep slower than the first'}. ` : '') + 'Above standard: every rep done and the last rep as fast as the first.')(mlReps(r)) : '';
@@ -1532,7 +1606,7 @@ function aoNode(id){
 }
 
 /* ---------- Briefing cinematic (portrait, RAID style): 3D map world, projected text, Ace Combat outer grid ---------- */
-const OPS_SUBS = {"intro": [[0.05, 2.34, "This is Operation Frostline."], [2.86, 6.77, "Six weeks deployed in a cold northern country, with one job: recce."], [7.27, 10.19, "Watch, map, report, and never be seen."], [10.47, 13.26, "The enemy isn't the problem."], [13.62, 14.8, "The distance is."], [15.49, 17.29, "Each week you'll get three missions."], [17.7, 20.62, "Two runs minimum, every week, no excuses."], [21.18, 22.89, "All three earns the clasp."], [23.55, 27.71, "At the end of week six there's a final objective, and it's the bleep test."], [28.48, 32.47, "Recce troops move further, faster and quieter than anyone else."], [33.06, 33.78, "Time to become one."], [34.42, 34.79, "Good luck."]], "w1m1": [[0.12, 2.16, "Operation Frostline, week one."], [2.59, 3.22, "Insertion."], [4.19, 6.43, "Mission one, codename Birch Line."], [7.36, 9.05, "Situation: you're in country."], [9.54, 13.31, "Snow on the ground, forest to the east, and nobody knows we're here."], [14.3, 18.48, "Mission: a thirty-minute route recce along the treeline."], [19.01, 20.37, "Execution: zone two the whole way."], [21.02, 24.4, "If you can't hold a conversation, you're too fast, and too loud."], [25.05, 25.49, "Move out."]], "w1m2": [[0.3, 2.61, "Mission two, codename Grey Hare."], [3.24, 6.85, "Situation: the route north crosses open farmland with no cover."], [7.74, 14.94, "Mission: eight bounds of four hundred metres across open ground, walking two hundred between each to recover in cover."], [15.71, 19.17, "Execution: hard but controlled, seven out of ten."], [19.82, 21.73, "Every bound at the same pace."], [22.23, 23.59, "Don't empty the tank on the first one."]], "w1m3": [[0.05, 2.55, "Mission three, codename Long Night."], [3.24, 6.92, "Situation: we need eyes on the river crossing before first light."], [7.66, 11.58, "Mission: forty minutes of continuous movement to the observation post."], [12.31, 15.0, "Execution: slow and steady, zone two."], [15.53, 16.67, "Walk the hills if you have to."], [17.17, 19.81, "Arriving fresh matters more than arriving fast."]], "w2m1": [[0.06, 0.61, "Week two."], [1.31, 1.83, "Route recce."], [2.63, 4.78, "Mission one, codename Amber Post."], [5.56, 10.65, "Situation: the observation post is in, and command wants the road network mapped."], [11.16, 13.48, "Mission: thirty-five minutes along the eastern roads."], [14.1, 17.73, "Execution: zone two, eyes open, breathing quiet."], [18.35, 19.84, "This is the work nobody sees."], [20.36, 21.68, "It's also the work that wins."]], "w2m2": [[0.05, 2.38, "Mission two, codename Iron Ferry."], [3.15, 9.55, "Situation: a patrol has been seen near the crossing, and we need to move between two hides, fast."], [10.1, 15.14, "Mission: five bounds of eight hundred metres, walking four hundred between each."], [15.55, 16.77, "Execution: steady and strong."], [17.46, 18.93, "Hold your pace on the last one."], [19.35, 20.44, "That's the one that counts."]], "w3m1": [[0.05, 0.65, "Week three."], [1.06, 1.55, "Lie-up."], [2.1, 4.47, "Mission one, codename Still Water."], [5.17, 8.97, "Situation: we've been out for two weeks and the troop is tired."], [9.72, 11.07, "Command has ordered a lie-up."], [11.86, 13.94, "Mission: thirty minutes, easy."], [14.64, 16.72, "Execution: properly easy."], [17.44, 20.26, "Lie-up weeks are how you're still standing in week six."], [20.7, 22.17, "Don't waste it trying to be a hero."]], "w3m2": [[0.06, 2.37, "Mission two, codename Snow Fox."], [2.98, 6.2, "Situation: we keep the legs sharp without draining them."], [6.86, 14.37, "Mission: twenty minutes easy, then six pick-ups of twenty seconds, quick and relaxed, with full recovery between."], [14.99, 17.77, "Execution: fast feet, loose shoulders."], [18.31, 20.28, "Finish feeling like you could do it all again."]], "w3m3": [[0.11, 2.57, "Mission three, codename Long Shadow."], [3.26, 5.6, "Situation: the lie-up ends tonight."], [6.18, 8.72, "Mission: forty minutes to reposition the patrol."], [9.44, 12.1, "Execution: zone two, nothing harder."], [12.77, 14.07, "Next week, we go deeper."]], "w4m1": [[0.06, 0.65, "Week four."], [1.18, 1.8, "Deep recce."], [2.63, 4.82, "Mission one, codename Red Kestrel."], [5.57, 9.34, "Situation: the holidays won't stop the enemy, and they won't stop us."], [9.98, 12.25, "Mission: thirty-five minutes, easy."], [12.88, 14.38, "Execution: zone two."], [14.94, 17.45, "Get it done early, before the festivities get you."]], "w4m2": [[0.06, 2.63, "Mission two, codename Cold Iron."], [3.22, 6.81, "Situation: the target area is further out than we first thought."], [7.48, 11.98, "Mission: six bounds of eight hundred metres, walking four hundred between each."], [12.58, 16.24, "Execution: one more rep than last time, at the same pace."], [16.8, 18.07, "That's what progress looks like."]], "w4m3": [[0.06, 2.34, "Mission three, codename Deep Snow."], [2.92, 5.85, "Situation: this is the longest move of the operation."], [6.49, 8.84, "Mission: fifty minutes, continuous."], [9.41, 12.24, "Execution: start slower than you think you need to."], [12.93, 15.02, "Eat something before you go, and drink."], [15.73, 16.73, "Bring the patrol home."]], "w5m1": [[0.06, 0.7, "Week five."], [1.17, 2.27, "Close target recce."], [3.09, 5.13, "Mission one, codename Glass Eye."], [5.84, 7.59, "Situation: we're close now."], [8.28, 13.48, "Mission: thirty-five minutes, easy, to keep the engine ticking over."], [13.79, 14.4, "Execution: zone two."], [15.09, 16.69, "Save your legs for mission two."]], "w5m2": [[0.05, 2.05, "Mission two, codename Knife Edge."], [2.71, 7.08, "Situation: final approach to the target, in short rushes under observation."], [7.67, 15.74, "Mission: on a twenty-metre line, eight rounds of one minute shuttling at bleep level nine to ten pace, with one minute of rest between."], [16.7, 20.66, "Execution: touch every line, turn hard, keep the rhythm."], [21.41, 23.76, "This is exactly what the bleep test feels like."], [24.21, 24.84, "Get used to it."]], "w5m3": [[0.06, 2.51, "Mission three, codename New Dawn."], [3.26, 5.65, "Situation: new year, same mission."], [6.42, 8.54, "Mission: fifty minutes, easy."], [9.29, 11.61, "Execution: zone two all the way."], [12.25, 14.74, "Whatever you did last night, sweat it out steady."]], "w6m1": [[0.07, 0.7, "Week six."], [1.16, 1.71, "Extraction."], [2.6, 4.88, "Mission one, codename Last Light."], [5.6, 9.49, "Situation: the job's done, and the extraction window opens this week."], [10.2, 12.4, "Mission: thirty minutes, easy."], [13.38, 14.93, "Execution: zone two."], [15.72, 16.28, "Stay sharp."], [16.92, 18.23, "Don't get sloppy on the way out."]], "w6m2": [[0.06, 2.33, "Mission two, codename Sharp Steel."], [3.07, 6.62, "Situation: one last check of the legs before the final objective."], [7.36, 11.88, "Mission: four bounds of four hundred metres, walking two hundred between each."], [12.65, 14.63, "Execution: quick, but comfortable."], [15.08, 17.03, "Leave feeling sharp, not tired."]], "w6m3": [[0.1, 1.0, "Final objective."], [1.71, 5.45, "Situation: six weeks ago you ran level eight point five."], [6.01, 9.7, "Since then, you've run in the cold, the dark and the holidays."], [10.61, 12.45, "Mission: the full benchmark."], [12.98, 15.99, "Bleep test, press-ups, sit-ups, pull-ups."], [16.9, 24.25, "Execution: eat ninety minutes before, warm up properly, and on the bleep test, go until you genuinely can't make the line."], [25.16, 26.38, "This is what all of it was for."], [27.09, 27.68, "Go and get it."]], "w2m3": [[0.05, 2.9, "Mission three, codename North Wind."], [3.58, 8.68, "Situation: the weather's turning and the patrol window is closing."], [9.26, 14.25, "Mission: forty-five minutes, long and slow, to the far side of the valley."], [14.54, 16.7, "Execution: zone two, and fuel before you go."], [17.55, 21.59, "If you're deployed on a live exercise this weekend, the field day counts."], [21.94, 22.7, "Make it a good one."]]};
+const OPS_SUBS = {"intro": [[0.05, 2.34, "This is Operation Frostline."], [2.86, 6.77, "Six weeks deployed in a cold northern country, with one job: recce."], [7.27, 10.19, "Watch, map, report, and never be seen."], [10.47, 13.26, "The enemy isn't the problem."], [13.62, 14.8, "The distance is."], [15.49, 17.29, "Each week you'll get three missions."], [17.7, 20.62, "Two runs minimum, every week, no excuses."], [21.18, 22.89, "All three earns the clasp."], [23.55, 27.71, "At the end of week six there's a final objective, and it's the bleep test."], [28.48, 32.47, "Recce troops move further, faster and quieter than anyone else."], [33.06, 33.78, "Time to become one."], [34.42, 34.79, "Good luck."]], "w1m1": [[0.12, 2.16, "Operation Frostline, week one."], [2.59, 3.22, "Insertion."], [4.19, 6.43, "Mission one, codename Birch Line."], [7.36, 9.05, "Situation: you're in country."], [9.54, 13.31, "Snow on the ground, forest to the east, and nobody knows we're here."], [14.3, 18.48, "Mission: a thirty-minute route recce along the treeline."], [19.01, 20.37, "Execution: zone two the whole way."], [21.02, 24.4, "If you can't hold a conversation, you're too fast, and too loud."], [25.05, 25.49, "Move out."]], "w1m2": [[0.3, 2.61, "Mission two, codename Grey Hare."], [3.24, 6.85, "Situation: the route north crosses open farmland with no cover."], [7.74, 14.94, "Mission: eight bounds of four hundred metres across open ground, walking two hundred between each to recover in cover."], [15.71, 19.17, "Execution: hard but controlled, seven out of ten."], [19.82, 21.73, "Every bound at the same pace."], [22.23, 23.59, "Don't empty the tank on the first one."]], "w1m3": [[0.05, 2.55, "Mission three, codename Long Night."], [3.24, 6.92, "Situation: we need eyes on the river crossing before first light."], [7.66, 11.58, "Mission: forty minutes of continuous movement to the observation post."], [12.31, 15.0, "Execution: slow and steady, zone two."], [15.53, 16.67, "Walk the hills if you have to."], [17.17, 19.81, "Arriving fresh matters more than arriving fast."]], "w2m1": [[0.06, 0.61, "Week two."], [1.31, 1.83, "Route recce."], [2.63, 4.78, "Mission one, codename Amber Post."], [5.56, 10.65, "Situation: the observation post is in, and command wants the road network mapped."], [11.16, 13.48, "Mission: thirty-five minutes along the eastern roads."], [14.1, 17.73, "Execution: zone two, eyes open, breathing quiet."], [18.35, 19.84, "This is the work nobody sees."], [20.36, 21.68, "It's also the work that wins."]], "w2m2": [[0.05, 2.38, "Mission two, codename Iron Ferry."], [3.15, 9.55, "Situation: a patrol has been seen near the crossing, and we need to move between two hides, fast."], [10.1, 15.14, "Mission: five bounds of eight hundred metres, walking four hundred between each."], [15.55, 16.77, "Execution: steady and strong."], [17.46, 18.93, "Hold your pace on the last one."], [19.35, 20.44, "That's the one that counts."]], "w3m1": [[0.05, 0.65, "Week three."], [1.06, 1.55, "Lie-up."], [2.1, 4.47, "Mission one, codename Still Water."], [5.17, 8.97, "Situation: we've been out for two weeks and the troop is tired."], [9.72, 11.07, "Command has ordered a lie-up."], [11.86, 13.94, "Mission: thirty minutes, easy."], [14.64, 16.72, "Execution: properly easy."], [17.44, 20.26, "Lie-up weeks are how you're still standing in week six."], [20.7, 22.17, "Don't waste it trying to be a hero."]], "w3m2": [[0.06, 2.37, "Mission two, codename Snow Fox."], [2.98, 6.2, "Situation: we keep the legs sharp without draining them."], [6.86, 14.37, "Mission: twenty minutes easy, then six pick-ups of twenty seconds, quick and relaxed, with full recovery between."], [14.99, 17.77, "Execution: fast feet, loose shoulders."], [18.31, 20.28, "Finish feeling like you could do it all again."]], "w3m3": [[0.11, 2.57, "Mission three, codename Long Shadow."], [3.26, 5.6, "Situation: the lie-up ends tonight."], [6.18, 8.72, "Mission: forty minutes to reposition the patrol."], [9.44, 12.1, "Execution: zone two, nothing harder."], [12.77, 14.07, "Next week, we go deeper."]], "w4m1": [[0.06, 0.65, "Week four."], [1.18, 1.8, "Deep recce."], [2.63, 4.82, "Mission one, codename Red Kestrel."], [5.57, 9.34, "Situation: the holidays won't stop the enemy, and they won't stop us."], [9.98, 12.25, "Mission: thirty-five minutes, easy."], [12.88, 14.38, "Execution: zone two."], [14.94, 17.45, "Get it done early, before the festivities get you."]], "w4m2": [[0.06, 2.63, "Mission two, codename Cold Iron."], [3.22, 6.81, "Situation: the target area is further out than we first thought."], [7.48, 11.98, "Mission: six bounds of eight hundred metres, walking four hundred between each."], [12.58, 16.24, "Execution: one more rep than last time, at the same pace."], [16.8, 18.07, "That's what progress looks like."]], "w4m3": [[0.06, 2.34, "Mission three, codename Deep Snow."], [2.92, 5.85, "Situation: this is the longest move of the operation."], [6.49, 8.84, "Mission: fifty minutes, continuous."], [9.41, 12.24, "Execution: start slower than you think you need to."], [12.93, 15.02, "Eat something before you go, and drink."], [15.73, 16.73, "Bring the patrol home."]], "w5m1": [[0.06, 0.7, "Week five."], [1.17, 2.27, "Close target recce."], [3.09, 5.13, "Mission one, codename Glass Eye."], [5.84, 7.59, "Situation: we're close now."], [8.28, 13.48, "Mission: thirty-five minutes, easy, to keep the engine ticking over."], [13.79, 14.4, "Execution: zone two."], [15.09, 16.69, "Save your legs for mission two."]], "w5m2": [[0.05, 2.05, "Mission two, codename Knife Edge."], [2.71, 7.08, "Situation: final approach to the target, in short rushes under observation."], [7.67, 15.74, "Mission: on a twenty-metre line, eight rounds of one minute shuttling at bleep level nine to ten pace, with one minute of rest between."], [16.7, 20.66, "Execution: touch every line, turn hard, keep the rhythm."], [21.41, 23.76, "This is exactly what the bleep test feels like."], [24.21, 24.84, "Get used to it."]], "w5m3": [[0.06, 2.51, "Mission three, codename New Dawn."], [3.26, 5.65, "Situation: new year, same mission."], [6.42, 8.54, "Mission: fifty minutes, easy."], [9.29, 11.61, "Execution: zone two all the way."], [12.25, 14.74, "Whatever you did last night, sweat it out steady."]], "w6m1": [[0.07, 0.7, "Week six."], [1.16, 1.71, "Extraction."], [2.6, 4.88, "Mission one, codename Last Light."], [5.6, 9.49, "Situation: the job's done, and the extraction window opens this week."], [10.2, 12.4, "Mission: thirty minutes, easy."], [13.38, 14.93, "Execution: zone two."], [15.72, 16.28, "Stay sharp."], [16.92, 18.23, "Don't get sloppy on the way out."]], "w6m2": [[0.06, 2.33, "Mission two, codename Sharp Steel."], [3.07, 6.62, "Situation: one last check of the legs before the final objective."], [7.36, 11.88, "Mission: four bounds of four hundred metres, walking two hundred between each."], [12.65, 14.63, "Execution: quick, but comfortable."], [15.08, 17.03, "Leave feeling sharp, not tired."]], "w6m3": [[0.1, 1.0, "Final objective."], [1.71, 5.45, "Situation: six weeks ago you ran level eight point five."], [6.01, 9.7, "Since then, you've run in the cold, the dark and the holidays."], [10.61, 12.45, "Mission: the full benchmark."], [12.98, 15.99, "Bleep test, press-ups, sit-ups, pull-ups."], [16.9, 24.25, "Execution: eat ninety minutes before, warm up properly, and on the bleep test, go until you genuinely can't make the line."], [25.16, 26.38, "This is what all of it was for."], [27.09, 27.68, "Go and get it."]], "w2m3": [[0.05, 2.9, "Mission three, codename North Wind."], [3.58, 8.68, "Situation: the weather's turning and the patrol window is closing."], [9.26, 14.25, "Mission: forty-five minutes, long and slow, to the far side of the valley."], [14.54, 16.7, "Execution: zone two, and fuel before you go."], [17.55, 21.59, "If you're deployed on a live exercise this weekend, the field day counts."], [21.94, 22.7, "Make it a good one."]], "w2m3c": [[0.06, 2.45, "Mission three, codename White Wolf."], [2.9, 8.05, "Situation: the road network is mapped, and an enemy patrol has walked straight into it."], [8.5, 9.59, "Command is sending us in."], [10.34, 13.23, "Mission: a full day of live contact."], [13.93, 17.79, "Execution: short rushes, cover to cover, and stay low."], [18.38, 22.7, "Drink between every engagement, eat at lunch, and keep moving all day."], [23.29, 25.54, "Five hours in the field earns the star."]], "w3m3c": [[0.06, 2.49, "Mission three, codename Quiet Storm."], [3.12, 6.99, "Situation: the lie-up has been compromised, and we fight our way out."], [7.78, 10.11, "Mission: a day of live contact."], [10.92, 14.44, "Execution: this is still a lie-up week, so pick your moments."], [14.91, 19.05, "Sprint when it matters, walk when it doesn't, and drink at every opportunity."], [19.66, 21.83, "Five hours in the field earns the star."]], "w4m3c": [[0.06, 2.37, "Mission three, codename Deep Strike."], [3.06, 7.31, "Situation: we've found them, and command wants it finished before the new year."], [7.9, 11.54, "Mission: the biggest day of the operation, in live contact."], [12.17, 18.38, "Execution: eat well the night before, have breakfast early, and pace yourself across the whole day."], [19.08, 21.5, "The last fight counts as much as the first."], [22.12, 24.29, "Five hours in the field earns the star."]], "w5m3c": [[0.06, 2.41, "Mission three, codename Iron Dawn."], [3.07, 6.41, "Situation: new year, and the target is in sight."], [7.02, 10.48, "Mission: a full day of live contact on the objective."], [11.2, 15.47, "Execution: move with purpose, stay low, and keep your head up."], [16.02, 19.01, "Look after your legs, because the final objective is one week out."], [19.71, 21.88, "Five hours in the field earns the star."]]};
 const NATO = ['ALPHA','BRAVO','CHARLIE','DELTA','ECHO','FOXTROT','GOLF','HOTEL','INDIA','JULIET','KILO','LIMA','MIKE','NOVEMBER','OSCAR','PAPA','QUEBEC','ROMEO'];
 let CINE = null;
 const rhex = n => [...Array(n)].map(() => '0123456789ABCDEF'[Math.floor(Math.random() * 16)]).join('');
@@ -1654,7 +1728,7 @@ function sfxCine(kind){
 const HOLO_CREDIT = 'IMG: LPhot Hutchins / MOD © Crown copyright', QE_CREDIT = 'IMG: AS1 Amber Mayall RAF / MOD © Crown copyright';
 const HOLO = { insert: 1, test: 11, long: [2, 4, 5, 12, 15], easy: [3, 6, 13, 14], action: [7, 8, 9, 10, 11] };
 function holoFor(S, m){
-  const f = n => 'holo/h' + String(n).padStart(2, '0') + '.webp', grp = x => x.kind === 'long' ? 'long' : x.kind === 'easy' ? 'easy' : 'action';
+  const f = n => 'holo/h' + String(n).padStart(2, '0') + '.webp', grp = x => x.combat ? 'action' : x.kind === 'long' ? 'long' : x.kind === 'easy' ? 'easy' : 'action';
   if (m.id === S.ms[0].id) return f(HOLO.insert); if (m.kind === 'test') return f(HOLO.test);
   const g = grp(m), i = S.ms.findIndex(x => x.id === m.id), k = S.ms.slice(1, i).filter(x => x.kind !== 'test' && grp(x) === g).length;
   return f(HOLO[g][k % HOLO[g].length]);
@@ -1712,7 +1786,8 @@ async function cinePlay(id){
   const S = campaignState(); cineCam.S = S;
   const i = S.ms.findIndex(x => x.id === id), m = S.ms[i], c = CAMPAIGN, intro = id === 'intro';
   const p = intro ? AO.sea : AO.nodes[id];
-  const head = intro ? 'OPERATION ORDERS' : `SECTOR ${m.week + 1} // ${m.kind === 'test' ? 'FINAL OBJECTIVE' : 'MISSION ' + (m.n + 1)}`;
+  const head = intro ? 'OPERATION ORDERS' : `SECTOR ${m.week + 1} // ${m.kind === 'test' ? 'FINAL OBJECTIVE' : m.combat ? 'COMBAT DAY' : 'MISSION ' + (m.n + 1)}`;
+  const vk = m && m.combat ? id + 'c' : id;
   const holoImgs = intro ? ['holo/qe1.webp', 'holo/qe2.webp'] : [holoFor(S, m)];
   document.body.classList.add('cine-on');
   const el = document.createElement('div'); el.id = 'cine'; el.className = 'map-off';
@@ -1742,7 +1817,7 @@ async function cinePlay(id){
   const bedP = loadBed(bedFor(id, m || {})); await Promise.all([loadOps(), loadSfxB()]); const holos = await holoSrc, bedBuf = await bedP;
   if (!document.getElementById('cine')) return;
   $('#cineTxt').textContent = '';
-  const beats = cineBeats(id), dur = beats.length ? beats[beats.length - 1].b + 1.4 : 10;
+  const beats = cineBeats(vk), dur = beats.length ? beats[beats.length - 1].b + 1.4 : 10;
   const deadline = intro ? c.start + 'T00:00:00' : addDaysStr(m.sun, 1) + 'T00:00:00';
   CINE = { id, beats, dur, cur: -1, beat: null, raf: 0, timers: [], holos, holoState: 0, ev: {} };
   mapIn();
@@ -1752,8 +1827,8 @@ async function cinePlay(id){
   const tStart = a.currentTime + 0.5;
   if (bedBuf) { const bs = a.createBufferSource(), bg = a.createGain(); bs.buffer = bedBuf; bg.gain.value = 0.0001; bs.connect(bg).connect(out());
     bs.start(tStart); bg.gain.setTargetAtTime(0.3, tStart, 0.4); ops.srcs.push(bs); CINE.bed = bg; }
-  if (ops.buf && ops.map[id]) { const [off, d] = ops.map[id], s = a.createBufferSource(); s.buffer = ops.buf; s.connect(out()); const t0 = tStart; s.start(t0, off, d); ops.srcs.push(s); CINE.clock = () => a.currentTime - t0; }
-  else { const st = performance.now() + 500; CINE.clock = () => (performance.now() - st) / 1000; setTimeout(() => sayOps([id]), 500); }
+  if (ops.buf && ops.map[vk]) { const [off, d] = ops.map[vk], s = a.createBufferSource(); s.buffer = ops.buf; s.connect(out()); const t0 = tStart; s.start(t0, off, d); ops.srcs.push(s); CINE.clock = () => a.currentTime - t0; }
+  else { const st = performance.now() + 500; CINE.clock = () => (performance.now() - st) / 1000; setTimeout(() => sayOps([vk]), 500); }
   const step = () => {
     if (!CINE || !document.getElementById('cine')) return;
     const t = CINE.clock(), root = $('#cine');
@@ -1931,7 +2006,8 @@ function vTodayOps(){
   const restMsg = hasRest ? '<div class="trest">Rest day. Stand easy: the streak holds.</div>' : '';
   const main = infos.find(f => !f.done) || null;
   const S2 = campaignState();
-  const objFor = f => { if (f.kind !== 'run') return ''; const m = runMission(f.v, S2); return m ? '→ ' + m.name.toUpperCase() : ''; };
+  const objFor = f => { if (f.kind === 'event') { const c = S2.ms.find(x => x.combat && !x.done && f.v.indexOf(x.combat.name) >= 0); return c ? '→ ' + c.name.toUpperCase() : ''; }
+    if (f.kind !== 'run') return ''; const m = runMission(f.v, S2); return m ? '→ ' + m.name.toUpperCase() : ''; };
   const sub = f => f.kind === 'start' && B.templates[f.v] ? (B.templates[f.v].kind === 'circuit' ? B.templates[f.v].rounds + ' rounds' : B.templates[f.v].kind === 'drill' ? 'Stretches + glute and core' : B.templates[f.v].items.length + ' exercises') : '';
   const rows = infos.filter(f => !/^rest/i.test(f.it)).map(f => `<button class="trow ${f.done ? 'done' : ''} ${f === main ? 'main' : ''}" ${f.kind === 'dailyc' ? 'data-a="go" data-v="daily"' : `data-a="plan-item" data-v="${esc(f.it)}"`}>
       <span class="ck">${f.done ? '✓' : ''}</span><span class="tl"><b>${esc(f.label)}</b><em>${esc(objFor(f) || sub(f))}</em></span><span class="tgo">${f.done ? '' : f === main ? (f.kind === 'start' ? 'START' : 'LOG') : '›'}</span></button>`).join('');
@@ -1944,7 +2020,7 @@ function vTodayOps(){
 // the open Frostline mission a planned run counts towards
 function runMission(v, S2){
   S2 = S2 || campaignState(); if (CAMPAIGN.off || !S2.started || S2.ended) return null;
-  const wm = S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed' && m.kind !== 'test');
+  const wm = S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed' && m.kind !== 'test' && !m.combat);
   const want = /interval/i.test(v) ? 'intervals' : /long/i.test(v) ? 'long' : /stride/i.test(v) ? 'strides' : 'easy';
   return wm.find(x => x.priority) || wm.find(x => x.kind === want) || wm[0] || null;
 }
@@ -2406,7 +2482,7 @@ function vRun(){
     <button class="btn block go" type="button" style="margin-top:8px" data-a="run-paste">Fill in the form</button></details>
   <form class="form" id="f" style="margin-top:14px">
     <div class="two"><div class="f"><label>Date</label>${dateField('name="date"')}</div>
-      <div class="f"><label>Type</label><select name="run_type">${opt(['Zone 2','Easy','Long','Tempo','Intervals','Yomp','2.4 km test','Race'], (formPrefill.run || {}).type || 'Zone 2')}</select></div></div>
+      <div class="f"><label>Type</label><select name="run_type">${opt(['Zone 2','Easy','Long','Strides','Tempo','Intervals','Yomp','2.4 km test','Race'], (formPrefill.run || {}).type || 'Zone 2')}</select></div></div>
     <div class="f"><label>Surface</label><select name="surface">${opt(['Road','Track','Treadmill','Trail'], (formPrefill.run || {}).surface || 'Road')}</select></div>
     <div class="two"><div class="f"><label>Distance (km)</label><input name="distance_km" inputmode="decimal" placeholder="4.30"></div>
       <div class="f"><label>Workout time</label><input name="workout_time" placeholder="30:01"></div></div>
@@ -3214,6 +3290,7 @@ document.addEventListener('click', e => {
       else if (f.kind === 'run') { shots = []; formPrefill = { run: { type: /zone ?2/i.test(v) ? 'Zone 2' : /interval/i.test(v) ? 'Intervals' : /long/i.test(v) ? 'Long' : 'Zone 2', surface: /treadmill/i.test(v) ? 'Treadmill' : 'Road' } }; go('run'); }
       else if (f.kind === 'swim') { shots = []; formPrefill = { swim: { type: /endurance/i.test(v) ? 'Endurance' : 'Recovery' } }; go('swim'); }
       else if (f.kind === 'daily') { dailyState = null; go('daily'); }
+      else if (f.kind === 'event' && (() => { const S2 = campaignState(); const cm = S2.ms.find(x => x.combat && !x.done && x.combat.date === todayStr() && v.indexOf(x.combat.name) >= 0); if (cm) mlOpen(cm.id); return !!cm; })()) {}
       else if (f.kind === 'event') { const nm = v.replace(/^event:?\s*/i, ''); formPrefill = { event: { name: nm, type: /race|spartan/i.test(nm) ? 'Race' : 'Airsoft' } }; go('event'); }
       break; }
     case 'bench-test': cadOpen('', '', 'test', v); break;
@@ -3613,7 +3690,7 @@ function sitMissions(days){
   const wi = S.started ? S.wi : (CAMPAIGN.start === mon ? 0 : -1);
   if (wi < 0 || S.ended) return { at: {}, loose: [] };
   const ms = S.ms.filter(m => m.week === wi && m.kind !== 'test'), used = {}, at = {}, loose = [];
-  const fits = (m, p) => m.kind === 'intervals' ? /interval/i.test(p) : m.kind === 'long' ? /long/i.test(p) : /run/i.test(p) && !/interval|long/i.test(p);
+  const fits = (m, p) => m.combat ? /event:/i.test(p) : m.kind === 'intervals' ? /interval/i.test(p) : m.kind === 'long' ? /long/i.test(p) : /run/i.test(p) && !/interval|long/i.test(p);
   ms.forEach(m => { const d = days.find(x => !used[x.date] && fits(m, x.plan)) || (m.kind !== 'intervals' && m.kind !== 'long' ? days.find(x => !used[x.date] && /run/i.test(x.plan) && !/interval/i.test(x.plan)) : null);
     if (d) { used[d.date] = 1; at[d.date] = m; } else loose.push(m); });
   return { at, loose };
@@ -3962,7 +4039,7 @@ function histModal(e){
   } else if (e.k === 'run') {
     body = `<div class="form"><div class="two"><div class="f"><label>Distance (km)</label><input id="hKm" inputmode="decimal" value="${esc(r.km === null ? '' : r.km)}"></div><div class="f"><label>Time</label><input id="hTime" value="${esc(r.s ? fmtTime(r.s) : '')}" placeholder="30:01"></div></div>
       <div class="two"><div class="f"><label>Avg HR</label><input id="hHr" inputmode="numeric" value="${esc(r.hr === null ? '' : r.hr)}"></div><div class="f"><label>Zone 2 time</label><input id="hZ2" value="${esc(r.z2 ? fmtTime(r.z2) : '')}" placeholder="22:25"></div></div>
-      <div class="f"><label>Type</label><select id="hType">${opt(['Zone 2', 'Easy', 'Long', 'Tempo', 'Intervals', 'Yomp', '2.4 km test', 'Race'], r.type || 'Zone 2')}</select></div>
+      <div class="f"><label>Type</label><select id="hType">${opt(['Zone 2', 'Easy', 'Long', 'Strides', 'Tempo', 'Intervals', 'Yomp', '2.4 km test', 'Race'], r.type || 'Zone 2')}</select></div>
       ${r.shots ? '<div class="hint">Screenshots for this run are in your Drive folder "BARKER Screenshots".</div>' : ''}</div>`;
   } else if (e.k === 'swim') {
     body = `<div class="form"><div class="two"><div class="f"><label>Distance (m)</label><input id="hM" inputmode="numeric" value="${esc(r.m === null ? '' : r.m)}"></div><div class="f"><label>Time</label><input id="hTime" value="${esc(r.s ? fmtTime(r.s) : '')}"></div></div></div>`;

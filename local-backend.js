@@ -946,7 +946,7 @@ function computeProgress_(d) {
   if (days.length) {
     for (let i = REPAIR_DAYS; i >= 1; i--) {
       const day = addDays_(today, -i);
-      if (day > days[0] && !active[day]) { missed.push({ date: day, frozen: frozen.indexOf(day) >= 0, plan: planFor_(day, d.schedule, d.overrides) }); patched[day] = true; }
+      if (day > days[0] && !active[day] && !/^rest\b/i.test(planFor_(day, d.schedule, d.overrides))) { missed.push({ date: day, frozen: frozen.indexOf(day) >= 0, plan: planFor_(day, d.schedule, d.overrides) }); patched[day] = true; }
     }
   }
   const repaired = missed.length ? runStreak(patched, false) : null;
