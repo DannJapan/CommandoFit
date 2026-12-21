@@ -752,7 +752,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v58-local';
+const APP_VERSION = 'cf-v59-local';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3931,12 +3931,16 @@ function waterStreak(){ const m = waterDays(), today = todayStr(); let d = today
   if (!(m[d] && m[d].target && m[d].ml >= m[d].target)) d = addDaysStr(d, -1);
   while (m[d] && m[d].target && m[d].ml >= m[d].target) { n++; d = addDaysStr(d, -1); }
   return n; }
-function waterPace(t){ const now = new Date(), h = now.getHours() + now.getMinutes() / 60; return Math.round(t * Math.max(0, Math.min(1, (h - 7) / 14)) / 50) * 50; }
+// your day: ~75% banked by the end of work (18:30), the rest at the gym, done by 21:00
+function waterPace(t){ const now = new Date(), h = now.getHours() + now.getMinutes() / 60;
+  const f = h <= 7 ? 0 : h <= 18.5 ? 0.75 * (h - 7) / 11.5 : Math.min(1, 0.75 + 0.25 * (h - 18.5) / 2.5);
+  return Math.round(t * f / 50) * 50; }
+const waterLate = () => new Date().getHours() >= 22;
 const CANTEEN = '<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M6 1h4v2.5h1.5a3 3 0 0 1 3 3V17a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V6.5a3 3 0 0 1 3-3H6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 11h9v5.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z" fill="currentColor"/></svg>';
 const L1 = ml => (ml / 1000).toFixed(1);
 function vWaterStrip(){
   if (!B.progress) return '';
-  const W = water(), t = waterTarget(W.date), pace = waterPace(t), pct = Math.min(100, W.ml / t * 100), ok = W.ml >= t, behind = !ok && W.ml < pace - 250;
+  const W = water(), t = waterTarget(W.date), pace = waterPace(t), pct = Math.min(100, W.ml / t * 100), ok = W.ml >= t, behind = !ok && !waterLate() && W.ml < pace - 250;
   return `<div class="wstrip ${ok ? 'ok' : behind ? 'low' : ''}"><button class="wmain" data-a="water-open">${CANTEEN}<b>${L1(W.ml)}<em>/${L1(t)} L</em></b>
     <span class="wbar"><i style="width:${pct}%"></i><s style="left:${Math.min(100, pace / t * 100)}%"></s></span></button>
     <button class="wadd" data-a="water-add" data-v="500">+500</button></div>`;
@@ -3948,7 +3952,7 @@ function waterSheet(){
     return `<button class="wanc ${n ? 'on' : ''}" data-a="water-anc" data-v="${k}" ${full ? 'disabled' : ''}><span>${n ? '✓' + (max ? ' ' + n + '/' + max : '') : '+'}</span>${esc(lab)}<em>${ml} ml</em></button>`; }).join('');
   const days = [...Array(7)].map((_, i) => { const d = addDaysStr(today, i - 6), x = m[d], hit = x && x.target && x.ml >= x.target;
     return `<span class="wd ${hit ? 'hit' : x && x.ml ? 'part' : ''} ${d === today ? 'now' : ''}"><i></i>${'MTWTFSS'[(new Date(d + 'T00:00:00').getDay() + 6) % 7]}</span>`; }).join('');
-  const st = waterStreak(), msg = W.ml >= t ? 'Target hit. Anything more is a bonus.' : W.ml < pace - 250 ? `Behind pace: aim for ${L1(pace)} L by now. A bottle sorts it.` : 'On pace. Keep sipping.';
+  const st = waterStreak(), msg = W.ml >= t ? 'Target hit. Anything more is a bonus.' : waterLate() ? 'Stop for the night: sips only, so it doesn\'t wreck your sleep. Front-load tomorrow.' : W.ml < pace - 250 ? `Behind pace: aim for ${L1(pace)} L by now. A bottle sorts it.` : 'On pace. Keep sipping.';
   return `<div class="wsheet"><div class="eyebrow">WATER DISCIPLINE</div>
     <div class="wbig">${CANTEEN}<b>${L1(W.ml)}</b><em>/ ${L1(t)} L</em></div>
     <div class="wbar big"><i style="width:${Math.min(100, W.ml / t * 100)}%"></i><s style="left:${Math.min(100, pace / t * 100)}%"></s></div>
