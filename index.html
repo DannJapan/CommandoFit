@@ -359,6 +359,28 @@ section{margin:22px 0}
 .mlgo{display:block;width:100%;height:54px;background:#f2f6f8;color:#05090c;border:0;font:700 18px Rajdhani,var(--head);letter-spacing:.16em;margin-top:6px}
 .mlgo:active{background:#8fdcea}
 .cbtns{display:flex;gap:6px;flex:0 0 auto}
+.wstrip{display:flex;gap:6px;margin-top:8px}
+.wmain{flex:1;display:flex;align-items:center;gap:9px;background:var(--s1);border:1px solid var(--line);padding:8px 12px;color:#6fd3e6;text-align:left}
+.wmain svg{width:14px;height:18px;flex:0 0 auto}
+.wmain b{font:700 17px var(--hud);color:var(--text);letter-spacing:.04em;white-space:nowrap}.wmain b em{font-style:normal;font-size:12px;color:var(--muted);margin-left:2px}
+.wbar{position:relative;flex:1;height:6px;background:var(--line)}.wbar i{display:block;height:100%;background:#6fd3e6}
+.wbar s{position:absolute;top:-4px;width:2px;height:14px;background:var(--text);opacity:.7;transform:translateX(-1px)}
+.wstrip.low .wbar i{background:var(--amber)}.wstrip.low .wmain{border-color:rgba(242,182,50,.45)}
+.wstrip.ok .wmain{border-color:rgba(111,211,230,.55)}
+.wadd{flex:0 0 64px;background:#6fd3e6;color:#03090c;border:0;font:700 15px var(--hud);letter-spacing:.06em}
+.wadd:active{background:#fff}
+.wsheet .wbig{display:flex;align-items:baseline;gap:8px;color:#6fd3e6;margin:6px 0 8px}.wsheet .wbig svg{width:20px;height:26px;align-self:center}
+.wsheet .wbig b{font:700 44px/1 var(--hud);color:var(--text)}.wsheet .wbig em{font-style:normal;font:600 18px var(--hud);color:var(--muted)}
+.wbar.big{height:10px;margin-bottom:8px}.wbar.big s{top:-5px;height:20px}
+.wbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.wancs{display:grid;gap:6px;margin-top:6px}
+.wanc{display:grid;grid-template-columns:44px 1fr auto;align-items:center;background:var(--s1);border:1px solid var(--line2);color:var(--text);padding:9px 10px;text-align:left;font-size:15px}
+.wanc span{font:700 13px var(--hud);color:#6fd3e6}.wanc em{font-style:normal;font-size:12px;color:var(--muted)}
+.wanc.on{border-color:rgba(111,211,230,.55)}.wanc:disabled{opacity:.55}
+.wfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.wdays{display:flex;gap:6px}.wd{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10px var(--hud);color:var(--muted)}
+.wd i{width:14px;height:14px;border:1px solid var(--line2)}.wd.part i{background:rgba(111,211,230,.3)}.wd.hit i{background:#6fd3e6;border-color:#6fd3e6}.wd.now{color:var(--text)}
+.wst{font-size:13px;color:var(--muted)}.wst b{color:#6fd3e6;font:700 18px var(--hud)}
 /* SITREP */
 .sitpill{margin-left:auto;margin-right:8px;background:none;border:1px solid rgba(143,220,234,.45);color:#8fdcea;font:700 11px Rajdhani,var(--head);letter-spacing:.16em;padding:3px 8px 2px}
 .sitpill.due{background:#8fdcea;color:#03090c;border-color:#8fdcea}
@@ -730,7 +752,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v57-local';
+const APP_VERSION = 'cf-v58-local';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -783,14 +805,15 @@ function persistQueue(){
     toast('Saved in memory only. Keep the app open until it syncs.', true);
   }
 }
-function submit(fn, payload, label){
-  memQueue.push({ fn, payload, label: label || fn, t: Date.now() });
+function submit(fn, payload, label, quiet){
+  if (fn === 'saveWater') memQueue = memQueue.filter((j, i) => (i === 0 && flushing) || !(j.fn === 'saveWater' && j.payload.date === payload.date));
+  memQueue.push({ fn, payload, label: label || fn, t: Date.now(), quiet: !!quiet });
   persistQueue(); updateSync(); flush();
 }
 let flushing = false;
 async function flush(){
   if (flushing || !memQueue.length) return;
-  flushing = true;
+  flushing = true; let loud = false;
   try {
     while (memQueue.length) {
       const job = memQueue[0];
@@ -805,9 +828,9 @@ async function flush(){
         continue;
       }
       memQueue.shift(); persistQueue();
-      toast(job.label + ' saved to sheet');
+      if (!job.quiet) { loud = true; toast(job.label + ' saved to sheet'); }
     }
-    refreshBoot();
+    if (loud) refreshBoot();
   } catch (e) {
     console.log('sync failed', e);
     if (e.server) toast('Sync problem: ' + e.message, true);
@@ -1964,7 +1987,7 @@ function vHome(){
   const draft = S ? `<button class="btn block gold" data-a="resume">Resume ${esc(S.template)} · started ${esc(S.start_time)}</button>` : '';
   return `<div class="home">${vHero()}
   ${updateReady ? '<button class="upd" data-a="app-update">Update ready: tap to load it</button>' : ''}
-  ${draft}${vStatusRow()}${vRepair()}
+  ${draft}${vStatusRow()}${vWaterStrip()}${vRepair()}
   ${vTodayOps()}
   ${vCampaignBox()}
   ${vNextEvent()}</div>`;
@@ -3874,6 +3897,76 @@ document.addEventListener('click', e => {
     for (let i = 0; i < 7; i++) { const dt = addDaysStr(mon, i); if (wp.ov[dt] !== undefined && !/(^|\+\s*)event:/i.test(wp.ov[dt])) delete wp.ov[dt]; }
     wp.dirty = true; render(); }
   else if (a === 'wp-save') wpSave();
+});
+
+/* ---------- Water discipline: canteen gauge, daily target, anchors, streak ---------- */
+const WANCH = [['am', 'Commute bottle (AM)', 500], ['pm', 'Commute bottle (PM)', 500], ['cof', 'Glass with a coffee', 250, 3], ['gym', 'Gym bottle', 750]];
+function waterTarget(date){
+  const ib = (B.inbody || []).filter(x => num(x.weight_kg)).slice(-1)[0], w = ib ? num(ib.weight_kg) : (num((B.settings || {}).bodyweight) || 85);
+  let t = Math.round(w * 35 / 100) * 100, extra = 0;
+  const S = CAMPAIGN.off ? null : campaignState(), cm = S && S.ms.find(m => m.combat && m.combat.date === date);
+  planItems(planFor(date)).forEach(it => { if (/^event:/i.test(it) || cm) extra = Math.max(extra, 2000); else if (/long/i.test(it)) extra += 1000; else if (/^(run|swim)/i.test(it) || (B.templates && B.templates[it] && !/lunch/i.test(it))) extra += 500; });
+  return t + Math.min(2000, extra);
+}
+function water(){
+  const d = todayStr(); let W = store.get('cf_water', null);
+  if (!W || W.date !== d) { const h = ((HX().water) || []).find(x => x.date === d);
+    W = { date: d, ml: h ? h.ml : 0, anchors: h && h.anchors ? JSON.parse(h.anchors) : {}, log: [] }; store.set('cf_water', W); }
+  return W;
+}
+let wTimer = null;
+function waterSave(W){ store.set('cf_water', W); clearTimeout(wTimer);
+  wTimer = setTimeout(() => submit('saveWater', { date: W.date, ml: W.ml, target_ml: waterTarget(W.date), anchors: JSON.stringify(W.anchors) }, 'Water', true), 2500); }
+function waterAdd(ml, anchor){
+  const W = water(), t = waterTarget(W.date), was = W.ml >= t;
+  W.ml = Math.max(0, W.ml + ml); W.log.push([ml, anchor || '']);
+  if (anchor) W.anchors[anchor] = (W.anchors[anchor] || 0) + 1;
+  waterSave(W); try { audio(); loadSfxB().then(() => sfxB('chirp', 0.06, 1.3)); } catch (e) {}
+  if (!was && W.ml >= t) toast('Water target hit. +' + 10 + ' XP');
+}
+function waterUndo(){ const W = water(), x = W.log.pop(); if (!x) return;
+  W.ml = Math.max(0, W.ml - x[0]); if (x[1]) W.anchors[x[1]] = Math.max(0, (W.anchors[x[1]] || 1) - 1); waterSave(W); }
+function waterDays(){ const W = water(), m = {}; ((HX().water) || []).forEach(x => { m[x.date] = x; }); m[W.date] = { date: W.date, ml: W.ml, target: waterTarget(W.date) }; return m; }
+function waterStreak(){ const m = waterDays(), today = todayStr(); let d = today, n = 0;
+  if (!(m[d] && m[d].target && m[d].ml >= m[d].target)) d = addDaysStr(d, -1);
+  while (m[d] && m[d].target && m[d].ml >= m[d].target) { n++; d = addDaysStr(d, -1); }
+  return n; }
+function waterPace(t){ const now = new Date(), h = now.getHours() + now.getMinutes() / 60; return Math.round(t * Math.max(0, Math.min(1, (h - 7) / 14)) / 50) * 50; }
+const CANTEEN = '<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M6 1h4v2.5h1.5a3 3 0 0 1 3 3V17a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V6.5a3 3 0 0 1 3-3H6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 11h9v5.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z" fill="currentColor"/></svg>';
+const L1 = ml => (ml / 1000).toFixed(1);
+function vWaterStrip(){
+  if (!B.progress) return '';
+  const W = water(), t = waterTarget(W.date), pace = waterPace(t), pct = Math.min(100, W.ml / t * 100), ok = W.ml >= t, behind = !ok && W.ml < pace - 250;
+  return `<div class="wstrip ${ok ? 'ok' : behind ? 'low' : ''}"><button class="wmain" data-a="water-open">${CANTEEN}<b>${L1(W.ml)}<em>/${L1(t)} L</em></b>
+    <span class="wbar"><i style="width:${pct}%"></i><s style="left:${Math.min(100, pace / t * 100)}%"></s></span></button>
+    <button class="wadd" data-a="water-add" data-v="500">+500</button></div>`;
+}
+function waterSheet(){
+  const W = water(), t = waterTarget(W.date), pace = waterPace(t), m = waterDays(), today = todayStr(), plan = planItems(planFor(today));
+  const training = plan.some(x => /^(run|swim|event)/i.test(x) || (B.templates && B.templates[x] && !/lunch/i.test(x)));
+  const anchors = WANCH.filter(a => a[0] !== 'gym' || training).map(([k, lab, ml, max]) => { const n = W.anchors[k] || 0, full = n >= (max || 1);
+    return `<button class="wanc ${n ? 'on' : ''}" data-a="water-anc" data-v="${k}" ${full ? 'disabled' : ''}><span>${n ? '✓' + (max ? ' ' + n + '/' + max : '') : '+'}</span>${esc(lab)}<em>${ml} ml</em></button>`; }).join('');
+  const days = [...Array(7)].map((_, i) => { const d = addDaysStr(today, i - 6), x = m[d], hit = x && x.target && x.ml >= x.target;
+    return `<span class="wd ${hit ? 'hit' : x && x.ml ? 'part' : ''} ${d === today ? 'now' : ''}"><i></i>${'MTWTFSS'[(new Date(d + 'T00:00:00').getDay() + 6) % 7]}</span>`; }).join('');
+  const st = waterStreak(), msg = W.ml >= t ? 'Target hit. Anything more is a bonus.' : W.ml < pace - 250 ? `Behind pace: aim for ${L1(pace)} L by now. A bottle sorts it.` : 'On pace. Keep sipping.';
+  return `<div class="wsheet"><div class="eyebrow">WATER DISCIPLINE</div>
+    <div class="wbig">${CANTEEN}<b>${L1(W.ml)}</b><em>/ ${L1(t)} L</em></div>
+    <div class="wbar big"><i style="width:${Math.min(100, W.ml / t * 100)}%"></i><s style="left:${Math.min(100, pace / t * 100)}%"></s></div>
+    <div class="hint">${esc(msg)} Target: 35 ml per kg${t > Math.round(((B.inbody || []).filter(x => num(x.weight_kg)).slice(-1)[0] || {}).weight_kg * 35 / 100) * 100 ? ', plus extra for today\'s training' : ''}.</div>
+    <div class="wbtns"><button class="btn" data-a="water-add" data-v="250">+250</button><button class="btn go" data-a="water-add" data-v="500">+500</button><button class="btn" data-a="water-add" data-v="750">+750</button></div>
+    <div class="label" style="margin-top:14px">Anchors</div><div class="wancs">${anchors}</div>
+    <div class="wfoot"><div class="wdays">${days}</div><div class="wst">${st ? `<b>${st}</b> day${st > 1 ? 's' : ''} on target` : 'Hit today to start a streak'}</div></div>
+    <div class="two" style="margin-top:12px"><button class="btn block" data-a="water-undo" ${W.log.length ? '' : 'disabled'}>Undo last</button><button class="btn block" data-a="water-close">Done</button></div></div>`;
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a^="water-"]'); if (!el) return;
+  const a = el.dataset.a, v = el.dataset.v, open = !!document.querySelector('.wsheet');
+  if (a === 'water-open') return openModal(waterSheet());
+  if (a === 'water-close') { closeModal(); return render(); }
+  if (a === 'water-add') waterAdd(Number(v));
+  else if (a === 'water-anc') { const A = WANCH.find(x => x[0] === v); waterAdd(A[2], v); }
+  else if (a === 'water-undo') waterUndo();
+  if (open) openModal(waterSheet()); if (route === 'home') { const y = scrollY; render(); scrollTo(0, y); }
 });
 
 /* ---------- progress charts ---------- */

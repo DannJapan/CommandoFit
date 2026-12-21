@@ -97,6 +97,7 @@ const TABS = {
   Splits:     ['run_id','date','split_no','distance_km','time','time_s','pace','avg_hr'],
   Swims:      ['swim_id','date','phase','swim_type','distance_m','time','time_s','pace_100m','pool_m','avg_hr','screenshots','status','notes','logged_at'],
   Daily:      ['date','phase','commute_walk','stretch_sessions','deadbugs','work_pushups','bodyweight_kg','notes','logged_at','deadbug_reps'],
+  Water:      ['date','ml','target_ml','anchors','logged_at'],
   Benchmarks: ['date','phase','test','result','unit','notes','logged_at'],
   Events:     ['date','name','type','status','duration_h','distance_km','kit_kg','result','notes','logged_at','countdown'],
   Phases:     ['start','end','phase','notes'],
@@ -136,7 +137,7 @@ const RUN_REQ = { 'Corporal': 6, 'Sergeant': 8 };
 const RUN_MIN_S = 1200;
 // XP rules
 const XP = { gym: 50, circuit: 60, run: 40, run_per_km: 5, run_cap: 100, swim: 30, daily: 10, daily_full_stretch: 5,
-             bench: 25, pb: 50, airsoft: 75, race: 150, event: 40, target_hit: 5, plan_complete: 15, inbody: 20 };
+             bench: 25, pb: 50, airsoft: 75, race: 150, event: 40, target_hit: 5, plan_complete: 15, inbody: 20, water: 10 };
 
 // measure: reps_weight | reps | time | distance | distance_load
 let SEED_EXERCISES = [
@@ -195,6 +196,7 @@ const API = {
   saveRun: function (p) { return saveRun(p); },
   saveSwim: function (p) { return saveSwim(p); },
   saveDaily: function (p) { return saveDaily(p); },
+  saveWater: function (p) { return saveWater(p); },
   saveBenchmark: function (p) { return saveBenchmark(p); },
   saveEvent: function (p) { return saveEvent(p); },
   saveSchedule: function (p) { return saveSchedule(p); },
@@ -415,7 +417,7 @@ function decPlan_() {
 }
 
 // New tabs appear automatically after an update: no need to re-run setup by hand.
-const SCHEMA_VER = '21';   // bump when a tab gains a column, so the column is added on the next request
+const SCHEMA_VER = '22';   // bump when a tab gains a column, so the column is added on the next request
 function ensureSchema_() {
   const ss = SpreadsheetApp.getActive();
   const missing = Object.keys(TABS).some(function (n) { return !ss.getSheetByName(n); });
@@ -552,14 +554,14 @@ function getBootstrap() {
     .sort(function (a, b) { return fmtDate_(a.date) < fmtDate_(b.date) ? -1 : 1; });
 
   const runs = readObjects_('Runs'), swims = readObjects_('Swims'), sessions = readObjects_('Sessions');
-  const dailyAll = readObjects_('Daily'), benches = readObjects_('Benchmarks'), inbody = readObjects_('InBody');
+  const dailyAll = readObjects_('Daily'), benches = readObjects_('Benchmarks'), inbody = readObjects_('InBody'), water = readObjects_('Water');
   const pending = runs.filter(function (r) { return r.distance_km === '' && r.screenshots; }).length +
                   swims.filter(function (r) { return r.distance_m === '' && r.screenshots; }).length;
   const schedule = readObjects_('Schedule'), overrides = readObjects_('Overrides');
   const ranks = readObjects_('Ranks').sort(function (a, b) { return Number(a.order) - Number(b.order); });
   const progress = computeProgress_({ sessions: sessions, sets: sets, runs: runs, swims: swims, daily: dailyAll, benches: benches,
     events: events, phases: phases, ranks: ranks, schedule: schedule, overrides: overrides, templates: templates, today: today,
-    planlog: readObjects_('PlanLog'), inbody: inbody });
+    planlog: readObjects_('PlanLog'), inbody: inbody, water: water });
   if (progress.new_plan_log) {
     withLock_(function () { appendObjects_('PlanLog', [{ date: progress.new_plan_log.date, plan: progress.new_plan_log.plan, logged_at: now_() }]); });
   }
@@ -593,7 +595,7 @@ function getBootstrap() {
     xpRules: XP,
     nudges: nudgeCfg_(),
     overrides_all: overrides.map(function (r) { return { date: fmtDate_(r.date), plan: r.plan }; }),
-    history: buildHistory_({ sessions: sessions, sets: sets, runs: runs, swims: swims, daily: dailyAll, benches: benches, events: events, today: today })
+    history: buildHistory_({ sessions: sessions, sets: sets, runs: runs, swims: swims, daily: dailyAll, benches: benches, events: events, today: today, water: water })
   };
 }
 
@@ -622,7 +624,8 @@ function buildHistory_(d) {
     events: d.events.map(function (r) { return { date: fmtDate_(r.date), name: r.name, type: r.type, status: r.status, result: String(r.result || ''), notes: r.notes || '',
       duration_h: n(r.duration_h), distance_km: n(r.distance_km), kit_kg: n(r.kit_kg) }; }),
     daily: d.daily.filter(keep).map(function (r) { return { date: fmtDate_(r.date), walk: r.commute_walk === 'yes', stretch: n(r.stretch_sessions) || 0, deadbugs: r.deadbugs === 'yes',
-      pushups: n(r.work_pushups), bw: n(r.bodyweight_kg), notes: r.notes || '' }; })
+      pushups: n(r.work_pushups), bw: n(r.bodyweight_kg), notes: r.notes || '' }; }),
+    water: (d.water || []).filter(keep).map(function (r) { return { date: fmtDate_(r.date), ml: n(r.ml) || 0, target: n(r.target_ml), anchors: String(r.anchors || '') }; })
   };
 }
 
@@ -684,6 +687,18 @@ function saveSwim(p) {
   });
 }
 
+// one row per day, replaced on every save (the phone sends the day's running total)
+function saveWater(p) {
+  return withLock_(function () {
+    const sh = sheet_('Water');
+    const row = [p.date, Number(p.ml) || 0, Number(p.target_ml) || '', String(p.anchors || ''), now_()];
+    if (sh.getLastRow() >= 2) {
+      const dates = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();
+      for (let i = dates.length - 1; i >= 0; i--) if (fmtDate_(dates[i][0]) === p.date) { sh.getRange(i + 2, 1, 1, row.length).setValues([row]); return { ok: true, updated: true }; }
+    }
+    appendObjects_('Water', [{ date: row[0], ml: row[1], target_ml: row[2], anchors: row[3], logged_at: row[4] }]); return { ok: true };
+  });
+}
 function saveDaily(p) {
   return withLock_(function () {
     const sh = sheet_('Daily');
@@ -878,6 +893,8 @@ function computeProgress_(d) {
     add(r.date, XP.daily + (Number(r.stretch_sessions) >= 2 ? XP.daily_full_stretch : 0)); mark(r.date, 'daily');
   });
   (d.inbody || []).forEach(function (r) { add(r.date, XP.inbody); mark(r.date, 'inbody'); });
+  (d.water || []).forEach(function (r) { const t = Number(r.target_ml), dt = fmtDate_(r.date);
+    if (dt && t && Number(r.ml) >= t) xpByDay[dt] = (xpByDay[dt] || 0) + XP.water; });
   d.events.forEach(function (e) {
     if (e.status !== 'done') return;
     add(e.date, e.type === 'Race' ? XP.race : e.type === 'Airsoft' ? XP.airsoft : XP.event); mark(e.date, 'event');
