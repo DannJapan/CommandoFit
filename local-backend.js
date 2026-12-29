@@ -2,7 +2,7 @@
 // Minimal in-memory mock of the Apps Script services Code.gs uses (test only).
 (function (g) {
   function Sheet(name) { this.name = name; this.data = []; }
-  Sheet.prototype.getLastRow = function () { return this.data.length; };
+  Sheet.prototype.getLastRow = function () { let n = this.data.length; while (n && !(this.data[n - 1] || []).some(v => v !== '' && v !== null && v !== undefined)) n--; return n; };
   Sheet.prototype.getLastColumn = function () { return this.data.reduce((m, r) => Math.max(m, r.length), 0); };
   Sheet.prototype.getName = function () { return this.name; };
   Sheet.prototype.setFrozenRows = function () {};
@@ -130,9 +130,11 @@ let SEED_RANKS = [
 ];
 const TEST_KEYS = { 'Bleep test': 'bleep', 'Press-ups (RMC cadence)': 'press_ups', 'Sit-ups (RMC cadence)': 'sit_ups', 'Pull-ups (RMC cadence)': 'pull_ups' };
 const RETEST_DAYS = 42, GRACE_DAYS = 7;
-const EASY_PHASES = ['Taper', 'Race', 'Recovery', 'Deload', 'Medical'];
-// Running standard for the upper ranks: runs of 20+ minutes in the last 28 days (yomps don't count).
-// Days under a Medical chit (a Medical phase) shrink the requirement in proportion.
+const EASY_PHASES = ['Taper', 'Race', 'Recovery', 'Deload', 'Stand down', 'Medical'];
+// Days in these phases don't count for or against anything: the streak holds and the rank clock stops.
+const PAUSE_PHASES = ['Stand down', 'Medical'];
+// Running standard for the upper ranks: runs of 20+ minutes in the last 28 days that count (yomps don't).
+// Paused days (stand-downs, medical chits, the FOB) are skipped, so the 28 days reach further back instead.
 const RUN_REQ = { 'Corporal': 6, 'Sergeant': 8 };
 const RUN_MIN_S = 1200;
 // XP rules
@@ -190,8 +192,10 @@ let SEED_EVENTS = [
 
 /* ---------- Web app (JSON API) ---------- */
 
+const API_VER = 61;   // the app checks this and asks for a new paste when it is behind
+
 const API = {
-  getBootstrap: function () { return getBootstrap(); },
+  getBootstrap: function (p) { return getBootstrap(p); },
   saveSession: function (p) { return saveSession(p); },
   saveRun: function (p) { return saveRun(p); },
   saveSwim: function (p) { return saveSwim(p); },
@@ -301,6 +305,7 @@ function setup() {
   lunchCadence_();
   lunchOrder_();
   decPlan_();
+  dedupe_();
   getFolder_();
   showKey();
   return 'Setup complete';
@@ -417,12 +422,15 @@ function decPlan_() {
 }
 
 // New tabs appear automatically after an update: no need to re-run setup by hand.
-const SCHEMA_VER = '22';   // bump when a tab gains a column, so the column is added on the next request
+const SCHEMA_VER = '23';   // bump when a tab gains a column, so the column is added on the next request
 function ensureSchema_() {
   const ss = SpreadsheetApp.getActive();
   const missing = Object.keys(TABS).some(function (n) { return !ss.getSheetByName(n); });
   const props = PropertiesService.getScriptProperties();
-  if (missing || props.getProperty('SCHEMA_VER') !== SCHEMA_VER) { setup(); props.setProperty('SCHEMA_VER', SCHEMA_VER); }
+  if (missing || props.getProperty('SCHEMA_VER') !== SCHEMA_VER) withLock_(function () {
+    if (!missing && props.getProperty('SCHEMA_VER') === SCHEMA_VER) return;      // another request got here first
+    setup(); props.setProperty('SCHEMA_VER', SCHEMA_VER);
+  });
 }
 
 function seedIfEmpty_(name, rows) {
@@ -512,7 +520,16 @@ function saveShots_(shots, prefix) {
 
 /* ---------- API: read ---------- */
 
-function getBootstrap() {
+// What the app says about the running campaign: { start, hold (last day of the final objective), paused: [[from, to]] }.
+// Kept in the script's own storage so the reminders, which run without the app, see the same picture.
+function opsInfo_(p) {
+  const props = PropertiesService.getScriptProperties(), was = props.getProperty('OPS') || '';
+  if (p && p.ops !== undefined) { const now = p.ops ? JSON.stringify(p.ops) : ''; if (now !== was) props.setProperty('OPS', now); return p.ops || null; }
+  try { return was ? JSON.parse(was) : null; } catch (e) { return null; }
+}
+
+function getBootstrap(p) {
+  const ops = opsInfo_(p);
   const exercises = readObjects_('Exercises');
   const templatesRaw = readObjects_('Templates');
   const targetsRaw = readObjects_('Targets');
@@ -561,7 +578,7 @@ function getBootstrap() {
   const ranks = readObjects_('Ranks').sort(function (a, b) { return Number(a.order) - Number(b.order); });
   const progress = computeProgress_({ sessions: sessions, sets: sets, runs: runs, swims: swims, daily: dailyAll, benches: benches,
     events: events, phases: phases, ranks: ranks, schedule: schedule, overrides: overrides, templates: templates, today: today,
-    planlog: readObjects_('PlanLog'), inbody: inbody, water: water });
+    planlog: readObjects_('PlanLog'), inbody: inbody, water: water, ops: ops });
   if (progress.new_plan_log) {
     withLock_(function () { appendObjects_('PlanLog', [{ date: progress.new_plan_log.date, plan: progress.new_plan_log.plan, logged_at: now_() }]); });
   }
@@ -571,6 +588,7 @@ function getBootstrap() {
   });
 
   return {
+    api: API_VER,
     today: today,
     phase: phaseFor_(today, phases),
     phases: phases,
@@ -622,7 +640,7 @@ function buildHistory_(d) {
     swims: d.swims.filter(keep).map(function (r) { return { id: r.swim_id, date: fmtDate_(r.date), type: r.swim_type, m: n(r.distance_m), s: n(r.time_s), notes: r.notes || '' }; }),
     benches: d.benches.filter(keep).map(function (r) { return { date: fmtDate_(r.date), test: r.test, result: String(r.result), logged_at: String(r.logged_at || ''), notes: r.notes || '' }; }),
     events: d.events.map(function (r) { return { date: fmtDate_(r.date), name: r.name, type: r.type, status: r.status, result: String(r.result || ''), notes: r.notes || '',
-      duration_h: n(r.duration_h), distance_km: n(r.distance_km), kit_kg: n(r.kit_kg) }; }),
+      duration_h: n(r.duration_h), distance_km: n(r.distance_km), kit_kg: n(r.kit_kg), logged_at: String(r.logged_at || '') }; }),
     daily: d.daily.filter(keep).map(function (r) { return { date: fmtDate_(r.date), walk: r.commute_walk === 'yes', stretch: n(r.stretch_sessions) || 0, deadbugs: r.deadbugs === 'yes',
       pushups: n(r.work_pushups), bw: n(r.bodyweight_kg), notes: r.notes || '' }; }),
     water: (d.water || []).filter(keep).map(function (r) { return { date: fmtDate_(r.date), ml: n(r.ml) || 0, target: n(r.target_ml), anchors: String(r.anchors || '') }; })
@@ -767,6 +785,7 @@ function saveEvent(p) {
     };
     if (row.status === 'upcoming' && p.add_to_plan && row.name) addPlanItem_(row.date, 'Event: ' + row.name);
     // If this completes an upcoming event on the same date and of the same type, fill that row in.
+    // If the same event is already logged as done, add the new details to it instead of logging it twice.
     const sh = sheet_('Events');
     const headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
     if (sh.getLastRow() >= 2) {
@@ -780,12 +799,50 @@ function saveEvent(p) {
           return { ok: true, updated: true };
         }
       }
+      if (row.status === 'done') for (let i = 0; i < vals.length; i++) {
+        if (fmtDate_(vals[i][iD]) !== p.date || vals[i][iT] !== p.type || vals[i][iS] !== 'done' || (row.name && vals[i][iN] && row.name !== vals[i][iN])) continue;
+        const old = {}; headers.forEach(function (h, j) { old[h] = vals[i][j]; });
+        sh.getRange(i + 2, 1, 1, headers.length).setValues([headers.map(function (h) { return mergeCell_(h, old[h], row[h]); })]);
+        return { ok: true, updated: true };
+      }
     }
     appendObjects_('Events', [row]);
     return { ok: true };
   });
 }
 
+
+// Two logs of the same event: the newer value wins, a blank never wipes something, and different notes are both kept.
+function mergeCell_(h, old, now) {
+  const has = function (v) { return v !== '' && v !== null && v !== undefined; };
+  const text = function (v) { return h === 'result' && String(v).charAt(0) !== "'" ? txt_(v) : v; };   // keep "30:01" as text
+  if (!has(now)) return has(old) ? text(old) : '';
+  if (h === 'notes' && has(old) && String(old) !== String(now)) return String(old) + ' ' + String(now);
+  return text(now);
+}
+
+// Tidy-ups that are safe to run on every update: doubled plan items, doubled exercises and doubled events.
+function dedupe_() {
+  const once = function (name, keyOf) {
+    const sh = sheet_(name); if (!sh || sh.getLastRow() < 3) return;
+    const vals = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues(), head = vals.shift(), seen = {}, dead = [];
+    vals.forEach(function (r, i) { const o = {}; head.forEach(function (h, j) { o[h] = r[j]; }); const k = keyOf(o); if (!k) return; if (seen[k]) dead.push(i + 2); else seen[k] = true; });
+    dead.reverse().forEach(function (r) { sh.deleteRow(r); });
+  };
+  once('Exercises', function (o) { return String(o.exercise || ''); });
+  once('Templates', function (o) { return o.template ? [o.template, o.exercise, o.order].join('|') : ''; });
+  const sh = sheet_('Events'); if (!sh || sh.getLastRow() < 3) return;
+  const vals = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues(), head = vals.shift(), first = {}, dead = [];
+  const c = function (h) { return head.indexOf(h); };
+  vals.forEach(function (r, i) {
+    if (r[c('status')] !== 'done' || !r[c('name')]) return;
+    const k = [fmtDate_(r[c('date')]), r[c('type')], r[c('name')]].join('|');
+    if (first[k] === undefined) { first[k] = i; return; }
+    const a = vals[first[k]], m = head.map(function (h, j) { return mergeCell_(h, a[j], r[j]); });
+    vals[first[k]] = m; sh.getRange(first[k] + 2, 1, 1, head.length).setValues([m]); dead.push(i + 2);
+  });
+  dead.reverse().forEach(function (r) { sh.deleteRow(r); });
+}
 
 // Adds one item to that day's one-off plan (keeps anything already planned that day)
 function addPlanItem_(date, item) {
@@ -930,6 +987,13 @@ function computeProgress_(d) {
       return !!tDone.templates[it];
     })) { add(today, XP.plan_complete); newPlanLog = { date: today, plan: todayPlan }; }
 
+  // paused days: stand-downs, medical chits and the campaign's FOB weeks
+  const paused = {}, medDay = {}, ops = d.ops || {};
+  const pause = function (a, b, med) { a = fmtDate_(a); b = fmtDate_(b); for (let x = a, i = 0; x && b && x <= b && i < 400; x = addDays_(x, 1), i++) { paused[x] = true; if (med) medDay[x] = true; } };
+  (d.phases || []).forEach(function (q) { if (PAUSE_PHASES.indexOf(q.phase) >= 0) pause(q.start, q.end, q.phase === 'Medical'); });
+  (ops.paused || []).forEach(function (q) { pause(q[0], q[1]); });
+  const pausedSince = function (date) { let n = 0; for (let x = addDays_(date, 1), i = 0; x <= today && i < 400; x = addDays_(x, 1), i++) if (paused[x]) n++; return n; };
+
   // streak with freezes (1 earned per 7-day run, bank of 2); today not logged yet doesn't break it
   // Logging a missed day later (any entry dated that day) repairs the streak, because it is always recounted from the dates.
   const days = Object.keys(active).sort();
@@ -944,6 +1008,8 @@ function computeProgress_(d) {
           if (award) add(day, Math.min(10, 2 * Math.floor(st / 7)));    // streak bonus
         } else if (day === today) {
           // still time today
+        } else if (paused[day]) {
+          // stood down, on a chit or at the FOB: the streak holds
         } else if (/^rest\b/i.test(planFor_(day, d.schedule, d.overrides))) {
           // scheduled rest day: stand easy, the streak holds
         } else if (fz > 0 && st > 0) {
@@ -963,36 +1029,40 @@ function computeProgress_(d) {
   if (days.length) {
     for (let i = REPAIR_DAYS; i >= 1; i--) {
       const day = addDays_(today, -i);
-      if (day > days[0] && !active[day] && !/^rest\b/i.test(planFor_(day, d.schedule, d.overrides))) { missed.push({ date: day, frozen: frozen.indexOf(day) >= 0, plan: planFor_(day, d.schedule, d.overrides) }); patched[day] = true; }
+      if (day > days[0] && !active[day] && !paused[day] && !/^rest\b/i.test(planFor_(day, d.schedule, d.overrides))) { missed.push({ date: day, frozen: frozen.indexOf(day) >= 0, plan: planFor_(day, d.schedule, d.overrides) }); patched[day] = true; }
     }
   }
   const repaired = missed.length ? runStreak(patched, false) : null;
 
   // XP totals
   const xpTotal = Object.keys(xpByDay).reduce(function (a, k) { return k <= today ? a + xpByDay[k] : a; }, 0);
-  const xp28 = function (end) { let t = 0; for (let i = 0; i < 28; i++) t += xpByDay[addDays_(end, -i)] || 0; return t; };
+  // the last 28 days that count: paused days are skipped, so the window reaches further back
+  const xp28 = function (end) { let t = 0; for (let i = 0, n = 0; i < 200 && n < 28; i++) { const x = addDays_(end, -i); t += xpByDay[x] || 0; if (!paused[x]) n++; } return t; };
   const xpNow28 = xp28(today);
   const phase = phaseFor_(today, d.phases);
   const easy = EASY_PHASES.indexOf(phase) >= 0;
 
   // rank: highest rank whose XP, test standards and recent activity are all met
+  // While a campaign is running its final objective is the retest, so results from just before or during it hold until a week after.
+  const holdEnd = ops.hold ? addDays_(ops.hold, GRACE_DAYS) : '';
+  const heldTill = function (date) { return ops.hold && ops.start && today <= holdEnd && date >= addDays_(ops.start, -21) ? holdEnd : ''; };
   const ranks = d.ranks;
   const testStatus = function (r) {
     return Object.keys(TEST_KEYS).filter(function (t) { return r[TEST_KEYS[t]] !== '' && r[TEST_KEYS[t]] !== undefined; }).map(function (t) {
       const key = TEST_KEYS[t], need = r[key], L = latest[t];
-      const age = L ? daysBetween_(L.date, today) : null;
+      const age = L ? daysBetween_(L.date, today) - pausedSince(L.date) : null, held = L ? heldTill(L.date) : '';
       const met = !!L && testVal_(key, L.result) >= testVal_(key, need);
-      return { test: t, need: String(need), latest: L ? L.result : '', date: L ? L.date : '', age: age,
-               met: met, fresh: L ? age <= RETEST_DAYS + GRACE_DAYS : false, due: L ? age > RETEST_DAYS : true };
+      const left = L ? Math.max(held ? daysBetween_(today, held) : 0, RETEST_DAYS + GRACE_DAYS - age) : 0;
+      return { test: t, need: String(need), latest: L ? L.result : '', date: L ? L.date : '', age: age, left: Math.max(0, left),
+               met: met, fresh: L ? age <= RETEST_DAYS + GRACE_DAYS || !!held : false,
+               due: L ? age > RETEST_DAYS && !(held && today < addDays_(ops.hold, -6)) : true };
     });
   };
-  // runs of 20+ minutes, and Medical chit days, in the 28 days ending on a given day
+  // runs of 20+ minutes in the last 28 days that count
   const runDays = {};
   d.runs.forEach(function (r) { if (r.run_type !== 'Yomp' && Number(r.workout_s) >= RUN_MIN_S) { const k = fmtDate_(r.date); runDays[k] = (runDays[k] || 0) + 1; } });
-  const medDay = {};
-  (d.phases || []).forEach(function (p) { if (p.phase !== 'Medical') return; for (let x = fmtDate_(p.start); x && x <= fmtDate_(p.end); x = addDays_(x, 1)) medDay[x] = true; });
-  const runWin = function (end) { let n = 0, med = 0; for (let i = 0; i < 28; i++) { const x = addDays_(end, -i); n += runDays[x] || 0; if (medDay[x]) med++; } return { n: n, med: med }; };
-  const runNeed = function (r, end) { const base = RUN_REQ[r.rank] || 0; if (!base) return 0; return Math.ceil(base * (28 - runWin(end).med) / 28); };
+  const runWin = function (end) { let n = 0, med = 0; for (let i = 0, c = 0; i < 200 && c < 28; i++) { const x = addDays_(end, -i); n += runDays[x] || 0; if (medDay[x]) med++; if (!paused[x]) c++; } return { n: n, med: med }; };
+  const runNeed = function (r) { return RUN_REQ[r.rank] || 0; };
   const runsOk = function (r) {
     if (!RUN_REQ[r.rank]) return true;
     for (let i = 0; i < 7; i++) { const end = addDays_(today, -i); if (runWin(end).n >= runNeed(r, end)) return true; }
@@ -1019,17 +1089,17 @@ function computeProgress_(d) {
       let lastOk = null;
       for (let i = 0; i < 7; i++) if (xp28(addDays_(today, -i)) >= cur.maint_xp_28d) { lastOk = i; break; }
       warnings.push({ type: 'activity', text: 'Activity below ' + cur.rank + ' standard: ' + xpNow28 + ' / ' + cur.maint_xp_28d +
-        ' XP in the last 28 days. ' + (lastOk === null ? '' : (7 - lastOk) + ' day(s) to recover before demotion.') });
+        ' XP in the last 28 days. ' + (lastOk === null ? '' : days_(7 - lastOk) + ' to recover before demotion.') });
     }
     if (RUN_REQ[cur.rank] && runWin(today).n < runNeed(cur, today)) {
       let lastOk = null;
       for (let i = 0; i < 7; i++) { const end = addDays_(today, -i); if (runWin(end).n >= runNeed(cur, end)) { lastOk = i; break; } }
       warnings.push({ type: 'runs', text: 'Running below ' + cur.rank + ' standard: ' + runWin(today).n + ' / ' + runNeed(cur, today) +
-        ' runs of 20+ min in the last 28 days. ' + (lastOk === null ? '' : (7 - lastOk) + ' day(s) to recover before demotion.') });
+        ' runs of 20+ min in the last 28 days. ' + (lastOk === null ? '' : days_(7 - lastOk) + ' to recover before demotion.') });
     }
     testStatus(cur).forEach(function (t) {
-      if (t.due) warnings.push({ type: 'retest', text: 'Retest due: ' + t.test + ' (last ' + (t.age === null ? 'never' : t.age + ' days ago') +
-        '). ' + Math.max(0, RETEST_DAYS + GRACE_DAYS - (t.age || 0)) + ' day(s) before it counts against your rank.' });
+      if (t.due) warnings.push({ type: 'retest', test: t.test, left: t.left, text: 'Retest due: ' + t.test + ' (last ' + (t.date ? daysBetween_(t.date, today) + ' days ago' : 'never') +
+        '). ' + days_(t.left) + ' before it counts against your rank.' });
     });
   }
 
@@ -1038,7 +1108,7 @@ function computeProgress_(d) {
     xp_total: xpTotal, xp_28: xpNow28, xp_today: xpByDay[today] || 0,
     xp_days: (function () { const o = {}; Object.keys(xpByDay).forEach(function (k) { if (k <= today && daysBetween_(k, today) <= 120) o[k] = xpByDay[k]; }); return o; })(),
     rank: cur.rank, rank_index: rankIdx, phase: phase, easy_phase: easy,
-    runs_28: runWin(today).n, medical_28: runWin(today).med, medical_today: !!medDay[today],
+    runs_28: runWin(today).n, medical_28: runWin(today).med, medical_today: !!medDay[today], paused_today: !!paused[today],
     run_need_cur: rankIdx > 0 ? runNeed(cur, today) : 0,
     next: next ? { rank: next.rank, min_xp: next.min_xp, maint_xp_28d: next.maint_xp_28d, tests: testStatus(next), run_need: runNeed(next, today),
                    xp_ok: xpTotal >= next.min_xp } : null,
@@ -1058,6 +1128,8 @@ function computeProgress_(d) {
   };
 }
 
+
+function days_(n) { return n + (n === 1 ? ' day' : ' days'); }
 
 /* ---------- Editing: targets, plans, exercises, phases ---------- */
 
@@ -1275,18 +1347,18 @@ function nudgeSend_(title, body) {
 }
 
 function nudgeText_(slot, P, today) {
-  const day = weekday_(today), plan = P.today_plan || 'Rest', rest = /^rest/i.test(plan);
+  const day = weekday_(today), plan = P.today_plan || 'Rest', rest = /^rest/i.test(plan), off = !!P.paused_today && rest;
   const s = P.streak || 0, fz = P.freezes || 0, days = s === 1 ? 'day' : 'days';
   const pick = function (a) { return a[daysBetween_('2026-01-01', today) % a.length]; };
   if (slot === 'morning') {
-    let b = rest ? 'Rest day. Stand easy: the streak holds.' : "Today's orders: " + plan + '.';
+    let b = off ? 'Stood down. Rest and recover: the streak holds.' : rest ? 'Rest day. Stand easy: the streak holds.' : "Today's orders: " + plan + '.';
     b += s ? ' Streak: ' + s + ' ' + days + '.' : ' No streak running. Today is day one.';
     const broke = (P.missed_recent || []).filter(function (m) { return !m.frozen; });
     if (broke.length) b += ' ' + broke.length + ' unlogged day' + (broke.length > 1 ? 's' : '') + ' this week. Log late in the app to restore ' + P.repair_streak + ' days.';
     if (P.warnings && P.warnings.length) b += ' WARNING: ' + P.warnings[0].text;
-    return { title: 'ORDERS ' + day.toUpperCase() + ': ' + plan, body: b + ' ' + pick(['Crack on.', 'No dramas. Get it done.', 'First to move, last to quit.', 'Stand to.', 'Make it count.']) };
+    return { title: 'ORDERS ' + day.toUpperCase() + ': ' + (off ? 'Stand easy' : plan), body: b + ' ' + pick(['Crack on.', 'No dramas. Get it done.', 'First to move, last to quit.', 'Stand to.', 'Make it count.']) };
   }
-  if (P.logged_today || rest) return null;               // evening: only if nothing is logged on a training day
+  if (P.logged_today || rest || P.paused_today) return null;      // evening: only if nothing is logged on a training day that counts
   if (s > 0 && fz > 0) return { title: 'STREAK CHECK: nothing logged today', body: s + ' ' + days + ' on the line. A freeze will cover you (' + fz + ' banked), but freezes are for emergencies. Ten minutes of the Lunch Drill keeps it earned. ' + pick(['Get it logged.', 'Do not waste the freeze.', 'Admin is part of the job.']) };
   if (s > 0) return { title: 'STREAK AT RISK: ' + s + ' ' + days, body: 'Nothing logged today and no freezes banked. Log anything before midnight, even the Lunch Drill, or the streak resets. ' + pick(['Move.', 'On your feet.', 'Do not let it go quietly.', 'Last man standing wins.']) };
   return { title: 'NO LOG TODAY', body: 'No streak to lose, which is the problem. Do the Lunch Drill before lights out and start one. ' + pick(['Day one starts now.', 'Get after it.']) };

@@ -38,6 +38,7 @@
 .tabbar button{background:none;border:0;color:var(--muted);font:600 11px var(--hud);letter-spacing:.12em;text-transform:uppercase;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .tabbar button.on{color:var(--amber)}
 .tabbar .tplus span{display:flex;align-items:center;justify-content:center;width:34px;height:24px;background:var(--amber);color:#1a1200}.tabbar .tplus span svg{display:block}
+a{color:var(--green-hi)}
 body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hstat{width:100%;display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--line);padding:10px 12px;color:var(--text);text-align:left}
 .hstat b{font:700 18px var(--hud);letter-spacing:.06em}
@@ -47,9 +48,9 @@ body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hstat .hs em{font-style:normal;font-size:11px;color:var(--blue);margin-left:4px}
 .eyebrow2{font:600 12px var(--hud);letter-spacing:.16em;color:var(--amber)}
 .home{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
-.home .photo{min-height:118px;padding:10px 16px}.home .photo .pq{font-size:13px}
+.home .photo{min-height:112px;padding:10px 16px}.home .photo .pq{font-size:13px}
 .tops{border:1px solid var(--amber);background:var(--s1);padding:12px 12px 10px}
-.th2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.tleft{font:700 12px var(--hud);letter-spacing:.14em;color:var(--muted)}
+.th2{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.th2 .eyebrow2,.th2 .tleft{white-space:nowrap}.th2 .eyebrow2{line-height:1.25}.th2 .eyebrow2 small{display:block;font-size:10px;letter-spacing:.2em;opacity:.75}.tleft{font:700 12px var(--hud);letter-spacing:.14em;color:var(--muted)}
 .tlist{display:flex;flex-direction:column;gap:6px}
 .trow{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--line2);padding:9px 10px;color:var(--text);text-align:left;min-height:50px}
 .trow .ck{width:22px;height:22px;border:1px solid var(--line2);display:grid;place-items:center;font-size:13px;flex:none}
@@ -58,8 +59,8 @@ body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .trow.main{border-color:var(--amber)}.trow.main .tgo{background:var(--amber);color:#1a1200;padding:6px 12px}.trow.main .tl em{color:var(--amber)}
 .trow.done{opacity:.55}.trow.done .ck{background:var(--green);border-color:var(--green);color:#fff}
 .cbox{display:block;width:100%;background:var(--s1);border:1px solid #2c6b75;padding:10px 12px;color:var(--text);text-align:left}
-.ch2{display:flex;justify-content:space-between;align-items:flex-end;font:600 12px var(--hud);letter-spacing:.14em;color:#8fdcea}
-.cclk{text-align:right;font:700 20px/1 var(--hud);letter-spacing:.04em;color:#fbf6dc;font-variant-numeric:tabular-nums}.cclk small{display:block;font:600 10px var(--hud);letter-spacing:.16em;color:var(--muted);margin-bottom:2px}
+.ch2{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font:600 12px var(--hud);letter-spacing:.14em;color:#8fdcea}
+.cclk{flex:none;white-space:nowrap;text-align:right;font:700 20px/1 var(--hud);letter-spacing:.04em;color:#fbf6dc;font-variant-numeric:tabular-nums}.cclk small{display:block;font:600 10px var(--hud);letter-spacing:.16em;color:var(--muted);margin-bottom:2px}
 .crec{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .crec>span{flex:1;display:flex;flex-direction:column}.crec small{font:600 11px var(--hud);letter-spacing:.14em;color:var(--amber)}.crec b{font:700 17px var(--hud);letter-spacing:.06em}.crec em{font-style:normal;font-size:12px;color:var(--muted)}
 .crec .tb,.opsbar .tb{border:1px solid #6fd3e6;background:none;color:#e8f6f9;font:700 14px var(--hud);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px}
@@ -126,6 +127,11 @@ body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .cdr .cdn{font:700 26px/1 var(--hud);color:var(--text);text-align:right}.cdr .cdn small{display:block;font:600 10px var(--hud);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
 .cdr.ops{border-left-color:#6fd3e6}.cdr.soon{border-left-color:var(--amber)}.cdr.soon .cdn{color:var(--amber)}
 .mlist{display:flex;flex-direction:column;border:1px solid var(--line)}
+.eased{color:var(--amber)}
+details.fold{padding:0;border:0;background:none;margin:0}
+.fold>summary{color:var(--text);display:flex;justify-content:space-between;align-items:center;background:var(--s1);border:1px solid var(--line);padding:12px 14px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary b{display:block;font:700 16px var(--hud);letter-spacing:.05em}.fold>summary span span{font-size:12px;color:var(--muted)}.fold[open]>summary .arr{transform:rotate(180deg)}
+.mrow2.one{border:1px solid var(--line2);width:100%}
 .mrow2{display:flex;justify-content:space-between;align-items:center;background:var(--s1);border:0;border-bottom:1px solid var(--line);padding:12px 14px;color:var(--text);text-align:left}.mrow2:last-child{border-bottom:0}
 .mrow2 b{display:block;font:700 16px var(--hud);letter-spacing:.05em}.mrow2 span span{font-size:12px;color:var(--muted)}
 .lsheet .lsg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
@@ -146,12 +152,12 @@ header.top .wrap{display:flex;align-items:center;gap:10px;height:56px}
 .brand{font-family:var(--head);font-weight:700;font-size:18px;letter-spacing:.12em;line-height:1}
 .brand small{display:block;font-size:11px;letter-spacing:.02em;color:var(--muted);font-weight:500;margin-top:4px}
 .spacer{flex:1}
-.badge{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:var(--r);border:1px solid var(--line2);color:var(--muted)}
+.badge{white-space:nowrap;font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:var(--r);border:1px solid var(--line2);color:var(--muted)}
 .badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
 .badge.Taper{color:var(--amber);border-color:#5b4818}
 .badge.Race{color:#fff;background:var(--red);border-color:var(--red)}
 .badge.Build{color:var(--green-hi);border-color:#2c4527}
-.badge.Recovery,.badge.Deload{color:var(--blue);border-color:#23404f}
+.badge.Recovery,.badge.Deload,.badge.Standdown,.badge.FOB{color:var(--blue);border-color:#23404f}
 .sync{font-size:12px;color:var(--muted);font-family:var(--head)}
 .sync.warn{color:var(--amber)}
 .back{background:none;border:0;color:var(--muted);font-family:var(--head);font-weight:500;padding:8px 0;font-size:15px}
@@ -230,7 +236,8 @@ section{margin:22px 0}
 .set.done .tick{background:var(--green-hi);border-color:var(--green-hi);color:#0b130a;font-weight:700}
 .mini{background:none;border:1px solid var(--line);border-radius:var(--r);padding:6px 8px;font-size:12px;color:var(--muted);font-family:var(--head);font-weight:500}
 .mini.on{color:var(--amber);border-color:#6b5520}
-.ex-f{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:#0f110f}
+.ex-f .mini{flex:1 1 auto;padding:9px 5px;white-space:nowrap}
+.ex-f{display:flex;gap:5px;padding:9px 12px;border-top:1px solid var(--line);background:#0f110f}
 .round-h{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .round-h h2{font-size:26px}
 /* forms */
@@ -295,9 +302,9 @@ section{margin:22px 0}
 @keyframes aopulse{from{scale:.7;opacity:1}to{scale:1.6;opacity:0}}
 .aohud{position:absolute;pointer-events:none;font-family:Rajdhani,var(--head);color:#dcebef;text-shadow:-1px 0 rgba(255,0,60,.35),1px 0 rgba(0,220,255,.35);display:flex;flex-direction:column;gap:1px;font-size:12px;font-weight:600;letter-spacing:.14em}
 .aohud b{align-self:flex-start;background:#f2f6f8;color:#05090c;font-size:15px;font-weight:700;letter-spacing:.1em;padding:3px 8px 1px;margin-bottom:4px;text-shadow:none}
-.aohud.tl{left:12px;top:10px}
-.aohud.br{right:12px;bottom:12px;text-align:right}.aohud.br span{font-weight:700;letter-spacing:.18em}.aohud.br b{align-self:flex-end;background:none;color:#fbf6dc;font-size:28px;padding:0;margin:0;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:-1px 0 rgba(255,0,60,.4),1px 0 rgba(0,220,255,.4)}
-.aobtns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.aohud.tl{left:0;right:0;top:0;flex-direction:row;align-items:center;gap:10px;padding:8px 12px;background:rgba(4,11,15,.9);border-bottom:1px solid rgba(111,211,230,.25);white-space:nowrap;overflow:hidden}.aohud.tl b{align-self:center;margin:0;flex:none}.aohud.tl span:last-child{margin-left:auto}
+.aohud.br{right:0;bottom:0;text-align:right;padding:7px 12px 6px;background:rgba(4,11,15,.88);border:1px solid rgba(111,211,230,.25);border-width:1px 0 0 1px}.aohud.br span{font-weight:700;letter-spacing:.18em}.aohud.br b{align-self:flex-end;background:none;color:#fbf6dc;font-size:28px;padding:0;margin:0;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:-1px 0 rgba(255,0,60,.4),1px 0 rgba(0,220,255,.4)}
+.aobtns{position:absolute;right:10px;top:48px;display:flex;flex-direction:column;gap:6px}
 .aobtns button{width:36px;height:36px;background:rgba(3,10,13,.7);border:1px solid rgba(111,211,230,.6);color:#e8f6f9;font:700 20px Rajdhani,var(--head)}
 .cine-on .aoworld{display:none}
 .brief .rhead{display:inline-block;background:#f2f6f8;color:#05090c;font:700 18px/1 Rajdhani,var(--head);letter-spacing:.08em;padding:5px 10px 3px;margin:6px 0 8px}
@@ -373,16 +380,20 @@ section{margin:22px 0}
 .wsheet .wbig b{font:700 44px/1 var(--hud);color:var(--text)}.wsheet .wbig em{font-style:normal;font:600 18px var(--hud);color:var(--muted)}
 .wbar.big{height:10px;margin-bottom:8px}.wbar.big s{top:-5px;height:20px}
 .wbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.wancs{display:grid;gap:6px;margin-top:6px}
-.wanc{display:grid;grid-template-columns:44px 1fr auto;align-items:center;background:var(--s1);border:1px solid var(--line2);color:var(--text);padding:9px 10px;text-align:left;font-size:15px}
-.wanc span{font:700 13px var(--hud);color:#6fd3e6}.wanc em{font-style:normal;font-size:12px;color:var(--muted)}
-.wanc.on{border-color:rgba(111,211,230,.55)}.wanc:disabled{opacity:.55}
+.wstd{margin-top:10px}
 .wfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
-.wdays{display:flex;gap:6px}.wd{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10px var(--hud);color:var(--muted)}
-.wd i{width:14px;height:14px;border:1px solid var(--line2)}.wd.part i{background:rgba(111,211,230,.3)}.wd.hit i{background:#6fd3e6;border-color:#6fd3e6}.wd.now{color:var(--text)}
+.wdays{display:flex;gap:7px}.wtd{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10px var(--hud);color:var(--muted)}
+.wtd i{width:18px;height:18px;border:1px solid var(--line2);font:700 11px/17px var(--body);text-align:center;color:#03090c}.wtd.part i{background:rgba(111,211,230,.3)}.wtd.hit i{background:#6fd3e6;border-color:#6fd3e6}.wtd.now{color:var(--text)}
 .wst{font-size:13px;color:var(--muted)}.wst b{color:#6fd3e6;font:700 18px var(--hud)}
 /* SITREP */
-.sitpill{margin-left:auto;margin-right:8px;background:none;border:1px solid rgba(143,220,234,.45);color:#8fdcea;font:700 11px Rajdhani,var(--head);letter-spacing:.16em;padding:3px 8px 2px}
+.sitpill{margin-left:auto;margin-right:8px;background:none;border:1px solid rgba(143,220,234,.45);color:#8fdcea;font:700 13px Rajdhani,var(--head);letter-spacing:.14em;padding:0 11px;height:38px}
+.gear{display:grid;grid-template-columns:1fr 1fr 1.35fr;border:1px solid rgba(111,211,230,.4);margin-bottom:2px}
+.gear button{background:rgba(4,14,18,.85);border:0;border-left:1px solid rgba(111,211,230,.25);color:#9cc3dd;font:700 14px Rajdhani,var(--head);letter-spacing:.12em;min-height:48px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.gear button:first-child{border-left:0}.gear button em{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--amber)}
+.gear button.on{background:#8fdcea;color:#03090c}.gear button.on.light{background:var(--amber);color:#1a1200}.gear button.on.stand{background:#f2f6f8;color:#05090c}
+.hint.gsay{margin:6px 0 10px;min-height:32px}
+.snote{border:1px solid rgba(242,182,50,.5);background:rgba(242,182,50,.07);padding:9px 12px;font-size:12.5px;line-height:1.45;color:#dccfa6}.snote b{display:block;font:700 12px var(--hud);letter-spacing:.14em;color:var(--amber)}
+.warn.wline{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;margin-top:0;font-family:inherit}
 .sitpill.due{background:#8fdcea;color:#03090c;border-color:#8fdcea}
 .sitst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .sits{border:1px solid rgba(111,211,230,.35);background:rgba(4,14,18,.85);padding:7px 8px;display:flex;flex-direction:column}
@@ -421,7 +432,6 @@ section{margin:22px 0}
 .sitc.on{background:#8fdcea;border-color:#8fdcea;color:#03090c}
 .pri{font-family:var(--head);font-size:10px;letter-spacing:.14em;color:#ff6b6b;border:1px solid #ff6b6b;padding:1px 5px;margin-right:4px}
 .gm.gold{color:#f5c542}.gm.silver{color:#dfe6ea}.gm.bronze{color:#cd8b4f}
-details.mlog summary{cursor:pointer;list-style:none}
 #cine{position:fixed;inset:0;z-index:90;background:#01060a;overflow:hidden;animation:cinein .4s ease;font-family:Rajdhani,var(--head)}
 @keyframes cinein{from{opacity:0}to{opacity:1}}
 #cine .c3d{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 40%;overflow:hidden}
@@ -526,7 +536,10 @@ details.mlog summary{cursor:pointer;list-style:none}
 .brief p{line-height:1.55;color:var(--muted);margin:12px 0 14px}
 .dline{font-family:var(--head);font-size:16px;padding:6px 0;border-top:1px solid var(--line)}
 .ribbon{border:1px solid rgba(0,0,0,.4);vertical-align:middle}
-.repair{border:1px solid #2c4a63;border-left:3px solid var(--blue);background:rgba(90,160,220,.07);padding:12px 14px}
+.repair{border:1px solid #2c4a63;border-left:3px solid var(--blue);background:rgba(90,160,220,.07);padding:0 14px}
+.repair summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-size:13px}.repair summary::-webkit-details-marker{display:none}
+.repair summary b{font:600 14px var(--hud);letter-spacing:.04em}.repair summary span{font:700 12px var(--hud);letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+.repair[open]{padding-bottom:12px}.repair[open] summary span{visibility:hidden}
 .repair h3{font-family:var(--head);font-size:16px;margin:0 0 4px}
 .repair p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--muted)}
 .repair .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
@@ -662,10 +675,10 @@ body.typing #rest{display:none!important}
   repeating-radial-gradient(circle at 78% 18%,rgba(134,182,114,.16) 0 1px,transparent 1px 15px),
   repeating-radial-gradient(circle at 12% 85%,rgba(134,182,114,.1) 0 1px,transparent 1px 21px),
   linear-gradient(135deg,#17231a 0%,#0d120e 60%,#0a0b0a 100%)}
-.photo .pe{font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.photo .pe{text-shadow:0 1px 4px rgba(0,0,0,.8);font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
 .photo .pw{font-family:var(--head);font-weight:700;font-size:32px;line-height:1.02;letter-spacing:-.02em;margin-top:2px;text-shadow:0 1px 12px rgba(0,0,0,.6);max-width:92%}
 .photo .pq{font-size:14px;line-height:1.35;margin-top:6px;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.8);max-width:88%}
-.photo .pc{position:absolute;top:8px;right:10px;font-size:9px;color:rgba(255,255,255,.55);text-shadow:0 1px 3px #000}
+.photo .pc{align-self:flex-end;margin:5px -6px -4px 0;font-size:9px;line-height:1.2;color:rgba(255,255,255,.6);text-shadow:0 1px 3px #000}
 /* section photos */
 .pstrip{position:relative;height:120px;margin:10px -16px 0;background-size:cover;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pstrip.thin{height:64px}
@@ -752,12 +765,15 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v60-local';
+const APP_VERSION = 'cf-v61-local';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const pad = n => String(n).padStart(2, '0');
+// Audio is kept on the phone across app updates. Bump a file's number here when its recording changes.
+const AUDIO_V = {};
+const aud = f => 'audio/' + f + '?v=' + (AUDIO_V[f.replace(/\.\w+$/, '')] || 1);
 function todayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
 function nowTime(){ const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
 function parseTime(s){ // "30:01" -> 1801, "1:02:03" -> 3723, "45" -> 45
@@ -890,16 +906,22 @@ function bootEnd(){
   const bar = $('#bootBar'), stat = $('#bootStat'); if (bar) bar.style.width = '100%'; if (stat && B) stat.textContent = '// LINK ESTABLISHED';
   const el = BOOT.el; setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 500); }, B ? 260 : 0); BOOT.el = null;
 }
+// the training phase in the header; at the FOB it says so
+// phase names as the app shows them: a deload is a light week, a stand-down is rest
+const phaseName = p => ({ Deload: 'Light', 'Stand down': 'Rest' }[p] || p || 'Build');
+function phaseBadge(){ const S1 = CAMPAIGN.off ? null : campaignState(), t = S1 && S1.inFob && B.phase === 'Build' ? 'FOB' : B.phase || 'Build';
+  $('#phase').textContent = phaseName(t); $('#phase').className = 'badge ' + t.replace(/\s+/g, ''); }
+const NEED_API = 61;     // the Code.gs version this app expects
 async function refreshBoot(){
   try {
-    const b = await call('getBootstrap');
+    const b = await call('getBootstrap', { ops: opsInfo() });
     const first = !B || B.today !== b.today; B = b; store.set('barker_boot', b);
     ensureSitups();
     rankNotice2();
     setTimeout(() => { if (['home', 'ops'].includes(route) && !$('#promo.show') && !$('#modal.show')) opsCheck(); }, 600);
     if (first || route === 'home') render();
     if (BOOT.el) setTimeout(bootEnd, Math.max(0, 900 - (Date.now() - BOOT.t0)));
-    $('#phase').textContent = B.phase; $('#phase').className = 'badge ' + B.phase;
+    phaseBadge();
   } catch (e) {
     console.log('boot failed', e);
     if (e.server && /passphrase/i.test(e.message)) { toast('Wrong passphrase. Check it in Settings.', true); }
@@ -938,11 +960,13 @@ function startSession(tname){
       sets: num(tg.sets) || num(t.sets) || 1, reps: num(tg.reps) !== '' ? num(tg.reps) : num(t.reps),
       weight: num(tg.weight_kg) !== '' ? num(tg.weight_kg) : num(t.weight_kg), time_s: num(t.time_s), distance_m: num(t.distance_m)
     };
+    const ease = !circuit && ex.measure === 'reps_weight' ? easeFor(t.exercise, target.weight) : null;
+    if (ease) target.weight = ease.w;
     const n = circuit ? T.rounds : target.sets;
     const sets = [];
     for (let i = 0; i < n; i++) sets.push({ reps: target.reps, a: '', b: '', splitOn: false, weight: target.weight, time_s: target.time_s, distance_m: target.distance_m, done: false, round: circuit ? i + 1 : '' });
     S.items.push({ exercise: t.exercise, measure: ex.measure || 'reps_weight', load_note: ex.load_note || '', cadence: t.cadence || ex.cadence || (/\bsit[- ]?ups?\b/i.test(t.exercise) ? 'RMC sit-up' : ''),
-                   note: tg.note || t.note || '', target, status: 'active', niggle: '', exNote: '', sets });
+                   note: tg.note || t.note || '', target, ease, status: 'active', niggle: '', exNote: '', sets });
   });
   saveDraft(); go('session');
 }
@@ -969,7 +993,7 @@ function render(){
   $('#phase').style.display = B ? '' : 'none';
   if (!connected() || route === 'connect') { v.innerHTML = vConnect(); return; }
   if (!B) { v.innerHTML = '<section><div class="card">Loading… <span class="muted small">The first load needs signal.</span></div></section>'; return; }
-  $('#phase').textContent = B.phase; $('#phase').className = 'badge ' + B.phase;
+  phaseBadge();
   updateSync();
   if (route === 'home' && sitDue()) { store.set('cf_sit_seen', mondayOf(todayStr())); navStack = ['home']; route = 'sitrep'; lastRoute = route; }
   if (!fresh() && connected() && Date.now() - (render.lastStale || 0) > 15000) { render.lastStale = Date.now(); setTimeout(refreshBoot, 0); }
@@ -1035,7 +1059,7 @@ function vStatus(){
     const span = Math.max(1, nx.min_xp - (P.floor_xp || 0)), pct = Math.max(2, Math.min(100, (P.xp_total - (P.floor_xp || 0)) / span * 100));
     const testsLeft = nx.tests.filter(t => !(t.met && t.fresh)).length;
     bar = `<div class="xpbar"><i style="width:${pct}%"></i></div>`;
-    line = `<div class="xpline"><span>${P.xp_total} XP</span><span>${nx.xp_ok ? (testsLeft ? testsLeft + ' test' + (testsLeft > 1 ? 's' : '') + ' to pass for ' + RANK_ABBR[nx.rank] : 'Promotion due') : nx.min_xp + ' for ' + RANK_ABBR[nx.rank]}</span></div>`;
+    line = `<div class="xpline"><span>${P.xp_total} XP</span><span>${nx.xp_ok ? (testsLeft ? testsLeft + ' test' + (testsLeft > 1 ? 's' : '') + ' to pass for ' + RANK_ABBR[nx.rank] : promoLine(P)) : nx.min_xp + ' for ' + RANK_ABBR[nx.rank]}</span></div>`;
   } else line = `<div class="xpline"><span>${P.xp_total} XP</span><span>Top rank</span></div>`;
   const st = `<div class="streak ${P.streak ? '' : 'cold'}"><div class="n">${FLAME}${P.streak}</div><div class="l">${P.logged_today ? 'day streak' : (P.streak ? 'log today!' : 'start a streak')}</div>${P.freezes ? `<div class="fz">❄ ${P.freezes} freeze${P.freezes > 1 ? 's' : ''}</div>` : ''}</div>`;
   const warns = (P.warnings || []).map(w => `<div class="warn">⚠ ${esc(w.text)}</div>`).join('');
@@ -1043,11 +1067,72 @@ function vStatus(){
 }
 /* ---------- Ops: campaigns, weekly run ring, Commando tests, medical chits ---------- */
 const CAMPAIGN = {"id": "frostline", "name": "Operation Frostline", "short": "FROSTLINE", "start": "2026-11-30", "weeks": 7, "ribbon": ["#e9f1f6", "#1d3b5c", "#9cc3dd", "#1d3b5c", "#e9f1f6"], "intro": "This is Operation Frostline. Six weeks deployed in a cold northern country, with one job: recce. Watch, map, report, and never be seen. The enemy isn't the problem. The distance is. Each week you'll get three missions. Two runs minimum, every week, no excuses. All three earns the clasp. At the end of week six there's a final objective, and it's the bleep test. Recce troops move further, faster and quieter than anyone else. Time to become one. Good luck.", "phases": ["Insertion", "Route recce", "Kit trial", "Lie-up", "Deep recce", "Close target recce", "Extraction"], "missions": [["w1m1", "easy", 30, "BIRCH LINE", "30 min easy, zone 2", "Operation Frostline, week one. Insertion. Mission one, codename Birch Line. Situation: you're in country. Snow on the ground, forest to the east, and nobody knows we're here. Mission: a thirty-minute route recce along the treeline. Execution: zone two the whole way. If you can't hold a conversation, you're too fast, and too loud. Move out."], ["w1m2", "intervals", 30, "GREY HARE", "8 × 400 m hard, walk 200 m between", "Mission two, codename Grey Hare. Situation: the route north crosses open farmland with no cover. Mission: eight bounds of four hundred metres across open ground, walking two hundred between each to recover in cover. Execution: hard but controlled, seven out of ten. Every bound at the same pace. Don't empty the tank on the first one."], ["w1m3", "long", 40, "LONG NIGHT", "40 min easy, continuous", "Mission three, codename Long Night. Situation: we need eyes on the river crossing before first light. Mission: forty minutes of continuous movement to the observation post. Execution: slow and steady, zone two. Walk the hills if you have to. Arriving fresh matters more than arriving fast."], ["w2m1", "easy", 35, "AMBER POST", "35 min easy, zone 2", "Week two. Route recce. Mission one, codename Amber Post. Situation: the observation post is in, and command wants the road network mapped. Mission: thirty-five minutes along the eastern roads. Execution: zone two, eyes open, breathing quiet. This is the work nobody sees. It's also the work that wins."], ["w2m2", "intervals", 35, "IRON FERRY", "5 × 800 m, walk 400 m between", "Mission two, codename Iron Ferry. Situation: a patrol has been seen near the crossing, and we need to move between two hides, fast. Mission: five bounds of eight hundred metres, walking four hundred between each. Execution: steady and strong. Hold your pace on the last one. That's the one that counts."], ["w2m3", "long", 45, "NORTH WIND", "45 min easy (an airsoft day counts)", "Mission three, codename North Wind. Situation: the weather's turning and the patrol window is closing. Mission: forty-five minutes, long and slow, to the far side of the valley. Execution: zone two, and fuel before you go. If you're deployed on a live exercise this weekend, the field day counts. Make it a good one."], ["kt1", "easy", 25, "COLD START", "25 min easy: first run in the new shoes", "Kit trial. Mission one, codename Cold Start. Situation: an airdrop landed overnight at the FOB, with new boots and new insoles. Command wants them proven before we go back out. Mission: twenty-five minutes, easy, on a loop from the FOB. Execution: zone two. Short and smooth, and pay attention to your feet. Any hot spots, any pain, report it."], ["kt2", "intervals", 30, "FIRST TRACKS", "6 × 400 m steady, walk 200 m between (new shoes: ease in)", "Mission two, codename First Tracks. Situation: the new boots need to prove themselves at pace. Mission: six bounds of four hundred metres at a steady pace, walking two hundred between each. Execution: half a step slower than last time. Smooth and relaxed. If your feet complain, finish on the cross trainer."], ["kt3", "easy", 30, "FRESH POWDER", "30 min easy in the new shoes, back to the FOB", "Mission three, codename Fresh Powder. Situation: the last test before we rejoin the route. Mission: thirty minutes, easy, back to the FOB. Execution: zone two, nothing harder. If the kit holds up, we move out next week, back on the original route."], ["w3m1", "easy", 30, "STILL WATER", "30 min properly easy", "Week three. Lie-up. Mission one, codename Still Water. Situation: we've been out for two weeks and the troop is tired. Command has ordered a lie-up. Mission: thirty minutes, easy. Execution: properly easy. Lie-up weeks are how you're still standing in week six. Don't waste it trying to be a hero."], ["w3m2", "strides", 25, "SNOW FOX", "20 min easy + 6 × 20 s quick pick-ups", "Mission two, codename Snow Fox. Situation: we keep the legs sharp without draining them. Mission: twenty minutes easy, then six pick-ups of twenty seconds, quick and relaxed, with full recovery between. Execution: fast feet, loose shoulders. Finish feeling like you could do it all again."], ["w3m3", "long", 40, "LONG SHADOW", "40 min easy", "Mission three, codename Long Shadow. Situation: the lie-up ends tonight. Mission: forty minutes to reposition the patrol. Execution: zone two, nothing harder. Next week, we go deeper."], ["w4m1", "easy", 35, "RED KESTREL", "35 min easy, zone 2", "Week four. Deep recce. Mission one, codename Red Kestrel. Situation: the holidays won't stop the enemy, and they won't stop us. Mission: thirty-five minutes, easy. Execution: zone two. Get it done early, before the festivities get you."], ["w4m2", "intervals", 40, "COLD IRON", "6 × 800 m, walk 400 m between", "Mission two, codename Cold Iron. Situation: the target area is further out than we first thought. Mission: six bounds of eight hundred metres, walking four hundred between each. Execution: one more rep than last time, at the same pace. That's what progress looks like."], ["w4m3", "long", 50, "DEEP SNOW", "50 min easy, continuous", "Mission three, codename Deep Snow. Situation: this is the longest move of the operation. Mission: fifty minutes, continuous. Execution: start slower than you think you need to. Eat something before you go, and drink. Bring the patrol home."], ["w5m1", "easy", 35, "GLASS EYE", "35 min easy, zone 2", "Week five. Close target recce. Mission one, codename Glass Eye. Situation: we're close now. Mission: thirty-five minutes, easy, to keep the engine ticking over. Execution: zone two. Save your legs for mission two."], ["w5m2", "intervals", 30, "KNIFE EDGE", "20 m shuttles: 8 × 1 min at bleep level 9–10 pace, 1 min rest", "Mission two, codename Knife Edge. Situation: final approach to the target, in short rushes under observation. Mission: on a twenty-metre line, eight rounds of one minute shuttling at bleep level nine to ten pace, with one minute of rest between. Execution: touch every line, turn hard, keep the rhythm. This is exactly what the bleep test feels like. Get used to it."], ["w5m3", "long", 50, "NEW DAWN", "50 min easy", "Mission three, codename New Dawn. Situation: new year, same mission. Mission: fifty minutes, easy. Execution: zone two all the way. Whatever you did last night, sweat it out steady."], ["w6m1", "easy", 30, "LAST LIGHT", "30 min easy, zone 2", "Week six. Extraction. Mission one, codename Last Light. Situation: the job's done, and the extraction window opens this week. Mission: thirty minutes, easy. Execution: zone two. Stay sharp. Don't get sloppy on the way out."], ["w6m2", "intervals", 25, "SHARP STEEL", "4 × 400 m quick, walk 200 m between", "Mission two, codename Sharp Steel. Situation: one last check of the legs before the final objective. Mission: four bounds of four hundred metres, walking two hundred between each. Execution: quick, but comfortable. Leave feeling sharp, not tired."], ["w6m3", "test", 0, "FINAL OBJECTIVE", "Full benchmark: bleep test, press-ups, sit-ups, pull-ups", "Final objective. Situation: six weeks ago you ran level eight point five. Since then, you've run in the cold, the dark and the holidays. Mission: the full benchmark. Bleep test, press-ups, sit-ups, pull-ups. Execution: eat ninety minutes before, warm up properly, and on the bleep test, go until you genuinely can't make the line. This is what all of it was for. Go and get it."]], "lines": {"deb1": "Mission complete. Good drills. Get some scoff in, and get your head down.", "deb2": "Mission complete. Intelligence logged. That's another one in the bank.", "deb3": "Mission complete. Nobody saw you, nobody heard you. Exactly right.", "deb4": "Mission complete. Steady work. The patrol's in good shape.", "ring_closed": "Two runs in. Weekly ring closed. The streak holds.", "week_clear": "All three missions complete this week. That's how it's done.", "ring_missed": "Weekly ring missed. The streak's gone. Regroup, and go again on Monday.", "final_gold": "Operation Frostline complete. Every mission done, and the final objective taken. Campaign medal, with clasp. Outstanding work.", "final_medal": "Operation Frostline complete. The job got done. Campaign medal awarded. Next time, every mission.", "final_none": "Operation Frostline is over. Too many missions were missed. No medal this time. Regroup, and go again.", "ct_endurance": "Commando test complete: the Endurance Course. Six kilometres in one go. One down, three to go.", "ct_tarzan": "Commando test complete: the Tarzan Assault Course. Every rep done, nothing left out there.", "ct_speedmarch": "Commando test complete: the nine-mile speed march. Fourteen and a half kilometres in a single week.", "ct_30miler": "Commando test complete: the thirty-miler. Forty-eight kilometres in four weeks. That's the big one.", "green_beret": "All four Commando tests complete. You've earned the green beret. Wear it well.", "chit_on": "Medical chit logged. Ring and streak are paused. Get yourself fixed, then get back out there."}, "order": ["intro", "w1m1", "w1m2", "w1m3", "w2m1", "w2m2", "w2m3", "w3m1", "w3m2", "w3m3", "w4m1", "w4m2", "w4m3", "w5m1", "w5m2", "w5m3", "w6m1", "w6m2", "w6m3", "deb1", "deb2", "deb3", "deb4", "ring_closed", "week_clear", "ring_missed", "final_gold", "final_medal", "final_none", "ct_endurance", "ct_tarzan", "ct_speedmarch", "ct_30miler", "green_beret", "chit_on"], "fob": {"at": 2, "weeks": 1, "name": "ESTABLISH FOB", "detail": "Rest, refit and recover. New kit inbound", "brief": "Change of plan. The weather has closed in, and the troop needs to regroup. We're establishing a forward operating base. Mission: one week to rest, refit and recover. Execution: sleep, eat well, and sort your kit. An airdrop is inbound with new kit. We test it next week."}};
+{ const LC = store.get('local_cfg', null); if (LC && LC.opsStart) CAMPAIGN.start = LC.opsStart; else CAMPAIGN.off = true; }
 // the FOB: a rest hold between sectors. fob.weeks sets how long; everything after it moves with it
 const fobN = () => CAMPAIGN.fob ? (CAMPAIGN.fob.weeks || 1) : 0;
-const fobMon = () => addDaysStr(CAMPAIGN.start, 7 * CAMPAIGN.fob.at);
-const fobEnd = () => addDaysStr(fobMon(), 7 * fobN());                    // the Monday missions resume
+const fobMon = () => opsCal().fob.start, fobEnd = () => opsCal().fob.end;    // fobEnd: the Monday missions resume
 const isFobWeek = mon => !!CAMPAIGN.fob && mon >= fobMon() && mon < fobEnd();
+
+/* ---------- The week's gear: Full, Light or Stand down ----------
+   Light and Stand down are saved as training phases (Deload and Stand down) from Monday to Sunday, so the streak, the rank
+   clock, the charts and the campaign all read the same thing. Full is simply no phase. */
+const GEAR = {
+  full: { name: 'FULL' }, light: { name: 'LIGHT', phase: 'Deload' }, stand: { name: 'STAND DOWN', phase: 'Stand down' }
+};
+const gearSay = k => { const ops = !CAMPAIGN.off && !isFobWeek(mondayOf(todayStr()));
+  return k === 'light' ? 'Two runs and two lifts, with 10% off the weights. No drills, intervals or circuits.' + (ops ? ' Interval missions become optional.' : '') + ' Your rank is safe.'
+    : k === 'stand' ? 'Rest until Sunday. The streak holds and the rank clock stops' + (ops ? ', and the missions move back a week.' : '.') : 'Your default week.'; };
+const GEAR_NOTE = 'Week switch';
+const weekOf = mon => [...Array(7)].map((_, i) => addDaysStr(mon, i));
+function phaseDays(mon, name){ const ps = ((B && B.phases) || []).filter(p => p.phase === name); return ps.length ? weekOf(mon).filter(d => ps.some(p => d >= p.start && d <= p.end)).length : 0; }
+const isStandDown = mon => phaseDays(mon, 'Stand down') >= 4, isLightWeek = mon => phaseDays(mon, 'Deload') >= 4;
+const gearOf = mon => isStandDown(mon) ? 'stand' : isLightWeek(mon) ? 'light' : 'full';
+const usualPlan = day => (((B && B.schedule) || []).find(x => x.day === day) || {}).plan || 'Rest';
+// a light week: the first two easy or long runs and the first two proper lifting sessions of the default week
+function lightWeek(){
+  let runs = 0, lifts = 0; const out = {};
+  DAYS.forEach(d => { out[d] = planItems(usualPlan(d)).filter(it => { const T = B.templates && B.templates[it];
+    if (T) return T.kind !== 'drill' && T.kind !== 'circuit' && (T.items || []).length >= 3 && lifts < 2 && !!++lifts;
+    return /^run/i.test(it) && !/interval|stride|tempo/i.test(it) && runs < 2 && !!++runs; }).join(' + ') || 'Rest'; });
+  return out;
+}
+// puts a gear on a list of { day, date, plan }: event days stay as they are, and so do days already behind you (a stand-down clears the empty ones)
+function gearDays(days, gear){
+  const today = todayStr(), L = gear === 'light' ? lightWeek() : null, h = HX(), logged = d => h.sessions.some(x => x.date === d) || h.runs.some(x => x.date === d) || h.swims.some(x => x.date === d);
+  return days.map(d => /(^|\+)\s*event:/i.test(d.plan) || (d.date < today && (gear !== 'stand' || logged(d.date))) ? d
+    : Object.assign({}, d, { plan: gear === 'stand' ? 'Rest' : L ? L[d.day] : usualPlan(d.day) }));
+}
+// which button is lit: Full only while the week still matches the default
+const gearLit = (gear, days) => gear === 'full' && days.some(d => d.plan !== usualPlan(d.day) && !/(^|\+)\s*event:/i.test(d.plan)) ? '' : gear;
+function vGear(cur, hint){
+  return `<div class="gear">${Object.keys(GEAR).map(k => `<button class="${k === cur ? 'on ' + k : ''}" data-a="gear" data-v="${k}">${GEAR[k].name}${hint === k && cur !== k ? '<em>SUGGESTED</em>' : ''}</button>`).join('')}</div>
+    <div class="hint gsay">${cur ? esc(gearSay(cur)) : 'You have changed days by hand this week.'}</div>`;
+}
+function gearSave(mon, gear){
+  const sun = addDaysStr(mon, 6), mine = p => p.notes === GEAR_NOTE && p.start === mon && p.end === sun, had = ((B.phases || []).find(mine) || {}).phase || '', want = (GEAR[gear] || {}).phase || '';
+  if (had === want) return;
+  B.phases = (B.phases || []).filter(p => !mine(p)).concat(want ? [{ start: mon, end: sun, phase: want, notes: GEAR_NOTE }] : []).sort((a, b) => a.start < b.start ? -1 : 1);
+  const t = todayStr(), p = B.phases.slice().reverse().find(x => t >= x.start && t <= x.end); B.phase = p ? p.phase : 'Build';
+  submit('savePhases', { phases: B.phases }, 'Week plan', true);
+}
+// The campaign calendar. A sector runs Monday to Sunday. A stood-down week is added to the sector it falls in, so the deadline moves back a week.
+let calKey = '', cal = null;
+function opsCal(){
+  const c = CAMPAIGN, key = [c.start, fobN()].concat(((B && B.phases) || []).filter(p => p.phase === 'Stand down').map(p => p.start + p.end)).join();
+  if (cal && key === calKey) return cal;
+  const secs = []; let mon = c.start, fob = null;
+  for (let i = 0; i < c.weeks; i++) {
+    if (c.fob && i === c.fob.at) { fob = { start: mon, end: addDaysStr(mon, 7 * fobN()) }; mon = fob.end; }
+    const start = mon; for (let g = 0; g < 26 && isStandDown(mon); g++) mon = addDaysStr(mon, 7);
+    secs.push({ start, last: mon, end: addDaysStr(mon, 6) }); mon = addDaysStr(mon, 7);
+  }
+  calKey = key; return (cal = { secs, fob });
+}
+// what the script needs to know about the campaign: test results hold until the final objective, and FOB weeks don't count
+function opsInfo(){
+  if (CAMPAIGN.off) return null; const K = opsCal();
+  return { start: CAMPAIGN.start, hold: K.secs[K.secs.length - 1].end, paused: K.fob ? [[K.fob.start, addDaysStr(K.fob.end, -1)]] : [] };
+}
 const RUN_MIN_S = 1200;
 const isRun = r => r && r.type !== 'Yomp' && num(r.s) >= RUN_MIN_S;
 const OPS_MIN = CAMPAIGN.missions.map((m, i) => ({ id: m[0], kind: m[1], min: m[2], name: m[3], detail: m[4], brief: m[5], week: Math.floor(i / 3), n: i % 3 }));
@@ -1063,7 +1148,7 @@ const COMBAT = {
   w5m3: ['IRON DAWN', "Mission three, codename Iron Dawn. Situation: new year, and the target is in sight. Mission: a full day of live contact on the objective. Execution: move with purpose, stay low, and keep your head up. Look after your legs, because the final objective is one week out. Five hours in the field earns the star."]
 };
 const combatEvt = (mon, sun) => { const all = (HX().events || []).concat(B.upcoming || []);
-  return all.filter(e => e.type === 'Airsoft' && e.date >= mon && e.date <= sun).sort((a, b) => (b.status === 'done') - (a.status === 'done') || (a.date < b.date ? -1 : 1))[0] || null; };
+  return all.filter(e => e.type === 'Airsoft' && e.date >= mon && e.date <= sun).sort((a, b) => (b.status === 'done') - (a.status === 'done') || (num(b.duration_h) || 0) - (num(a.duration_h) || 0) || (a.date < b.date ? -1 : 1))[0] || null; };
 function combatMark(m, mon, sun){
   if (m.kind !== 'long' || !COMBAT[m.id] || CAMPAIGN.id !== 'frostline') return;
   const e = combatEvt(mon, sun); if (!e) return;
@@ -1116,7 +1201,7 @@ document.addEventListener('click', ev => {
     const p = { date: f.date || m.combat.date, name: m.combat.name, type: 'Airsoft', status: 'done', duration_h: num(f.duration_h), distance_km: num(f.distance_km), kit_kg: num(f.kit_kg),
       result: f.result || '', notes: [m.name + ' (combat day).', extra, f.notes].filter(Boolean).join(' ') };
     submit('saveEvent', p, m.combat.name);
-    const h = B.history; if (h && h.events) { h.events = h.events.filter(x => !(x.type === 'Airsoft' && x.date === p.date && x.status === 'upcoming')).concat([p]); }
+    const h = B.history; if (h && h.events) { h.events = h.events.filter(x => !(x.type === 'Airsoft' && x.date === p.date && (x.status === 'upcoming' || !x.name || x.name === p.name))).concat([p]); }
     B.upcoming = (B.upcoming || []).filter(x => !(x.type === 'Airsoft' && x.date === p.date));
     store.set('barker_boot', B); CB = null; store.set('cf_cblog', null); mlId = null; toast(m.name + ' logged'); go('home');
   }
@@ -1125,17 +1210,19 @@ document.addEventListener('input', ev => { if (route === 'mlog' && CB && ev.targ
 
 // Missions inside a week can be done in any order, except: a slot missed last week becomes this week's PRIORITY TARGET,
 // and the other missions stay locked until it's done.
+// the airsoft day that counts for a sector: the one with the most hours logged
+const liveDay = (h, mon, sun, from, min) => h.events.filter(e => e.status === 'done' && e.type === 'Airsoft' && e.date >= mon && e.date >= from && e.date <= sun && (num(e.duration_h) || 0) >= min)
+  .sort((a, b) => (num(b.duration_h) || 0) - (num(a.duration_h) || 0))[0] || null;
 function campaignState(){
-  const h = HX(), today = todayStr(), c = CAMPAIGN;
-  const fobAt = c.fob ? c.fob.at : -1;
-  const weeks = [...Array(c.weeks)].map((_, i) => addDaysStr(c.start, 7 * (i + (fobAt >= 0 && i >= fobAt ? fobN() : 0)))), last = addDaysStr(weeks[weeks.length - 1], 6);
+  const h = HX(), today = todayStr(), c = CAMPAIGN, fobAt = c.fob ? c.fob.at : -1, K = opsCal();
+  const weeks = K.secs.map(x => x.start), ends = K.secs.map(x => x.end), last = ends[ends.length - 1];
   const ms = OPS_MIN.map(m => Object.assign({}, m));
   const ORDER = ['intervals', 'strides', 'long', 'easy', 'test'];
   let prevMissed = [];
-  weeks.forEach((mon, w) => {
-    const sun = addDaysStr(mon, 6);
+  K.secs.forEach((sec, w) => {
+    const mon = sec.start, sun = sec.end, light = isLightWeek(sec.last);
     if (w === fobAt) prevMissed = [];                                       // clean slate out of the FOB
-    ms.filter(m => m.week === w).forEach(m => combatMark(m, mon, sun));
+    ms.filter(m => m.week === w).forEach(m => { combatMark(m, mon, sun); m.optional = light && (m.kind === 'intervals' || m.kind === 'strides'); });
     let pool = h.runs.filter(r => r.date >= mon && r.date <= sun && isRun(r)).sort(byDate);
     const take = (pred, pick, id) => { const cand = pool.filter(r => (!r.mission || r.mission === id) && pred(r)); if (!cand.length) return null; const r = pick ? pick(cand) : cand[0]; pool = pool.filter(x => x !== r); return r; };
     const assign = (m, from) => {
@@ -1143,30 +1230,31 @@ function campaignState(){
       if (own) m.run = own;
       else if (m.kind === 'intervals') m.run = take(r => r.date >= from && /interval|tempo/i.test(r.type || ''), null, m.id);
       else if (m.kind === 'strides') m.run = take(r => r.date >= from && /stride/i.test((r.type || '') + ' ' + (r.notes || '')), null, m.id);
-      else if (m.kind === 'long' && m.combat && (m.live = h.events.find(e => e.status === 'done' && e.type === 'Airsoft' && e.date >= mon && e.date >= from && e.date <= sun) || null)) {}
+      else if (m.kind === 'long' && m.combat && (m.live = liveDay(h, mon, sun, from, 0))) {}
       else if (m.kind === 'long') {
         m.run = take(r => r.date >= from && num(r.s) >= m.min * 48, cand => cand.reduce((a, b) => num(b.s) > num(a.s) ? b : a), m.id);
-        if (!m.run) m.live = h.events.find(e => e.status === 'done' && e.type === 'Airsoft' && e.date >= mon && e.date >= from && e.date <= sun && (num(e.duration_h) || 0) >= 3) || null;
+        if (!m.run) m.live = liveDay(h, mon, sun, from, 3);
       } else if (m.kind === 'test') m.bench = h.benches.find(b => b.test === 'Bleep test' && b.date >= addDaysStr(mon, -7) && b.date >= from && b.date <= sun) || null;
       else m.run = take(r => r.date >= from, null, m.id);
       m.done = !!(m.run || m.live || m.bench); m.doneDate = m.run ? m.run.date : m.live ? m.live.date : m.bench ? m.bench.date : null;
     };
     const wm = ms.filter(m => m.week === w), sortK = l => l.slice().sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
-    const pri = wm.filter(m => prevMissed.includes(m.n) && m.kind !== 'test');
+    const pri = wm.filter(m => prevMissed.includes(m.n) && m.kind !== 'test' && !m.optional);
     pri.forEach(m => { m.priority = true; });
     sortK(pri).forEach(m => assign(m, '0000'));
     const gate = !pri.length ? '0000' : pri.every(m => m.done) ? pri.map(m => m.doneDate).sort().pop() : null;
     sortK(wm.filter(m => !m.priority)).forEach(m => { if (gate === null) { m.blocked = true; m.done = false; } else assign(m, gate); });
     wm.forEach(m => { m.mon = mon; m.sun = sun;
-      m.status = m.done ? 'done' : sun < today ? 'missed' : mon > today ? 'future' : m.blocked ? 'blocked' : 'open';
+      m.status = m.done ? 'done' : sun < today ? (m.optional ? 'waived' : 'missed') : mon > today ? 'future' : m.blocked ? 'blocked' : 'open';
       m.grade = gradeOf(m); });
     prevMissed = wm.filter(m => m.status === 'missed').map(m => m.n);
   });
-  const done = ms.filter(m => m.done).length, total = ms.length, ended = today > last, started = today >= c.start;
-  const kw = Math.floor(daysBetweenStr(c.start, today) / 7), inFob = started && fobAt >= 0 && kw >= fobAt && kw < fobAt + fobN();
-  const wi = started ? Math.min(c.weeks - 1, fobAt >= 0 && kw >= fobAt ? Math.max(fobAt, kw - fobN()) : kw) : -1;
+  const done = ms.filter(m => m.done).length, total = ms.filter(m => m.done || !m.optional).length, ended = today > last, started = today >= c.start;
+  const thisMon = mondayOf(today), inFob = started && fobAt >= 0 && isFobWeek(thisMon), at = ends.findIndex(e => today <= e);
+  const wi = started ? (at < 0 ? c.weeks - 1 : at) : -1, stood = started && !ended && !inFob && isStandDown(thisMon);
+  let resume = addDaysStr(thisMon, 7); for (let g = 0; g < 26 && isStandDown(resume); g++) resume = addDaysStr(resume, 7);
   const result = (ended || done === total) ? (done === total ? 'gold' : done >= Math.ceil(total * 0.8) ? 'medal' : 'none') : null;
-  return { ms, weeks, done, total, started, ended, wi, inFob, last, result, missed: ms.filter(m => m.status === 'missed').length,
+  return { ms, weeks, ends, done, total, started, ended, wi, inFob, stood, resume, last, result, missed: ms.filter(m => m.status === 'missed').length,
     stars: ms.filter(m => m.grade === 'above').length };
 }
 // met / above / below the standard for a completed mission
@@ -1347,6 +1435,8 @@ function vMlog(){
       <div class="two"><div class="f"><label>Zone 3</label><input name="z3" value="${val('z3')}"></div><div class="f"><label>Zone 4</label><input name="z4" value="${val('z4')}"></div></div>
       <div class="two"><div class="f"><label>Zone 5</label><input name="z5" value="${val('z5')}"></div><div class="f"><label>Zone 2 range</label><input name="z2_range" value="${val('z2_range')}" placeholder="134-145"></div></div>
       <div class="three"><div class="f"><label>Cadence</label><input name="cadence_spm" inputmode="numeric" value="${val('cadence_spm')}"></div><div class="f"><label>HR −1 min</label><input name="hr_drop_1min" inputmode="numeric" value="${val('hr_drop_1min')}"></div><div class="f"><label>HR −2 min</label><input name="hr_drop_2min" inputmode="numeric" value="${val('hr_drop_2min')}"></div></div>
+      <div class="three"><div class="f"><label>Climb (m)</label><input name="elev_m" inputmode="numeric" value="${val('elev_m')}"></div><div class="f"><label>Power (W)</label><input name="power_w" inputmode="numeric" value="${val('power_w')}"></div><div class="f"><label>Elapsed</label><input name="elapsed_time" value="${val('elapsed_time')}" placeholder="mm:ss"></div></div>
+      <div class="f"><label>Km splits</label><textarea name="splits" placeholder="One per line: time HR&#10;6:08 132&#10;6:44 138" style="min-height:74px">${val('splits')}</textarea></div>
     </details>
     <div class="f"><label>Notes</label><textarea name="notes">${val('notes')}</textarea></div>
     <button class="mlgo" type="button" data-ml="save">LOG MISSION</button></form>`;
@@ -1415,7 +1505,7 @@ function mlSave(m, sp){
   } else if (sp.mode === 'shuttle' || sp.mode === 'strides') { reps = JSON.stringify({ of: sp.of, n, even: even ? 1 : 0 }); sum = `${n}/${sp.of} ${sp.mode === 'shuttle' ? 'rounds' : 'pick-ups'}.`; }
   else if (tm && num(st.sp)) { reps = JSON.stringify({ sp: num(st.sp) }); sum = `Treadmill ${kmh(num(st.sp))} km/h, 1%.`; }
   const tags = (all ? ' [all reps]' : '') + (even && sp.mode !== 'strides' ? ' [even]' : '');
-  f.notes = [m.name + ': ' + sum + tags, f.notes].filter(Boolean).join(' ').trim();
+  f.notes = [(sum + tags).trim() ? m.name + ': ' + (sum + tags).trim() : new RegExp('^' + m.name, 'i').test(f.notes || '') ? '' : m.name + '.', (f.notes || '').trim()].filter(Boolean).join(' ').trim();
   f.run_type = sp.kind === 'intervals' ? 'Intervals' : sp.kind === 'long' ? 'Long' : sp.kind === 'strides' ? 'Strides' : 'Zone 2';
   f.surface = sp.mode === 'shuttle' ? 'Track' : st.sf;
   const p = runPayload(f); p.mission = m.id; p.reps = reps;
@@ -1428,10 +1518,10 @@ function ringState(){
   const count = (mon) => h.runs.filter(r => r.date >= mon && r.date <= addDaysStr(mon, 6) && isRun(r)).length;
   let mon = CAMPAIGN.start, streak = 0, best = 0; const weeks = [];
   while (mon <= today) {
-    const sun = addDaysStr(mon, 6), n = count(mon), excused = isFobWeek(mon) || [...Array(7)].some((_, i) => med[addDaysStr(mon, i)]);
+    const sun = addDaysStr(mon, 6), n = count(mon), rest = isFobWeek(mon) || isStandDown(mon), excused = rest || [...Array(7)].some((_, i) => med[addDaysStr(mon, i)]);
     const st = n >= 2 ? 'closed' : sun >= today ? 'open' : excused ? 'excused' : 'missed';
     if (st === 'closed') { streak++; best = Math.max(best, streak); } else if (st === 'missed') streak = 0;
-    weeks.push({ mon, n, st }); mon = addDaysStr(mon, 7);
+    weeks.push({ mon, n, st, rest }); mon = addDaysStr(mon, 7);
   }
   const thisMon = mondayOf(today);
   const cur = weeks.find(w => w.mon === thisMon) || { mon: thisMon, n: count(thisMon), st: count(thisMon) >= 2 ? 'closed' : 'open', preview: true };
@@ -1442,7 +1532,7 @@ function commandoTests(){
   const runs = HX().runs.filter(r => num(r.km) > 0).sort(byDate), today = todayStr();
   const sumKm = list => Math.round(list.reduce((a, r) => a + num(r.km), 0) * 10) / 10;
   const endurance = runs.find(r => r.type !== 'Yomp' && num(r.km) >= 6) || null;
-  const tarzan = runs.find(r => /interval/i.test(r.type || '')) || null;
+  const tarzan = runs.find(r => { if (!/interval/i.test(r.type || '')) return false; const o = mlReps(r); return o && o.of ? o.n >= o.of : !/stopped|cut short|gave up|after \d+ (of|reps)/i.test(r.notes || ''); }) || null;
   let march = null, march28 = null; const wk = {};
   runs.forEach(r => { const m = mondayOf(r.date); wk[m] = (wk[m] || 0) + num(r.km); if (!march && wk[m] >= 14.5) march = r;
     const tot = sumKm(runs.filter(x => x.date >= addDaysStr(r.date, -27) && x.date <= r.date)); if (!march28 && tot >= 48) march28 = r; });
@@ -1463,8 +1553,8 @@ function loadOps(){
   const a = audio();
   if ((ops.buf && ops.ctx === a) || ops.none) return Promise.resolve();
   if (ops.loading) return ops.loading;
-  ops.loading = fetch('audio/ops_' + CAMPAIGN.id + '.json').then(r => { if (!r.ok) throw new Error('none'); return r.json(); })
-    .then(m => fetch('audio/ops_' + CAMPAIGN.id + '.mp3').then(r => r.arrayBuffer()).then(ab => new Promise((res, rej) => a.decodeAudioData(ab, res, rej)))
+  ops.loading = fetch(aud('ops_' + CAMPAIGN.id + '.json')).then(r => { if (!r.ok) throw new Error('none'); return r.json(); })
+    .then(m => fetch(aud('ops_' + CAMPAIGN.id + '.mp3')).then(r => r.arrayBuffer()).then(ab => new Promise((res, rej) => a.decodeAudioData(ab, res, rej)))
       .then(buf => { ops.buf = buf; ops.map = m; ops.ctx = a; }))
     .catch(() => { ops.none = true; }).finally(() => { ops.loading = null; });
   return ops.loading;
@@ -1473,9 +1563,9 @@ function loadOps(){
 const SFXB = { buf: null, map: null, ctx: null }, BEDS = {};
 function loadBuf(url, a){ return fetch(url).then(r => { if (!r.ok) throw new Error('none'); return r.arrayBuffer(); }).then(ab => new Promise((res, rej) => a.decodeAudioData(ab, res, rej))); }
 function loadSfxB(){ const a = audio(); if (SFXB.buf && SFXB.ctx === a) return Promise.resolve();
-  return fetch('audio/sfx_brief.json').then(r => r.json()).then(m => loadBuf('audio/sfx_brief.mp3', a).then(b => { SFXB.buf = b; SFXB.map = m; SFXB.ctx = a; })).catch(() => {}); }
+  return fetch(aud('sfx_brief.json')).then(r => r.json()).then(m => loadBuf(aud('sfx_brief.mp3'), a).then(b => { SFXB.buf = b; SFXB.map = m; SFXB.ctx = a; })).catch(() => {}); }
 function loadBed(k){ const a = audio(); if (BEDS[k] && BEDS[k].ctx === a) return Promise.resolve(BEDS[k].buf);
-  return loadBuf('audio/bed_' + k + '.mp3', a).then(b => { BEDS[k] = { buf: b, ctx: a }; return b; }).catch(() => null); }
+  return loadBuf(aud('bed_' + k + '.mp3'), a).then(b => { BEDS[k] = { buf: b, ctx: a }; return b; }).catch(() => null); }
 function sfxB(name, gain, rate){
   try { const a = audio(); if (!SFXB.buf || SFXB.ctx !== a || !SFXB.map[name]) return; const [o, d] = SFXB.map[name];
     const s = a.createBufferSource(), g = a.createGain(); s.buffer = SFXB.buf; s.playbackRate.value = rate || 1; g.gain.value = gain; s.connect(g).connect(out()); s.start(a.currentTime, o, d); } catch (e) {}
@@ -1506,7 +1596,7 @@ function ribbon(c, clasp, w){
   return `<svg width="${w || 54}" height="16" viewBox="0 0 ${w || 54} 16" class="ribbon">${cols.map((col, i) => `<rect x="${i * sw}" y="0" width="${sw + 0.5}" height="16" fill="${col}"/>`).join('')}
     ${clasp ? `<g transform="translate(${(w || 54) / 2 - 7} 3)"><path d="M7 0 L9 4 L14 5 L10 8 L11 13 L7 10.5 L3 13 L4 8 L0 5 L5 4 Z" fill="#c9a24a" stroke="#6b5420" stroke-width=".6"/></g>` : ''}</svg>`;
 }
-const mIcon = (st, m) => st === 'done' ? `<span class="gm ${m && m.grade ? GRADE[m.grade][2] : 'ok'}">${m && m.grade ? GRADE[m.grade][0] : '✓'}</span>` : st === 'missed' ? '<span class="no">✗</span>' : st === 'blocked' ? '<span class="muted">🔒</span>' : m && m.priority ? '<span class="no">◎</span>' : '<span class="muted">○</span>';
+const mIcon = (st, m) => st === 'done' ? `<span class="gm ${m && m.grade ? GRADE[m.grade][2] : 'ok'}">${m && m.grade ? GRADE[m.grade][0] : '✓'}</span>` : st === 'missed' ? '<span class="no">✗</span>' : st === 'waived' ? '<span class="muted">–</span>' : st === 'blocked' ? '<span class="muted">🔒</span>' : m && m.priority ? '<span class="no">◎</span>' : '<span class="muted">○</span>';
 
 function vOpsCard(){
   const S = campaignState(), R = ringState(), chit = activeChit(), c = CAMPAIGN;
@@ -1527,8 +1617,10 @@ function vOpsCard(){
 const AO = { w: 2576, h: 1338, img: 'photos/ao_frostline.webp', credit: 'AO imagery: generated for Commando Fit',
   lz: [1060, 760], sea: [640, 930], exfil: [1560, 1310],
   nodes: { w1m1: [1180, 700], w1m2: [1300, 830], w1m3: [1440, 760], w2m1: [1560, 640], w2m2: [1650, 520], w2m3: [1560, 385],
-    w3m1: [1720, 300], w3m2: [1880, 230], w3m3: [2000, 365], kt1: [1470, 245], kt2: [1330, 150], kt3: [1520, 92], fob: [1625, 330], w4m1: [2140, 470], w4m2: [2300, 385], w4m3: [2385, 565],
-    w5m1: [2265, 720], w5m2: [2110, 825], w5m3: [2225, 965], w6m1: [2065, 1080], w6m2: [1885, 1150], w6m3: [1720, 1232] } };
+    w3m1: [1765, 252], w3m2: [1965, 185], w3m3: [2000, 365], kt1: [1470, 262], kt2: [1330, 178], kt3: [1520, 118], fob: [1625, 330], w4m1: [2140, 470], w4m2: [2300, 385], w4m3: [2385, 565],
+    w5m1: [2265, 720], w5m2: [2110, 825], w5m3: [2225, 965], w6m1: [2065, 1080], w6m2: [1885, 1150], w6m3: [1720, 1232] },
+  // sector names sit in open ground, and these missions carry their label on the left
+  sec: [[1305, 622], [1335, 505], [1262, 352], [1912, 112], [2275, 306], [2200, 641], [1890, 1001]], left: { kt1: 1, kt2: 1, kt3: 1, w4m3: 1 } };
 let aoView = { s: 1, x: 0, y: 0 }, aoTimer = null, aoMoved = false;
 const REDACT = '██████';
 function aoSectorUnlocked(S, w){ return S.started ? w < S.wi || (w === S.wi && !S.inFob) : w === 0; }
@@ -1536,8 +1628,9 @@ function aoCurrent(S){
   if (!S.started) return { node: null, deadline: CAMPAIGN.start + 'T00:00:00', label: 'INSERTION IN', at: AO.lz };
   if (S.inFob) return { node: null, deadline: fobEnd() + 'T00:00:00', label: 'MISSIONS RESUME IN', at: AO.nodes.fob };
   const wm = S.ms.filter(m => m.week === S.wi);
-  const cur = wm.find(m => m.priority && !m.done) || wm.find(m => m.status === 'open') || wm.find(m => !m.done) || wm[wm.length - 1];
-  return { node: cur, deadline: addDaysStr(S.weeks[S.wi], 7) + 'T00:00:00', label: S.ended ? 'CAMPAIGN COMPLETE' : 'TIME REMAINING', at: AO.nodes[cur.id] };
+  const cur = wm.find(m => m.priority && !m.done) || wm.find(m => m.status === 'open' && !m.optional) || wm.find(m => m.status === 'open') || wm.find(m => !m.done) || wm[wm.length - 1];
+  if (S.stood) return { node: cur, deadline: S.resume + 'T00:00:00', label: 'MISSIONS RESUME IN', at: AO.nodes[cur.id] };
+  return { node: cur, deadline: addDaysStr(S.ends[S.wi], 1) + 'T00:00:00', label: S.ended ? 'CAMPAIGN COMPLETE' : 'TIME REMAINING', at: AO.nodes[cur.id] };
 }
 function aoClockText(deadline){
   const ms = new Date(deadline) - new Date(); if (ms <= 0) return '00:00:00';
@@ -1553,41 +1646,42 @@ function aoSvg(S, focus){
   const glabels = [...Array(Math.ceil(AO.w / 160))].map((_, i) => `<text x="${i * 160 + 6}" y="20">${String(40 + i).padStart(2, '0')}</text>`).join('') +
     [...Array(Math.ceil(AO.h / 160))].map((_, i) => `<text x="6" y="${i * 160 + 36}">${String(71 + i).padStart(2, '0')}</text>`).join('');
   const sectors = S.weeks.map((mon, w) => { const ns = S.ms.filter(m => m.week === w).map(m => AO.nodes[m.id]);
-    const cx = ns.reduce((a, p) => a + p[0], 0) / 3, cy = ns.reduce((a, p) => a + p[1], 0) / 3, open = aoSectorUnlocked(S, w);
-    return `<text class="sec ${open ? '' : 'lock'}" x="${cx}" y="${Math.min(...ns.map(p => p[1])) - 70}" text-anchor="middle">SECTOR ${w + 1} // ${open ? esc(CAMPAIGN.phases[w]).toUpperCase() : REDACT}</text>`; }).join('');
+    const at = AO.sec[w] || [ns.reduce((a, p) => a + p[0], 0) / 3, Math.min(...ns.map(p => p[1])) - 70], open = aoSectorUnlocked(S, w);
+    return `<text class="sec ${open ? '' : 'lock'}" x="${at[0]}" y="${at[1]}" text-anchor="middle">SECTOR ${w + 1} // ${open ? esc(CAMPAIGN.phases[w]).toUpperCase() : REDACT}</text>`; }).join('');
   const rings = ringAt ? `<g class="rings" transform="translate(${ringAt[0]} ${ringAt[1]})"><g class="spin"><circle r="150"/><circle r="165"/><circle r="260" class="r2"/></g></g>` : '';
   const LOCK = '<path class="lk" d="M-9 -1h18v13h-18z M-5.5 -1v-5a5.5 5.5 0 0 1 11 0v5"/>';
   const nodes = S.ms.map((m, i) => { const [x, y] = AO.nodes[m.id], open = aoSectorUnlocked(S, m.week), isCur = cur.node && cur.node.id === m.id;
-    const cls = !open || m.status === 'blocked' ? 'locked' : m.status === 'done' ? 'done ' + (m.grade ? GRADE[m.grade][2] : '') : m.status === 'missed' ? 'missed' : 'open';
-    const icon = cls === 'locked' ? LOCK : `<text class="ic" y="9" text-anchor="middle">${m.status === 'done' ? (m.grade ? GRADE[m.grade][0] : '✓') : m.status === 'missed' ? '✕' : m.kind === 'test' ? '◆' : m.kind === 'intervals' ? '▲' : '●'}</text>`;
-    const sub = !open ? 'CLASSIFIED' : m.status === 'blocked' ? 'LOCKED // PRIORITY FIRST' : m.status === 'missed' ? 'MISSED // ON RECORD' : m.status === 'done' ? (m.grade ? GRADE[m.grade][1].toUpperCase() : 'COMPLETE') : m.priority ? 'PRIORITY TARGET' : m.kind === 'test' ? 'FINAL OBJECTIVE' : m.kind.toUpperCase();
+    const cls = !open || m.status === 'blocked' || m.status === 'waived' ? 'locked' : m.status === 'done' ? 'done ' + (m.grade ? GRADE[m.grade][2] : '') : m.status === 'missed' ? 'missed' : 'open';
+    const icon = m.status === 'waived' && open ? '<text class="ic" y="9" text-anchor="middle">–</text>' : cls === 'locked' ? LOCK : `<text class="ic" y="9" text-anchor="middle">${m.status === 'done' ? (m.grade ? GRADE[m.grade][0] : '✓') : m.status === 'missed' ? '✕' : m.kind === 'test' ? '◆' : m.kind === 'intervals' ? '▲' : '●'}</text>`;
+    const sub = !open ? 'CLASSIFIED' : m.status === 'blocked' ? 'PRIORITY FIRST' : m.status === 'missed' ? 'MISSED // ON RECORD' : m.status === 'waived' ? 'WAIVED // LIGHT WEEK' : m.status === 'done' ? (m.grade ? m.grade.toUpperCase() + ' STANDARD' : 'COMPLETE') : m.priority ? 'PRIORITY TARGET' : m.kind === 'test' ? 'FINAL OBJECTIVE' : m.optional ? 'OPTIONAL' : m.kind.toUpperCase();
     return `<g class="node ${cls} ${isCur ? 'cur' : ''}" data-a="ao-node" data-v="${m.id}" transform="translate(${x} ${y})">
       ${isCur ? '<rect class="pulse" x="-34" y="-34" width="68" height="68"/><rect class="tbox" x="-38" y="-38" width="76" height="76"/>' : ''}<rect class="sq" x="-20" y="-20" width="40" height="40"/>${icon}
-      ${(lx => `<text class="lb" x="${lx}" y="-4"${lx < 0 ? ' text-anchor="end"' : ''}>${String(i + 1).padStart(2, '0')}. ${open ? esc(m.name).toUpperCase() : REDACT}</text><text class="lb2" x="${lx}" y="20"${lx < 0 ? ' text-anchor="end"' : ''}>// ${sub}</text>`)((/^kt\d/.test(m.id) ? -1 : 1) * (isCur ? 50 : 32))}</g>`; }).join('');
+      ${(lx => `<text class="lb" x="${lx}" y="-4"${lx < 0 ? ' text-anchor="end"' : ''}>${String(i + 1).padStart(2, '0')}. ${open ? esc(m.name).toUpperCase() : REDACT}</text><text class="lb2" x="${lx}" y="20"${lx < 0 ? ' text-anchor="end"' : ''}>// ${sub}</text>`)((AO.left[m.id] ? -1 : 1) * (isCur ? 50 : 32))}</g>`; }).join('');
   return `<svg class="aosvg" viewBox="0 0 ${AO.w} ${AO.h}" width="${AO.w}" height="${AO.h}">
     <defs><pattern id="aodots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(150,225,240,.2)"/></pattern></defs><rect width="${AO.w}" height="${AO.h}" fill="url(#aodots)"/><g class="grid">${grid}</g><g class="glab">${glabels}</g>${rings}
     <path class="route ahead" d="${path(pts)}"/><path class="route done" d="${path(pts.slice(0, reach + 1))}"/>
-    ${shipSvg('aoship')}<g class="node lz" transform="translate(${AO.lz[0]} ${AO.lz[1]})"><rect x="-14" y="-14" width="28" height="28"/><text class="lb" x="24" y="8">LZ // BLACK SAND</text></g>${CAMPAIGN.fob && AO.nodes.fob ? `<g class="node lz fob" data-a="fob-info" transform="translate(${AO.nodes.fob[0]} ${AO.nodes.fob[1]})"><rect x="-12" y="-12" width="24" height="24" transform="rotate(45)"/><text class="lb" x="22" y="-14">FOB // ESTABLISHED</text></g>` : ''}
+    ${shipSvg('aoship')}<g class="node lz" transform="translate(${AO.lz[0]} ${AO.lz[1]})"><rect x="-14" y="-14" width="28" height="28"/><text class="lb" x="24" y="8">LZ // BLACK SAND</text></g>${CAMPAIGN.fob && AO.nodes.fob ? `<g class="node lz fob" data-a="fob-info" transform="translate(${AO.nodes.fob[0]} ${AO.nodes.fob[1]})"><rect x="-12" y="-12" width="24" height="24" transform="rotate(45)"/><text class="lb" x="24" y="13">FOB // ESTABLISHED</text></g>` : ''}
     <g class="node lz" transform="translate(${AO.exfil[0]} ${AO.exfil[1]})"><rect x="-14" y="-14" width="28" height="28"/><text class="lb" x="24" y="6">EXFIL</text></g>
     ${sectors}${nodes}</svg>`;
 }
 function vAoMap(S){
   const cur = aoCurrent(S);
   return `<div class="aomap" id="aoMap"><div class="aoworld" id="aoWorld" style="width:${AO.w}px;height:${AO.h}px"><img src="${AO.img}" alt="" draggable="false">${aoSvg(S)}</div>
-    <div class="aohud tl"><b>OP ${esc(CAMPAIGN.short)}</b><span>// ${S.inFob ? 'FOB // REST AND REFIT' : S.started ? 'SECTOR ' + (S.wi + 1) + ' // ' + esc(CAMPAIGN.phases[S.wi]).toUpperCase() : 'AWAITING INSERTION'}</span><span>// ${S.done}/${S.total} MISSIONS${S.stars ? ' // ' + S.stars + '★' : ''}</span></div>
+    <div class="aohud tl"><b>${S.inFob ? 'FOB' : S.stood ? 'STOOD DOWN' : S.started ? 'SECTOR ' + (S.wi + 1) : 'OP ' + esc(CAMPAIGN.short)}</b><span>// ${S.inFob ? 'REST AND REFIT' : S.stood ? 'SECTOR ' + (S.wi + 1) : S.started ? esc(CAMPAIGN.phases[S.wi]).toUpperCase() : 'AWAITING INSERTION'}</span><span>${S.done}/${S.total}${S.stars ? ' · ' + S.stars + '★' : ''}</span></div>
     <div class="aohud br"><span>${cur.label}</span><b id="aoClock">${aoClockText(cur.deadline)}</b></div>
     <div class="aobtns"><button data-a="ao-zoom" data-v="1.4">+</button><button data-a="ao-zoom" data-v="0.7">−</button><button data-a="ao-centre">◎</button></div>
     <div class="aoscan"></div></div>`;
 }
 function aoApply(){ const w = $('#aoWorld'); if (w) w.style.transform = `translate(${aoView.x}px,${aoView.y}px) scale(${aoView.s})`; }
+const AOTOP = 38;      // the strip along the top of the map
 function aoClamp(){
   const box = $('#aoMap'); if (!box) return; const bw = box.clientWidth, bh = box.clientHeight;
-  const minS = Math.max(bw / AO.w, bh / AO.h); aoView.s = Math.min(1.6, Math.max(minS, aoView.s));
-  aoView.x = Math.min(0, Math.max(bw - AO.w * aoView.s, aoView.x)); aoView.y = Math.min(0, Math.max(bh - AO.h * aoView.s, aoView.y));
+  const minS = Math.max(bw / AO.w, (bh - AOTOP) / AO.h); aoView.s = Math.min(1.6, Math.max(minS, aoView.s));
+  aoView.x = Math.min(0, Math.max(bw - AO.w * aoView.s, aoView.x)); aoView.y = Math.min(AOTOP, Math.max(bh - AO.h * aoView.s, aoView.y));
 }
 function aoCentre(pt, s){
   const box = $('#aoMap'); if (!box) return; if (s) aoView.s = s;
-  aoView.x = box.clientWidth / 2 - pt[0] * aoView.s; aoView.y = box.clientHeight / 2 - pt[1] * aoView.s; aoClamp(); aoApply();
+  aoView.x = box.clientWidth / 2 - pt[0] * aoView.s; aoView.y = (box.clientHeight + AOTOP) / 2 - pt[1] * aoView.s; aoClamp(); aoApply();
 }
 function aoMount(){
   const box = $('#aoMap'); if (!box) return;
@@ -1628,9 +1722,10 @@ function aoNode(id){
     .map(([k, v]) => `<div><span>${k}</span><b>${esc(String(v))}</b></div>`).join('')}</div>` : '';
   const state = m.done ? `<div class="verdict ${g[2]}">${g[0]} ${g[1]}</div><div class="muted small">${why}</div>${stats}`
     : m.status === 'missed' ? `<div class="verdict missed">✗ Missed</div><div class="muted small">${m.kind === 'test' ? '' : 'The same slot is next week\'s priority target.'}</div>`
+    : m.status === 'waived' ? '<div class="verdict">– Waived</div><div class="muted small">Light week: this one was optional, so it doesn\'t count against the medal.</div>'
     : m.status === 'blocked' ? `<div class="verdict missed">🔒 Locked</div><div class="muted small">Complete this week's priority target first: ${esc(S.ms.filter(x => x.week === m.week && x.priority && !x.done).map(x => x.name).join(', '))}.</div>`
     : m.status === 'future' ? `<div class="muted small">Opens ${fmtDay(m.mon)} · deadline ${fmtDay(m.sun)}</div>`
-    : `<div class="muted small">${m.priority ? '<span class="pri" style="color:var(--amber)">PRIORITY TARGET</span> Missed last week: do this one first. ' : ''}Deadline ${fmtDay(m.sun)} 23:59 · <b id="aoNodeClock">${aoClockText(addDaysStr(m.sun, 1) + 'T00:00:00')}</b></div>`;
+    : `<div class="muted small">${m.priority ? '<span class="pri" style="color:var(--amber)">PRIORITY TARGET</span> Missed last week: do this one first. ' : ''}${m.optional ? 'Optional in a light week. ' : ''}Deadline ${fmtDay(m.sun)} 23:59 · <b id="aoNodeClock">${aoClockText(addDaysStr(m.sun, 1) + 'T00:00:00')}</b></div>`;
   openModal(`<div class="brief"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1} // ${m.kind === 'test' ? 'FINAL OBJECTIVE' : 'MISSION ' + (m.n + 1)}</div>
     <div class="rhead">${m.kind === 'test' ? 'FINAL OBJECTIVE' : 'OBJECTIVE ' + NATO[mi]}</div><h2 class="rname">${esc(m.name)}</h2>
     <div class="rrow">// <b>TASK</b>: ${esc(m.detail)}</div><div class="rrow" style="margin-bottom:8px">// <b>GRID</b>: ${cineGrid(AO.nodes[id])}</div>${state}
@@ -1691,7 +1786,7 @@ function cineSvg(S, focus){
   const fi = S.ms.findIndex(m => m.id === focus); let focusG = '';
   const nodes = S.ms.map((m, i) => { const [x, y] = AO.nodes[m.id], open = aoSectorUnlocked(S, m.week), fut = fi >= 0 && i > fi ? ' fut' : '';
     if (m.id === focus) { focusG = `<g transform="translate(${x} ${y})"><rect x="-44" y="-44" width="88" height="88" class="tbox"/><path d="M0 -24 L22 16 L-22 16 Z" class="tri"/></g>`; return ''; }
-    const c2 = !open || m.status === 'blocked' ? 'lk' : m.done ? 'dn' : m.status === 'missed' ? 'ms' : 'op';
+    const c2 = !open || m.status === 'blocked' ? 'lk' : m.done ? 'dn' : m.status === 'missed' ? 'ms' : m.status === 'waived' ? 'lk' : 'op';
     return `<g transform="translate(${x} ${y})" class="${c2}${fut}"><rect x="-11" y="-11" width="22" height="22" class="wp"/>
       <text x="22" y="8" class="wl">${String(i + 1).padStart(2, '0')}. ${open ? esc(m.name) : '██████'}</text></g>`; }).join('');
   return `<svg class="csvg" viewBox="0 0 ${AO.w} ${AO.h}" width="${AO.w}" height="${AO.h}">
@@ -1734,7 +1829,7 @@ function cineOuter(){
 }
 function cineObjective(S, id){
   const i = S.ms.findIndex(x => x.id === id), m = S.ms[i];
-  const st = m.done ? 'COMPLETE // ' + GRADE[m.grade][1].toUpperCase() : m.status === 'missed' ? 'MISSED' : m.priority ? 'PRIORITY TARGET' : m.status === 'blocked' ? 'LOCKED' : m.status === 'future' ? 'PENDING' : 'ACTIVE';
+  const st = m.done ? 'COMPLETE // ' + GRADE[m.grade][1].toUpperCase() : m.status === 'missed' ? 'MISSED' : m.status === 'waived' ? 'WAIVED // LIGHT WEEK' : m.priority ? 'PRIORITY TARGET' : m.status === 'blocked' ? 'LOCKED' : m.status === 'future' ? 'PENDING' : m.optional ? 'OPTIONAL // LIGHT WEEK' : 'ACTIVE';
   const rows = [['TARGET', m.name], ['TEAM', 'ONE ZERO'], ['DESC', m.detail.toUpperCase()], ['GRID', cineGrid(AO.nodes[id])], ['GPS', cineGps(AO.nodes[id])], ['DEADLINE', fmtDay(m.sun).toUpperCase() + ' 23:59'], ['STATUS', st]];
   return `<div class="cobj3d" id="cineObj3d" style="left:${AO.nodes[id][0] + 70}px;top:${AO.nodes[id][1] - 52}px"><div class="oh">${m.kind === 'test' ? 'FINAL OBJECTIVE' : 'OBJECTIVE ' + NATO[i]}</div>
     ${rows.map(([k, v], j) => `<div class="or" style="animation-delay:${0.3 + j * 0.18}s">// <b>${k}</b>: ${esc(v)}</div>`).join('')}</div>`;
@@ -1902,7 +1997,7 @@ let opsTab = 'map';
 function vOps(){
   const S = campaignState(), R = ringState(), CT = commandoTests(), c = CAMPAIGN, chit = activeChit();
   const weeks = S.weeks.map((mon, w) => { const wm = S.ms.filter(m => m.week === w);
-    return `<div class="opsweek ${w === S.wi && !S.inFob ? 'cur' : ''}"><div class="row"><b>Week ${w + 1} · ${esc(c.phases[w])}</b><span class="spacer"></span><span class="muted small">${fmtDay(mon)} – ${fmtDay(addDaysStr(mon, 6))}</span></div>
+    return `<div class="opsweek ${w === S.wi && !S.inFob ? 'cur' : ''}"><div class="row"><b>Sector ${w + 1} · ${esc(c.phases[w])}</b><span class="spacer"></span><span class="muted small">${fmtDay(mon)} – ${fmtDay(S.ends[w])}</span></div>
       ${wm.map(m => `<button class="item mrow" data-a="ops-brief" data-v="${m.id}"><span>${mIcon(m.status, m)} <b>${esc(m.name)}</b> <span class="muted small">${esc(m.detail)}</span></span><span class="muted small">›</span></button>`).join('')}</div>`; }).join('');
   const proj = S.result ? S.result : (S.done + (S.total - S.done - S.missed) === S.total ? 'gold' : S.total - S.missed >= Math.ceil(S.total * 0.8) ? 'medal' : 'none');
   const seg = `<div class="opseg"><button class="${opsTab === 'map' ? 'on' : ''}" data-a="ops-tab" data-v="map">Map</button><button class="${opsTab === 'rec' ? 'on' : ''}" data-a="ops-tab" data-v="rec">Record</button></div>`;
@@ -1911,17 +2006,17 @@ function vOps(){
   ${chit ? `<div class="warn">🩹 Medical chit until ${fmtDay(chit.end)}. <button class="btn sm" data-a="chit-end">End it</button></div>` : ''}`;
   return `${seg}
   <div class="page-h" style="margin-top:10px"><h1>${esc(c.name)}</h1><div class="sub">${fmtDay(c.start)} – ${fmtDay(S.last)} · ${S.done}/${S.total} missions${S.stars ? ' · ' + S.stars + ' ★' : ''}</div></div>
-  ${chit ? `<div class="warn">🩹 Medical chit until ${fmtDay(chit.end)}${chit.notes ? ': ' + esc(chit.notes) : ''}. Ring, streak and the running standard are paused. <button class="btn sm" data-a="chit-end">End it</button></div>` : ''}
+  ${chit ? `<div class="warn">🩹 Medical chit until ${fmtDay(chit.end)}${chit.notes ? ': ' + esc(chit.notes) : ''}. Ring, streak and the rank clock are paused. <button class="btn sm" data-a="chit-end">End it</button></div>` : ''}
   <section><div class="label">Medal</div><div class="card"><div class="row">${proj !== 'none' ? ribbon(c, proj === 'gold', 72) : '<span class="no">No medal</span>'}<span class="muted small">${S.result ? 'Awarded' : 'On course for'}: ${proj === 'gold' ? 'medal with clasp (every mission + final objective)' : proj === 'medal' ? 'campaign medal (80%+ of missions)' : 'nothing. Under 80% of missions done'}</span></div></div></section>
-  <section><details class="mlog"><summary class="label">Mission log</summary>${weeks}</details></section>
-  <section><div class="label">Weekly run ring</div><div class="card">${vRingWeeks(R)}<div class="hint">Two runs of 20+ min every Mon–Sun. Only a medical chit pauses it.</div></div></section>
+  <section><details class="fold"><summary><span><b>Mission log</b><span>Every sector and how each mission went</span></span><span class="arr">▾</span></summary><div style="margin-top:10px">${weeks}</div></details></section>
+  <section><div class="label">Weekly run ring</div><div class="card">${vRingWeeks(R)}<div class="hint">Two runs of 20+ min every Mon–Sun. A stand-down, the FOB or a medical chit pauses it.</div></div></section>
   ${vCommando(CT)}
   <section><button class="btn block sm" data-a="chit-open">${chit ? 'Extend medical chit' : 'Medical chit (injured or ill)'}</button></section>`;
 }
 function vRingWeeks(R){
   if (!R.weeks.length) return `<div class="row">${ringSvg(R.cur.n, 48)}<span class="muted small">This week: ${R.cur.n} run${R.cur.n === 1 ? '' : 's'} so far. The ring counts from ${fmtDay(CAMPAIGN.start)}.</span></div>`;
   return `<div class="row"><b style="font-size:22px">${R.streak}</b><span class="muted small">week streak · best ${R.best}</span></div>
-    <div class="weekdots">${R.weeks.map(w => `<span class="wd ${w.st}" title="${fmtDay(w.mon)}">${w.st === 'closed' ? '✓' : w.st === 'missed' ? '✗' : w.st === 'excused' ? '🩹' : w.n}</span>`).join('')}</div>`;
+    <div class="weekdots">${R.weeks.map(w => `<span class="wd ${w.st}" title="${fmtDay(w.mon)}">${w.st === 'closed' ? '✓' : w.st === 'missed' ? '✗' : w.st === 'excused' ? (w.rest ? '–' : '🩹') : w.n}</span>`).join('')}</div>`;
 }
 function vCommando(CT){
   return `<section><div class="label">Commando tests${CT.all ? ' · green beret earned' : ''}</div><div class="card">
@@ -1934,7 +2029,7 @@ function beret(s){ return `<svg width="${s}" height="${s * 0.7}" viewBox="0 0 40
 
 function opsBrief(id){
   const S = campaignState(), m = S.ms.find(x => x.id === id), c = CAMPAIGN;
-  const head = id === 'intro' ? c.name : `OP ${c.short} · Week ${m.week + 1} · ${m.kind === 'test' ? 'Final objective' : 'Mission ' + (m.n + 1)}`;
+  const head = id === 'intro' ? c.name : `OP ${c.short} · Sector ${m.week + 1} · ${m.kind === 'test' ? 'Final objective' : 'Mission ' + (m.n + 1)}`;
   const status = m ? (m.done ? `<div class="ok small">✓ Complete${m.live ? ' (live exercise: ' + esc(m.live.name || 'airsoft') + ')' : m.run ? ' · ' + fmtDay(m.run.date) + (m.run.km ? ' · ' + m.run.km + ' km' : '') : ''}</div>` : m.status === 'missed' ? '<div class="no small">✗ Missed</div>' : `<div class="muted small">Do it any day ${fmtDay(m.mon)} – ${fmtDay(m.sun)}</div>`) : '';
   openModal(`<div class="brief"><div class="eyebrow">${esc(head)}</div><h2>${esc(m ? m.name : 'Intro briefing')}</h2>${m ? `<div class="obj">${esc(m.detail)}</div>` : ''}${status}
     <p>${esc(opsText(id))}</p><div class="two"><button class="btn block go" data-a="ops-say" data-v="${id}">▶ Play briefing</button><button class="btn block" data-a="ops-close">Close</button></div></div>`);
@@ -1944,7 +2039,7 @@ function opsBrief(id){
 function opsAchievements(){
   const S = campaignState(), R = ringState(), CT = commandoTests(), out = [];
   S.ms.forEach((m, i) => { if (m.done) out.push({ k: 'm:' + m.id + (fobN() > 1 && m.week >= CAMPAIGN.fob.at ? ':r' : ''), clip: m.kind === 'test' ? null : 'deb' + (1 + i % 4), t: 'Mission complete: ' + m.name }); });
-  S.weeks.forEach((mon, w) => { if (S.ms.filter(m => m.week === w).every(m => m.done)) out.push({ k: 'wk:' + mon, clip: 'week_clear', t: 'Week ' + (w + 1) + ': all three missions complete' }); });
+  S.weeks.forEach((mon, w) => { const wm = S.ms.filter(m => m.week === w); if (wm.every(m => m.done)) out.push({ k: 'wk:' + mon, clip: 'week_clear', t: 'Sector ' + (w + 1) + ': all three missions complete' }); });
   R.weeks.forEach(w => { if (w.st === 'closed') out.push({ k: 'ring:' + w.mon, clip: 'ring_closed', t: 'Weekly run ring closed' });
     if (w.st === 'missed') out.push({ k: 'miss:' + w.mon, clip: 'ring_missed', t: 'Weekly run ring missed: streak reset', bad: 1 }); });
   CT.tests.forEach(t => { if (t.done) out.push({ k: 'ct:' + t.key, clip: t.key, t: 'Commando test complete: ' + t.name }); });
@@ -1970,12 +2065,14 @@ function opsCheck(){
 function chitModal(){
   const c = activeChit();
   openModal(`<h2>${c ? 'Extend medical chit' : 'Medical chit'}</h2><div class="form">
-    <div class="hint" style="margin-top:0">For a real injury or illness only. While it runs, the weekly ring and streak are paused (not broken), and the running standard for your rank shrinks to match.</div>
+    <div class="hint" style="margin-top:0">For a real injury or illness only. While it runs, the weekly ring, the streak and the rank clock are paused, not broken.</div>
     <div class="f"><label>How long</label><div class="seg" id="chitLen">${[3, 7, 10, 14].map(d => `<button type="button" data-a="chit-len" data-v="${d}" class="${d === 7 ? 'on' : ''}">${d} days</button>`).join('')}</div></div>
     <div class="f"><label>What's wrong</label><input id="chitWhy" value="${esc(c ? c.notes : '')}" placeholder="e.g. left foot, cold"></div>
     <div class="two"><button class="btn block" data-a="modal-close">Cancel</button><button class="btn block go" data-a="chit-save">Log chit</button></div></div>`);
 }
 
+let repairOpen = false;
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('repair')) repairOpen = e.target.open; else if (e.target.id === 'presetBox') presetsOpen = e.target.open; }, true);
 function vRepair(){
   const P = (B && B.progress) || {}, M = P.missed_recent || [];
   if (!M.length) return '';
@@ -1984,18 +2081,20 @@ function vRepair(){
   const msg = lost
     ? `${M.length === 1 ? 'One day' : M.length + ' days'} went unlogged this week. If you trained or did your daily routine, log it late and the streak is recounted${gain > 0 ? `: <b style="color:var(--text)">${P.streak || 0} → ${P.repair_streak} days</b>` : ''}.`
     : `A freeze covered ${M.length === 1 ? 'a missed day' : M.length + ' missed days'}. Log ${M.length === 1 ? 'it' : 'them'} late and you get the freeze back${P.repair_freezes > (P.freezes || 0) ? ` (${P.freezes || 0} → ${P.repair_freezes} banked)` : ''}.`;
-  return `<section><div class="repair"><h3>${head}</h3><p>${msg} Open for ${P.repair_days || 7} days. Only log what you actually did.</p>
+  const line = lost ? `Streak broke: ${lost} unlogged day${lost > 1 ? 's' : ''}${gain > 0 ? '. Did you train? Log it to get back to ' + P.repair_streak : ''}` : `${M.length} missed day${M.length > 1 ? 's' : ''} covered by ${M.length > 1 ? 'freezes' : 'a freeze'}`;
+  return `<details class="repair"${repairOpen ? ' open' : ''}><summary><b>${lost ? '↺' : '❄'} ${line}</b><span>Review</span></summary><h3>${head}</h3><p>${msg} Open for ${P.repair_days || 7} days. Only log what you actually did.</p>
     ${M.map(m => `<div class="item"><span><b>${fmtDay(m.date)}</b> <span class="muted small">${esc(m.plan || '')}</span><br><span class="tag ${m.frozen ? '' : 'lost'}">${m.frozen ? '❄ covered by a freeze' : 'streak broke here'}</span></span>
       <button class="btn sm" data-a="repair-day" data-v="${m.date}">Log this day</button></div>`).join('')}
-    <div class="hint" style="margin-top:8px">"Log this day" opens the Daily check-in for that date. A missed session or run can be logged with its own form: just change the date at the top.</div></div></section>`;
+    <div class="hint" style="margin-top:8px">"Log this day" opens the Daily check-in for that date. A missed session or run can be logged with its own form: just change the date at the top.</div></details>`;
 }
 function daysBetweenStr(a, b){ return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
 function vHome(){
   const draft = S ? `<button class="btn block gold" data-a="resume">Resume ${esc(S.template)} · started ${esc(S.start_time)}</button>` : '';
   return `<div class="home">${vHero()}
   ${updateReady ? '<button class="upd" data-a="app-update">Update ready: tap to load it</button>' : ''}
-  ${draft}${vStatusRow()}${vWaterStrip()}${vRepair()}
+  ${draft}${vStatusRow()}${vScriptNote()}${vWaterStrip()}
   ${vTodayOps()}
+  ${vRepair()}
   ${vCampaignBox()}
   ${vNextEvent()}</div>`;
 }
@@ -2004,61 +2103,78 @@ function vCampaignBox(){
   if (CAMPAIGN.off) return '';
   const S2 = campaignState(), c = CAMPAIGN;
   if (S2.ended) return `<button class="cbox" data-a="go" data-v="ops"><div class="ch2"><span>OP ${esc(c.short)} // COMPLETE</span><span>${S2.done}/${S2.total}</span></div><div class="crec">${S2.result === 'gold' ? 'Medal with clasp' : S2.result === 'medal' ? 'Campaign medal' : 'No medal this time'} · Debrief ›</div></button>`;
-  if (S2.inFob) return `<div class="cbox"><div class="ch2"><span>OP ${esc(c.short)} // FOB</span><span class="cclk"><small>MISSIONS RESUME IN</small>${aoClockText(fobEnd() + 'T00:00:00')}</span></div>
-    <div class="crec"><span><small>// ORDERS</small><b>REST AND REFIT</b><em>First up ${esc(fmtDay(fobEnd()))}: ${esc(S2.ms.find(m => m.week === S2.wi).name)}</em></span><div class="cbtns"><button class="tb" data-a="fob-info">Brief</button></div></div>
+  if (S2.inFob || S2.stood) return `<div class="cbox"><div class="ch2"><span>OP ${esc(c.short)} // ${S2.inFob ? 'FOB' : 'STOOD DOWN'}</span><span class="cclk"><small>MISSIONS RESUME IN</small>${aoClockText((S2.inFob ? fobEnd() : S2.resume) + 'T00:00:00')}</span></div>
+    <div class="crec"><span><small>// ORDERS</small><b>${S2.inFob ? 'REST AND REFIT' : 'REST AND REGROUP'}</b><em>${S2.inFob ? `First up ${esc(fmtDay(fobEnd()))}: ${esc(S2.ms.find(m => m.week === S2.wi).name)}` : `Sector ${S2.wi + 1} now runs to ${esc(fmtDay(S2.ends[S2.wi]))}. Nothing is lost.`}</em></span>${S2.inFob ? '<div class="cbtns"><button class="tb" data-a="fob-info">Brief</button></div>' : ''}</div>
     <button class="cruns" data-a="go" data-v="ops"><span>${S2.done}/${S2.total} missions so far</span><span class="arr">Map ›</span></button></div>`;
   const open = S2.started ? S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed') : S2.ms.filter(m => m.week === 0);
-  const rec = open.find(m => m.priority) || open[0];
-  const nextAt = S2.started ? addDaysStr(S2.weeks[S2.wi], 7) + 'T00:00:00' : c.start + 'T00:00:00';
+  const rec = open.find(m => m.priority) || open.find(m => !m.optional) || open[0], need = m => !m.optional || m.done;
+  const nextAt = S2.started ? addDaysStr(S2.ends[S2.wi], 1) + 'T00:00:00' : c.start + 'T00:00:00';
   const lastWeek = S2.started && S2.wi === c.weeks - 1;
   const wm = S2.started ? S2.ms.filter(m => m.week === S2.wi) : [];
-  const pips = wm.map(m => `<i class="${m.done ? 'dn' : m.status === 'missed' ? 'ms' : ''}"></i>`).join('');
+  const pips = wm.filter(need).map(m => `<i class="${m.done ? 'dn' : m.status === 'missed' ? 'ms' : ''}"></i>`).join('');
   return `<div class="cbox"><div class="ch2"><span>OP ${esc(c.short)} // ${S2.started ? 'SECTOR ' + (S2.wi + 1) + ' · ' + esc(c.phases[S2.wi]).toUpperCase() : 'INSERTION'}</span>
       <span class="cclk"><small>${S2.started ? (lastWeek ? 'EXTRACTION IN' : 'NEXT SECTOR IN') : 'STARTS IN'}</small>${aoClockText(nextAt)}</span></div>
-    ${rec ? `<div class="crec"><span><small>// RECOMMENDED${rec.priority ? ' · PRIORITY' : ''}</small><b>${esc(rec.name.toUpperCase())}</b><em>${esc(rec.detail)}</em></span><div class="cbtns">${S2.started && rec.kind !== 'test' ? `<button class="tb" data-a="ml-open" data-v="${rec.id}">Prep</button>` : ''}<button class="tb" data-a="ops-brief" data-v="${rec.id}">Brief</button></div></div>` : `<div class="crec"><span><b>All missions done this week</b></span></div>`}
-    <button class="cruns" data-a="go" data-v="ops">${S2.started ? `<span class="pips">${pips}</span><span>${wm.filter(m => m.done).length}/3 missions this week</span>` : `<span>3 missions a week · 6 weeks</span>`}<span class="arr">Map ›</span></button></div>`;
+    ${rec ? `<div class="crec"><span><small>// ${rec.optional ? 'OPTIONAL' : 'RECOMMENDED'}${rec.priority ? ' · PRIORITY' : ''}</small><b>${esc(rec.name.toUpperCase())}</b><em>${esc(rec.detail)}</em></span><div class="cbtns">${S2.started && rec.kind !== 'test' ? `<button class="tb" data-a="ml-open" data-v="${rec.id}">Prep</button>` : ''}<button class="tb" data-a="ops-brief" data-v="${rec.id}">Brief</button></div></div>` : `<div class="crec"><span><b>All missions done this week</b></span></div>`}
+    <button class="cruns" data-a="go" data-v="ops">${S2.started ? `<span class="pips">${pips}</span><span>${wm.filter(m => m.done).length}/${wm.filter(need).length} missions this ${S2.weeks[S2.wi] < mondayOf(todayStr()) ? 'sector' : 'week'}</span>` : `<span>3 missions a week · 6 weeks</span>`}<span class="arr">Map ›</span></button></div>`;
 }
 function vNextEvent(){
   const e = (B.upcoming || []).filter(x => x.countdown !== 'no' && x.date >= todayStr())[0]; if (!e) return '';
   const d = daysUntil(e.date);
   return `<button class="cdr ${d <= 7 ? 'soon' : ''}" data-a="go" data-v="event"><span><b>${esc(e.name)}</b><span>${esc(e.type)} · ${fmtDay(e.date)}</span></span><span class="cdn">${d === 0 ? 'TODAY' : d}<small>${d === 0 ? '' : d === 1 ? 'day' : 'days'}</small></span></button>`;
 }
+// rank warnings, one line each at most: the four retests share a line
+function vWarnings(P){
+  const W = P.warnings || [], rt = W.filter(w => w.type === 'retest'), out = W.filter(w => w.type !== 'retest').map(w => esc(w.text));
+  if (rt.length) { const nm = w => (w.test || (w.text.match(/^Retest due: (.+?) \(last/) || [])[1] || '').replace(' (RMC cadence)', '').toLowerCase();
+    const left = Math.min(...rt.map(w => w.left !== undefined ? w.left : Number((w.text.match(/(\d+) day(?:s|\(s\))? before/) || [])[1]) || 0));
+    out.push(`Retest due ${left > 0 ? 'by ' + fmtDay(addDaysStr(todayStr(), left)) : 'today'}: ${esc(rt.map(nm).filter(Boolean).join(', '))}.`); }
+  return out.length ? `<button class="warn wline" data-a="go" data-v="${rt.length && out.length === 1 ? 'bench' : 'rank'}">${out.map(x => `<span>⚠ ${x}</span>`).join('')}</button>` : '';
+}
+// the app is newer than the script behind the sheet: say so until the new Code.gs is in
+function vScriptNote(){
+  if (window.LOCAL || !B.progress || (B.api || 0) >= NEED_API) return '';
+  return '<div class="snote"><b>SCRIPT UPDATE WAITING</b>Paste the new Code.gs into Apps Script, then Deploy → Manage deployments → New version. Until then the rank fix is off.</div>';
+}
 // one row: rank, XP to next rank, streak
 function vStatusRow(){
   const P = B.progress; if (!P) return '';
   const nx = P.next, span = nx ? Math.max(1, nx.min_xp - (P.floor_xp || 0)) : 1, pct = nx ? Math.max(2, Math.min(100, (P.xp_total - (P.floor_xp || 0)) / span * 100)) : 100;
   const testsLeft = nx ? nx.tests.filter(t => !(t.met && t.fresh)).length : 0;
-  const right = nx ? (nx.xp_ok ? (testsLeft ? testsLeft + ' test' + (testsLeft > 1 ? 's' : '') + ' for ' + RANK_ABBR[nx.rank] : 'Promotion due') : P.xp_total + '/' + nx.min_xp) : 'Top rank';
-  const warns = (P.warnings || []).map(w => `<div class="warn">⚠ ${esc(w.text)}</div>`).join('');
+  const right = nx ? (nx.xp_ok ? (testsLeft ? testsLeft + ' test' + (testsLeft > 1 ? 's' : '') + ' for ' + RANK_ABBR[nx.rank] : promoLine(P)) : P.xp_total + '/' + nx.min_xp) : 'Top rank';
+  const warns = vWarnings(P);
   return `<button class="hstat" data-a="go" data-v="rank">${insignia(P.rank_index, 22)}<b>${esc(RANK_ABBR[P.rank] || P.rank)}</b>
     <span class="hx"><i style="width:${pct}%"></i></span><span class="hr">${right}</span>
     <span class="hs ${P.streak ? '' : 'cold'}">${FLAME}${P.streak}${P.freezes ? `<em>❄${P.freezes}</em>` : ''}</span></button>${warns}`;
 }
+const promoLine = P => P.xp_28 < (P.next.maint_xp_28d || 0) || P.runs_28 < (P.next.run_need || 0) ? 'Train more for ' + RANK_ABBR[P.next.rank] : 'Promotion due';
+const nEx = n => n + ' exercise' + (n === 1 ? '' : 's');
 // the one card that answers "what do I do today"
 function vTodayOps(){
   const today = todayStr(), items = planItems(planFor(today)), td = (fresh() && B.progress && B.progress.today_done) || {};
   const infos = items.map(it => Object.assign({ it }, itemInfo(it)));
   const hasRest = items.some(x => /^rest/i.test(x));
-  const restMsg = hasRest ? '<div class="trest">Rest day. Stand easy: the streak holds.</div>' : '';
+  const stood = isStandDown(mondayOf(today));
+  const restMsg = hasRest ? `<div class="trest">${stood ? 'Stood down until Sunday. Rest up: nothing counts against you this week.' : 'Rest day. Stand easy: the streak holds.'}</div>` : '';
   const main = infos.find(f => !f.done) || null;
   const S2 = campaignState();
   const objFor = f => { if (f.kind === 'event') { const c = S2.ms.find(x => x.combat && !x.done && f.v.indexOf(x.combat.name) >= 0); return c ? '→ ' + c.name.toUpperCase() : ''; }
-    if (f.kind !== 'run') return ''; const m = runMission(f.v, S2); return m ? '→ ' + m.name.toUpperCase() : ''; };
-  const sub = f => f.kind === 'start' && B.templates[f.v] ? (B.templates[f.v].kind === 'circuit' ? B.templates[f.v].rounds + ' rounds' : B.templates[f.v].kind === 'drill' ? 'Stretches + glute and core' : B.templates[f.v].items.length + ' exercises') : '';
+    if (f.kind !== 'run') return ''; if (f.done) { const d = S2.ms.find(x => x.run && x.doneDate === today); return d ? '✓ ' + d.name.toUpperCase() : ''; }
+    const m = runMission(f.v, S2); return m ? '→ ' + m.name.toUpperCase() : ''; };
+  const sub = f => f.kind === 'start' && B.templates[f.v] ? (B.templates[f.v].kind === 'circuit' ? B.templates[f.v].rounds + ' rounds' : B.templates[f.v].kind === 'drill' ? 'Stretches + glute and core' : nEx(B.templates[f.v].items.length)) : '';
   const rows = infos.filter(f => !/^rest/i.test(f.it)).map(f => `<button class="trow ${f.done ? 'done' : ''} ${f === main ? 'main' : ''}" ${f.kind === 'dailyc' ? 'data-a="go" data-v="daily"' : `data-a="plan-item" data-v="${esc(f.it)}"`}>
       <span class="ck">${f.done ? '✓' : ''}</span><span class="tl"><b>${esc(f.label)}</b><em>${esc(objFor(f) || sub(f))}</em></span><span class="tgo">${f.done ? '' : f === main ? (f.kind === 'start' ? 'START' : 'LOG') : '›'}</span></button>`).join('');
   const left = infos.filter(f => !f.done).length;
   const tom = planItems(planFor(addDaysStr(today, 1))).map(x => itemInfo(x).label).join(' + ') || 'nothing planned';
-  return `<div class="tops"><div class="th2"><span class="eyebrow2">TODAY // ${fmtDay(today).toUpperCase()}</span><button class="sitpill ${sitDone() ? '' : 'due'}" data-a="sit-open">SITREP</button><button class="sitpill wk" data-a="go" data-v="schedule">WEEK</button><span class="tleft">${infos.length ? (left ? left + ' TO DO' : 'ALL DONE') : ''}</span></div>
+  return `<div class="tops"><div class="th2"><span class="eyebrow2"><small>TODAY</small>${fmtDay(today).toUpperCase()}</span><button class="sitpill ${sitDone() ? '' : 'due'}" data-a="sit-open">SITREP</button><button class="sitpill wk" data-a="go" data-v="schedule">WEEK</button><span class="tleft">${hasRest ? 'REST' : infos.length ? (left ? left + ' TO DO' : 'ALL DONE') : ''}</span></div>
     <div class="tlist">${restMsg || rows || '<div class="muted small">Nothing planned today.</div>'}</div>
     <div class="tnext">Tomorrow: ${esc(tom)} · <a href="#" data-a="go" data-v="schedule">Edit week</a></div></div>`;
 }
 // the open Frostline mission a planned run counts towards
 function runMission(v, S2){
-  S2 = S2 || campaignState(); if (CAMPAIGN.off || !S2.started || S2.ended || S2.inFob) return null;
+  S2 = S2 || campaignState(); if (CAMPAIGN.off || !S2.started || S2.ended || S2.inFob || S2.stood) return null;
   const wm = S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed' && m.kind !== 'test' && !m.combat);
   const want = /interval/i.test(v) ? 'intervals' : /long/i.test(v) ? 'long' : /stride/i.test(v) ? 'strides' : 'easy';
-  return wm.find(x => x.priority) || wm.find(x => x.kind === want) || wm[0] || null;
+  return wm.find(x => x.priority) || wm.find(x => x.kind === want) || wm.find(x => !x.optional) || null;
 }
 // this week's missions as chips + the run ring; tap for the AO map
 function vOpsStrip(){
@@ -2086,7 +2202,8 @@ function vMore(){
   const row = (a, v, t, sub) => `<button class="mrow2" data-a="${a}" data-v="${v}"><span><b>${t}</b><span>${sub}</span></span><span class="arr">→</span></button>`;
   return `<div class="page-h"><h1>More</h1></div>
   <section><div class="label">Command post</div><div class="mlist">
-    ${row('go', 'report', 'Weekly report', nsug ? nsug + ' target change' + (nsug > 1 ? 's' : '') + ' to approve' : 'Debrief and next orders')}
+    ${row('sit-open', '', 'SITREP', nsug ? nsug + ' weight change' + (nsug > 1 ? 's' : '') + ' to approve' : 'Weights and the week ahead')}
+    ${row('go', 'report', 'Weekly report', 'Any week, in full')}
     ${row('go', 'history', 'History', 'Fix or delete entries')}
   </div></section>
   <section><div class="label">Set-up</div><div class="mlist">
@@ -2094,12 +2211,12 @@ function vMore(){
     ${row('go', 'schedule', 'This week', 'Change a day for life getting in the way')}
     ${row('go', 'settings', 'Settings', 'Audio, reminders and connection')}
   </div></section>
-  ${(B.recent || []).length ? `<section><div class="label">Recent sessions</div><div class="card list" style="padding:4px 16px">${B.recent.map(r => `<div class="item"><b>${esc(r.template || r.type)}</b><span class="muted">${fmtDay(r.date)} · ${esc(r.phase)}</span></div>`).join('')}</div></section>` : ''}`;
+  ${(B.recent || []).length ? `<section><div class="label">Recent sessions</div><div class="card list" style="padding:4px 16px">${B.recent.map(r => `<div class="item"><b>${esc(r.template || r.type)}</b><span class="muted">${fmtDay(r.date)} · ${esc(phaseName(r.phase))}</span></div>`).join('')}</div></section>` : ''}`;
 }
 // "+" sheet: every way to log, plus starting a session
 function logSheet(){
   const t = (a, v, name, sub, cls) => `<button class="lsb ${cls || ''}" data-a="${a}" data-v="${v}"><b>${name}</b><span>${sub}</span></button>`;
-  const temps = Object.values(B.templates || {}).map(x => t('start', esc(x.name), esc(x.name), x.kind === 'circuit' ? x.rounds + ' rounds' : x.items.length + ' exercises', 'ses')).join('');
+  const temps = Object.values(B.templates || {}).map(x => t('start', esc(x.name), esc(x.name), x.kind === 'circuit' ? x.rounds + ' rounds' : nEx(x.items.length), 'ses')).join('');
   openModal(`<div class="lsheet"><div class="eyebrow2">// LOG</div><div class="lsg">
     ${t('ls-go', 'run', 'Run', 'Numbers or screenshots', 'hot')}${t('ls-go', 'daily', 'Daily', 'Walk, stretch, deadbugs')}
     ${t('ls-go', 'swim', 'Swim', 'Distance and time')}${t('ls-go', 'event', 'Airsoft and events', 'Game days and races')}
@@ -2132,14 +2249,14 @@ function vRank(embedded){
   const ladder = R.map(r => `<div class="item ${r.order === P.rank_index ? 'cur' : ''}"><span style="display:flex;align-items:center;gap:10px">${insignia(r.order, 22)}<b>${esc(r.rank)}</b></span>
     <span class="muted small">${r.order === 0 ? 'Start' : `${r.min_xp} XP · bleep ${esc(r.bleep)} · ${r.press_ups}/${r.sit_ups}/${r.pull_ups}`}</span></div>`).join('');
   return `${embedded ? '' : `<div class="line-title"><button class="back" data-a="back">← Back</button></div>${pstrip('rank')}`}
-  <div class="page-h" style="display:flex;align-items:center;gap:12px">${insignia(P.rank_index, 44)}<div><h1>${esc(P.rank || 'Recruit')}</h1><div class="sub">${P.xp_total || 0} XP total · ${P.xp_28 || 0} XP in 28 days${P.easy_phase ? ' · ' + esc(P.phase) + ' week (no activity penalty)' : ''}</div></div></div>
+  <div class="page-h" style="display:flex;align-items:center;gap:12px">${insignia(P.rank_index, 44)}<div><h1>${esc(P.rank || 'Recruit')}</h1><div class="sub">${P.xp_total || 0} XP total · ${P.xp_28 || 0} XP in 28 days${P.easy_phase ? ' · ' + esc(phaseName(P.phase)) + ' week (no activity penalty)' : ''}</div></div></div>
   ${(P.warnings || []).map(w => `<div class="warn">⚠ ${esc(w.text)}</div>`).join('')}
   ${nx ? `<section><div class="label">Next: ${esc(nx.rank)}</div><div class="card"><div class="req">
     <span>XP</span><span class="muted">${P.xp_total} / ${nx.min_xp}</span><span class="${nx.xp_ok ? 'ok' : 'no'}">${nx.xp_ok ? '✓' : '✗'}</span>
     ${reqRows(nx.tests)}
     <span>Activity (28 days)</span><span class="muted">${P.xp_28} / ${nx.maint_xp_28d}</span><span class="${P.xp_28 >= nx.maint_xp_28d ? 'ok' : 'no'}">${P.xp_28 >= nx.maint_xp_28d ? '✓' : '✗'}</span>
     ${nx.run_need ? `<span>Runs 20+ min (28 days)</span><span class="muted">${P.runs_28 || 0} / ${nx.run_need}</span><span class="${(P.runs_28 || 0) >= nx.run_need ? 'ok' : 'no'}">${(P.runs_28 || 0) >= nx.run_need ? '✓' : '✗'}</span>` : ''}
-  </div><div class="hint">Promotion is automatic once every line is ticked. Test results count for 6 weeks (+1 week grace).</div>
+  </div><div class="hint">Promotion is automatic once every line is ticked. Test results count for 6 weeks (+1 week grace), or until the final objective while an operation is running.</div>
   <button class="btn block" style="margin-top:12px" data-a="go" data-v="bench">Log a benchmark</button></div></section>` : ''}
   ${vRankOps()}
   ${(P.current_tests || []).length ? `<section><div class="label">Holding ${esc(P.rank)}</div><div class="card"><div class="req">${reqRows(P.current_tests)}${P.run_need_cur ? `<span>Runs 20+ min (28 days)</span><span class="muted">${P.runs_28 || 0} / ${P.run_need_cur}</span><span class="${(P.runs_28 || 0) >= P.run_need_cur ? 'ok' : 'no'}">${(P.runs_28 || 0) >= P.run_need_cur ? '✓' : '✗'}</span>` : ''}</div>
@@ -2310,12 +2427,12 @@ function exHead(it, i){
   return `<div class="ex-h"><h3>${esc(it.exercise)}</h3>
       ${it.cadence ? `<button class="chip cad" data-a="cad-open" data-v="${esc(it.cadence)}" data-i="${i}">♪ ${esc(it.cadence)}</button>` : ''}
       ${it.niggle ? `<span class="chip nig">⚠ ${esc(it.niggle)}</span>` : ''}</div>
-    <div class="meta">Target <b>${esc(targetText(it))}</b>${it.load_note ? ' · ' + esc(it.load_note) : ''}${it.note ? '<br>' + esc(it.note) : ''}${last ? '<br>Last <b>' + esc(last) + '</b>' : ''}${it.exNote ? '<br>📝 ' + esc(it.exNote) : ''}</div>`;
+    <div class="meta">Target <b>${esc(targetText(it))}</b>${it.load_note ? ' · ' + esc(it.load_note) : ''}${it.ease ? `<br><span class="eased">▼ Eased from ${esc(it.ease.from)} kg: ${esc(it.ease.why)}</span>` : ''}${it.note ? '<br>' + esc(it.note) : ''}${last ? '<br>Last <b>' + esc(last) + '</b>' : ''}${it.exNote ? '<br>📝 ' + esc(it.exNote) : ''}</div>`;
 }
 function exFoot(it, i, circuit){
   return `<div class="ex-f">
     ${it.status === 'skipped' ? `<button class="mini on" data-a="skip" data-i="${i}">Skipped: undo</button>` : `<button class="mini" data-a="skip" data-i="${i}">Skip</button>`}
-    ${circuit ? '' : `<button class="mini" data-a="all-done" data-i="${i}">All as planned</button><button class="mini" data-a="add-set" data-i="${i}">+ Set</button><button class="mini" data-a="del-set" data-i="${i}">− Set</button>`}
+    ${circuit ? '' : `<button class="mini" data-a="all-done" data-i="${i}">As planned</button><button class="mini" data-a="add-set" data-i="${i}">+ Set</button><button class="mini" data-a="del-set" data-i="${i}">− Set</button>`}
     <button class="mini ${it.niggle ? 'on' : ''}" data-a="niggle" data-i="${i}">Niggle</button>
     <button class="mini ${it.exNote ? 'on' : ''}" data-a="exnote" data-i="${i}">Note</button>
   </div>`;
@@ -2339,7 +2456,7 @@ function vSession(){
   }
   const mins = Math.round((Date.now() - S.start_ms) / 60000);
   return `<div class="line-title"><button class="back" data-a="back">← Back</button><div class="spacer"></div><span class="muted small num">${esc(S.start_time)} · ${mins} min</span></div>
-    <div class="page-h"><h1>${esc(S.template)}</h1><div class="sub">${fmtDay(S.date)} · ${esc(B.phase)} phase · ${fmtTime(S.rest_s)} rest</div></div>
+    <div class="page-h"><h1>${esc(S.template)}</h1><div class="sub">${fmtDay(S.date)} · ${esc(phaseName(B.phase))} week · ${fmtTime(S.rest_s)} rest</div></div>
     ${body}
     <section><button class="btn block go fwd" data-a="finish">Finish session</button></section>
     <section><button class="btn block danger" data-a="discard">Discard session</button></section>`;
@@ -2392,8 +2509,8 @@ const ZEN = { buf: null, map: null, ctx: null, music: null, none: false };
 function zenMuted(){ return store.get('cf_zen_mute', false); }
 function loadZen(){ const a = audio(); if (ZEN.ctx === a) return Promise.resolve();
   ZEN.ctx = a; return Promise.all([
-    fetch('audio/stretch.json').then(r => r.json()).then(m => loadBuf('audio/stretch.mp3', a).then(b => { ZEN.buf = b; ZEN.map = m; })).catch(() => { ZEN.buf = null; }),
-    loadBuf('audio/zen.mp3', a).then(b => { ZEN.music = b; }).catch(() => { ZEN.music = null; })]); }
+    fetch(aud('stretch.json')).then(r => r.json()).then(m => loadBuf(aud('stretch.mp3'), a).then(b => { ZEN.buf = b; ZEN.map = m; })).catch(() => { ZEN.buf = null; }),
+    loadBuf(aud('zen.mp3'), a).then(b => { ZEN.music = b; }).catch(() => { ZEN.music = null; })]); }
 let ZP = null;
 function zenSay(key){
   if (!ZP) return; if (ZEN.buf && ZEN.map) { key = zKey(key); if (!key) return; }
@@ -2672,7 +2789,7 @@ async function connectSave(){
   const prev = cfg; cfg = { url, key };
   $('#cfMsg').textContent = 'Testing…';
   try {
-    const b = await call('getBootstrap');
+    const b = await call('getBootstrap', { ops: opsInfo() });
     store.set('barker_cfg', cfg); B = b; store.set('barker_boot', b);
     toast('Linked to your sheet'); go('home'); flush();
   } catch (e) {
@@ -2699,6 +2816,7 @@ function vNudges(){
     <div class="row"><button type="button" class="btn sm" data-a="ng-save">Save</button><button type="button" class="btn sm" data-a="ng-test">Send a test</button></div></div>
     <div class="hint" style="margin-top:8px">Morning: today's plan and your streak. Evening: only if nothing is logged yet. Messages arrive within the hour you pick, as an email to your own Gmail and/or an ntfy banner. For proper lock-screen banners, install the free <b>ntfy</b> app, subscribe to a hard-to-guess topic name and type the same name here.</div></section>`;
 }
+let presetsOpen = false;
 function vSettings(){
   const am = settings.audioMode || 'mix';
   return `<div class="line-title"><button class="back" data-a="back">← Back</button></div><div class="page-h"><h1>Settings</h1></div>
@@ -2715,8 +2833,8 @@ function vSettings(){
       <button class="btn sm" data-a="zen-mute">Stretch music: ${zenMuted() ? 'off' : 'on'}</button>
       <button class="btn sm" data-a="boot-toggle">Daily boot screen: ${settings.bootDaily ? 'on' : 'off'}</button></div>
   </section>
-  <section><div class="label">Cadence presets</div>
-  <p class="muted small" style="line-height:1.5;margin-top:0">Each phase beeps when it starts. Pull-up: beep every 2 s (up, down) with counts. Press-up: one beep per rep every 2 s. Deadbugs: same pace as pull-ups; low beep to lower, higher beep to bring back, "Down" then the count, stopping at 24.</p>
+  <section><details id="presetBox" class="fold"${presetsOpen ? ' open' : ''}><summary><span><b>Cadence presets</b><span>${presets.length} metronomes: names, phases and timings</span></span><span class="arr">▾</span></summary>
+  <p class="muted small" style="line-height:1.5;margin-top:10px">Each phase beeps when it starts. Pull-up: beep every 2 s (up, down) with counts. Press-up: one beep per rep every 2 s. Deadbugs: same pace as pull-ups; low beep to lower, higher beep to bring back, "Down" then the count, stopping at 24.</p>
   <div id="presets">${presets.map((p, i) => `<div class="preset">
     <input class="inp" style="width:100%;text-align:left;margin-bottom:6px" data-p="${i}" data-pf="name" value="${esc(p.name)}">
     <div class="row small muted" style="margin-bottom:6px">Stop after <input class="inp" style="width:64px" inputmode="numeric" data-p="${i}" data-pf="max" value="${esc(p.max || '')}" placeholder="—"> reps${p.voice ? ' · voice: ' + esc(p.voice === 'downcount' ? '"down", count' : (p.voice === 'count' || p.voice === 'bridge' || p.voice === 'birddog') ? 'count on ' + String((p.phases[p.countAt || 0] || {}).label || '').toLowerCase() : p.voice === 'pull' ? 'count, "down"' : 'count') : ''}</div>
@@ -2725,7 +2843,7 @@ function vSettings(){
       <button class="mini" data-a="ph-del" data-p="${i}" data-k="${k}">✕</button></div>`).join('')}
     <div class="row"><button class="mini" data-a="ph-add" data-p="${i}">+ Phase</button><div class="spacer"></div><button class="mini" data-a="pre-del" data-p="${i}">Delete preset</button></div>
   </div>`).join('')}</div>
-  <div class="row"><button class="btn" data-a="pre-add">+ Preset</button><button class="btn" data-a="pre-reset">Reset defaults</button></div></section>
+  <div class="row"><button class="btn" data-a="pre-add">+ Preset</button><button class="btn" data-a="pre-reset">Reset defaults</button></div></details></section>
   <section class="form"><div class="two"><div class="f"><label>Time to get in position (sec)</label><input id="setupT" inputmode="numeric" value="${esc(settings.setup)}"></div>
   <div class="f"><label>Countdown beeps (non-voice)</label><input id="leadIn" inputmode="numeric" value="${esc(settings.lead)}"></div></div>
   <div class="hint">Start → "Push-up cadence" → "Adopt the position" → this many seconds → "Stand by" → 3, 2, 1.</div></section>
@@ -2950,8 +3068,8 @@ let voice = { buf: null, map: null, loading: null };
 function loadVoice(){
   if ((voice.buf && voice.ctx === actx) || voice.loading || !actx) return voice.loading;
   const ctx = actx;
-  const raw = voice.raw ? Promise.resolve(voice.raw) : fetch('audio/voice.mp3').then(r => r.arrayBuffer()).then(ab => (voice.raw = ab));
-  const map = voice.map ? Promise.resolve(voice.map) : fetch('audio/voice.json').then(r => r.json());
+  const raw = voice.raw ? Promise.resolve(voice.raw) : fetch(aud('voice.mp3')).then(r => r.arrayBuffer()).then(ab => (voice.raw = ab));
+  const map = voice.map ? Promise.resolve(voice.map) : fetch(aud('voice.json')).then(r => r.json());
   voice.loading = Promise.all([map, raw])
     .then(([m, ab]) => new Promise((res, rej) => ctx.decodeAudioData(ab.slice(0), res, rej)).then(buf => { voice.buf = buf; voice.map = m; voice.ctx = ctx; }))
     .catch(e => { console.log('voice', e); voice.loading = null; });
@@ -3201,7 +3319,7 @@ function overlayMode(m){
 }
 function btLoad(){
   if (bt.loading) return bt.loading;
-  bt.loading = Promise.all([fetch('audio/bleep.json').then(r => r.json()), fetch('audio/bleep.mp3').then(r => r.blob())])
+  bt.loading = Promise.all([fetch(aud('bleep.json')).then(r => r.json()), fetch(aud('bleep.mp3')).then(r => r.blob())])
     .then(([J, blob]) => {
       bt.J = J; bt.url = URL.createObjectURL(blob);
       bt.el = new Audio(); bt.el.setAttribute('playsinline', ''); bt.el.preload = 'auto'; bt.el.src = bt.url;
@@ -3386,14 +3504,17 @@ document.addEventListener('click', e => {
         const t = $('#runPaste').value, a = t.indexOf('{'), b = t.lastIndexOf('}');
         if (a < 0 || b < a) throw new Error('No run data found in that text');
         let o; try { o = JSON.parse(t.slice(a, b + 1)); } catch (e) { throw new Error("That block didn't paste completely. Copy it again"); }
-        const alias = { type: 'run_type', time: 'workout_time', hr: 'avg_hr', km: 'distance_km', cadence: 'cadence_spm', zone2: 'z2' }, form = $('#f'); let n = 0;
+        const alias = { type: 'run_type', time: 'workout_time', hr: 'avg_hr', km: 'distance_km', cadence: 'cadence_spm', zone2: 'z2', elev: 'elev_m', climb: 'elev_m', power: 'power_w', elapsed: 'elapsed_time' }, form = $('#f'), lost = []; let n = 0;
         if (o.date && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) throw new Error('The date needs to be YYYY-MM-DD');
-        Object.entries(o).forEach(([k, v]) => { k = alias[k] || k; const f = form.querySelector(`[name="${k}"]`); if (!f || v === null || v === undefined) return;
+        Object.entries(o).forEach(([k, v]) => { k = alias[k] || k; const f = form.querySelector(`[name="${k}"]`); if (v === null || v === undefined || v === '') return; if (!f) { if (!/^(run_type|surface|reps|mission|pace)$/.test(k)) lost.push(k); return; }
           f.value = Array.isArray(v) ? v.join('\n') : String(v); n++;
           if (k === 'date') { const dv = f.closest('.datef') && f.closest('.datef').querySelector('.dv'); if (dv) dv.textContent = fmtLong(v); } });
         const more = form.querySelector('details'); if (more) more.open = true;
         el.closest('details').open = false; form.scrollIntoView({ behavior: 'smooth' });
-        toast(n + ' fields filled. Check them, then Save run');
+        if (route === 'mlog') { mlForm(); if (o.surface) ML.sf = /tread/i.test(o.surface) ? 'Treadmill' : 'Road';
+          const km = num(ML.f.distance_km), sec = parseTime(ML.f.workout_time); if (ML.sf === 'Treadmill' && km && sec && ML.sp !== undefined) ML.sp = r1(km / sec * 3600);     // steady runs: the speed that was actually run
+          mlKeep(); render(); const d = $('#f details'); if (d) d.open = true; $('#f').scrollIntoView(); }
+        toast(lost.length ? n + ' filled, but nowhere to put: ' + lost.join(', ') : n + ' fields filled. Check them, then save', !!lost.length);
       } catch (err) { toast(err.message, true); }
       break; }
     case 'save-swim': saveSwim(); break;
@@ -3468,7 +3589,7 @@ document.addEventListener('blur', e => { if (e.target.type === 'date') onField(e
 $('#cadPreset').addEventListener('change', e => { cadStop(); cad.preset = Number(e.target.value); cad.reps = 0; cad.started = false; cad.done = false; cad.tgt = cadDefaultTarget(); cadUI(); $('#cadPhase').textContent = 'READY'; });
 
 /* ================= v12: report, targets, charts, plans, history ================= */
-const EASY = ['Taper', 'Race', 'Recovery', 'Deload', 'Medical'];
+const EASY = ['Taper', 'Race', 'Recovery', 'Deload', 'Stand down', 'Medical'];
 const HX = () => (B && B.history) || { sessions: [], lifts: [], runs: [], swims: [], benches: [], events: [], daily: [] };
 function mondayOf(d){ const t = new Date(d + 'T00:00:00'); t.setDate(t.getDate() - (t.getDay() + 6) % 7); return todayStr(t); }
 function planOn(date){
@@ -3534,19 +3655,30 @@ function weeksBack(n){ const m = mondayOf(todayStr()); return [...Array(n)].map(
 function weekIsEasy(mon){ const ps = (B.phases || []).filter(p => EASY.includes(p.phase)); return [...Array(7)].filter((_, i) => { const d = addDaysStr(mon, i); return ps.some(p => d >= p.start && d <= p.end); }).length >= 3; }
 
 /* ---------- automatic targets ---------- */
+const LAYOFF = 12;                                   // days without a lift before it counts as a break
+const lastLift = ex => { const L = HX().lifts.filter(x => x.ex === ex && doneSets(x).length).sort(byDate).pop(); return L ? L.date : ''; };
+// First session back after a break, or a light week: 10% lighter (15% after three weeks), in the steps the kit has. The target itself stays put.
+function easeFor(ex, w){
+  if (!num(w)) return null;
+  const last = lastLift(ex), gap = last ? daysBetweenStr(last, todayStr()) : 0, light = isLightWeek(mondayOf(todayStr()));
+  const cut = gap >= 21 ? 0.15 : gap >= LAYOFF || light ? 0.1 : 0; if (!cut) return null;
+  const step = stepFor(w, ex), k = Math.max(1, Math.round(w * cut / step)), to = Math.round((w - k * step) * 100) / 100;
+  return to > 0 ? { w: to, from: w, why: gap >= LAYOFF ? gap + ' days off' : 'light week' } : null;
+}
 const stepFor = (w, ex) => /\bdb\b|dumbbell/i.test((EX(ex).load_note || '') + ' ' + ex) ? 2 : w < 30 ? 1.25 : 2.5;
 function targetSuggestions(){
   const out = [], dis = store.get('cf_tgt_dismiss', {});
   // only judge a target on sessions done at that target: if the latest session was at a different
   // weight or rep target (the target has just changed), wait for a session at the new one
   const latest = ex => HX().lifts.filter(L => L.ex === ex && !EASY.includes(L.phase)).sort(byDate).pop();
+  const stale = L => daysBetweenStr(L.date, todayStr()) >= LAYOFF;      // after a break the next session is eased, not raised
   Object.values(B.targets || {}).forEach(t => {
     if (t.exercise && EX(t.exercise).measure === 'reps' && num(t.reps) !== '') {
       const lt = latest(t.exercise); if (lt && lt.tr !== num(t.reps)) return;
       const r = num(t.reps), cap = /sit[- ]?ups?/i.test(t.exercise) ? 25 : 0;
       const v = HX().lifts.filter(L => L.ex === t.exercise && !EASY.includes(L.phase) && L.tr === r).sort(byDate).map(L => ({ L, ok: liftClean(L, t) })).filter(x => x.ok !== null);
       if (!v.length) return;
-      const last = v[v.length - 1], key = t.exercise + '|' + last.L.date + '|r' + r; if (dis[key]) return;
+      const last = v[v.length - 1], key = t.exercise + '|' + last.L.date + '|r' + r; if (dis[key] || stale(last.L)) return;
       if (last.ok && (!cap || r < cap)) out.push({ ex: t.exercise, from: r, to: cap ? Math.min(cap, r + 2) : r + 2, dir: 'up', unit: 'reps', key, why: 'Every set clean at ' + r + ' reps on ' + fmtDay(last.L.date) });
       else if (last.ok && cap) out.push({ ex: t.exercise, from: r, to: r, dir: 'up', unit: 'reps', key, why: 'Clean at ' + cap + ' reps: stop adding reps and hold a plate on your chest instead' });
       else if (v.length >= 2 && !v[v.length - 2].ok) out.push({ ex: t.exercise, from: r, to: Math.max(1, r - 2), dir: 'down', unit: 'reps', key, why: 'Missed the target twice running (' + fmtDay(v[v.length - 2].L.date) + ', ' + fmtDay(last.L.date) + ')' });
@@ -3557,7 +3689,7 @@ function targetSuggestions(){
     const v = HX().lifts.filter(L => L.ex === t.exercise && !EASY.includes(L.phase) && L.tw === w).sort(byDate)
       .map(L => ({ L, ok: liftClean(L, t) })).filter(x => x.ok !== null);
     if (!v.length) return;
-    const last = v[v.length - 1], key = t.exercise + '|' + last.L.date + '|' + w; if (dis[key]) return;
+    const last = v[v.length - 1], key = t.exercise + '|' + last.L.date + '|' + w; if (dis[key] || stale(last.L)) return;
     const step = stepFor(w, t.exercise);
     if (last.ok) out.push({ ex: t.exercise, from: w, to: w + step, dir: 'up', key, why: 'Every set clean at ' + w + ' kg on ' + fmtDay(last.L.date) });
     else if (v.length >= 2 && !v[v.length - 2].ok) out.push({ ex: t.exercise, from: w, to: Math.max(0, w - step), dir: 'down', key, why: 'Missed the target twice running (' + fmtDay(v[v.length - 2].L.date) + ', ' + fmtDay(last.L.date) + ')' });
@@ -3565,14 +3697,10 @@ function targetSuggestions(){
   return out;
 }
 let sugCache = [];
+// weight changes are approved in the SITREP; other screens only point there
 function vSuggestions(){
-  sugCache = targetSuggestions();
-  if (!sugCache.length) return '';
-  return `<div class="label">Target changes to approve</div>` + sugCache.map((s, i) => `<div class="sug ${s.dir}">
-    <div class="row"><b>${esc(s.ex)}</b><span class="spacer"></span><span class="chip ${s.dir === 'up' ? 'cad' : 'nig'}">${s.dir === 'up' ? '▲ Go up' : '▼ Ease off'}</span></div>
-    <div class="small muted" style="margin:4px 0 8px">${esc(s.why)}. Taper and race weeks are ignored.</div>
-    <div class="row"><span class="num">${s.from} ${s.unit || 'kg'} →</span><input class="inp w" inputmode="decimal" id="sug${i}" value="${s.to}"><span class="unit">${s.unit || 'kg'}</span><span class="spacer"></span>
-      <button class="btn sm" data-a="tg-hold" data-v="${i}">Hold</button><button class="btn sm go" data-a="tg-ok" data-v="${i}">Approve</button></div></div>`).join('');
+  const n = targetSuggestions().length;
+  return n ? `<button class="mrow2 one" data-a="sit-open" data-v=""><span><b>${n} weight change${n > 1 ? 's' : ''} waiting</b><span>Approve or hold in the SITREP</span></span><span class="arr">→</span></button>` : '';
 }
 
 /* ---------- weekly report ---------- */
@@ -3600,7 +3728,7 @@ function weekData(mon){
   [...new Set(ents.map(e => e.k))].forEach(k => { const g = ents.filter(e => e.k === k); let spare = days.reduce((a, d) => a + doneOn(k, d), 0);
     g.forEach(e => { if (doneOn(k, e.r.d) > 0 && spare > 0) { e.st = 'hit'; spare--; } });
     g.forEach(e => { if (e.st) return; if (spare > 0) { e.st = 'moved'; spare--; } else e.st = e.r.d < today ? 'missed' : 'pending'; }); });
-  const past = dayRows.filter(r => !r.future);
+  const off = isStandDown(mon) || (!CAMPAIGN.off && isFobWeek(mon)); if (off) ents.forEach(e => { if (e.st === 'missed') e.st = 'off'; });
   const xpd = (B.progress && B.progress.xp_days) || {};
   const allDone = lifts.flatMap(doneSets);
   const judged = lifts.filter(L => L.tr !== null && doneSets(L).length);
@@ -3625,7 +3753,7 @@ function weekData(mon){
   const bwIn = bwAll.filter(inW), bwPrev = bwAll.filter(x => x.date < mon);
   const rp = ses.filter(s => s.rpe);
   return { mon, sun, days: dayRows, easy: weekIsEasy(mon), current: today >= mon && today <= sun,
-    planned: ents.length, hit: ents.filter(e => e.st === 'hit' || e.st === 'moved').length, missed: ents.filter(e => e.st === 'missed').map(e => weekdayOf(e.r.d) + ' ' + planLabel(e.it)),
+    planned: ents.filter(e => e.st !== 'off').length, done: ses.length + runs.length + swims.length + evs.length, off, hit: ents.filter(e => e.st === 'hit' || e.st === 'moved').length, missed: ents.filter(e => e.st === 'missed').map(e => weekdayOf(e.r.d) + ' ' + planLabel(e.it)),
     xp: days.reduce((a, d) => a + (xpd[d] || 0), 0), active: dayRows.filter(r => r.did.length || r.checkin).length,
     sets: allDone.length, splits: allDone.filter(s => s.split).length, skipped: lifts.filter(L => !doneSets(L).length).map(L => L.ex),
     clean: judged.filter(L => liftClean(L, B.targets[L.ex])).length, judged: judged.length,
@@ -3643,14 +3771,15 @@ function dayLine(r, text){
   if (miss.length) return { cls: 'miss', t: '✗ ' + lab(miss) + (text ? ' (missed)' : '') };
   if (pend.length) return { cls: 'fut', t: lab(pend) + ' (today)' };
   if (mov.length) return { cls: 'rest', t: lab(mov) + ': done another day' };
+  if (r.ent.some(e => e.st === 'off')) return { cls: 'rest', t: 'Stood down' };
   return { cls: 'rest', t: r.checkin ? '✓ Rest, checked in' : 'Rest' };
 }
 function weekOrders(w){
   const o = [], P = B.progress || {};
-  if (w.easy) o.push('This was a taper, race or recovery week: lighter numbers were the plan.');
+  if (w.off || w.easy) o.push(w.off ? 'Stood down: rest was the plan, so nothing counts as missed.' : isLightWeek(w.mon) ? 'Light week: lower numbers were the plan.' : 'This was a taper, race or recovery week: lighter numbers were the plan.');
   if (w.missed.length) o.push('Missed: ' + w.missed.join(', ') + '.');
   const sg = targetSuggestions(), up = sg.filter(s => s.dir === 'up').length, dn = sg.length - up;
-  if (up) o.push(up + ' target' + (up > 1 ? 's' : '') + ' ready to go up: approve below.');
+  if (up) o.push(up + ' target' + (up > 1 ? 's' : '') + ' ready to go up: approve in the SITREP.');
   if (dn) o.push(dn + ' target' + (dn > 1 ? 's' : '') + ' missed twice: consider easing off.');
   if (w.splits >= 3) o.push(w.splits + ' sets needed a mid-set rest. Hold those weights until the sets are unbroken.');
   const since = addDaysStr(w.sun, -28), rec = HX().lifts.filter(L => L.niggle && L.date >= since && L.date <= w.sun), cnt = {};
@@ -3658,7 +3787,7 @@ function weekOrders(w){
   Object.keys(cnt).filter(k => cnt[k] >= 2).forEach(k => o.push(k + ' has had a niggle ' + cnt[k] + ' times in 4 weeks: drop the load or swap it, and get it looked at if it persists.'));
   if (w.z2 && w.z2prev) { const d = Math.round(w.z2prev.pace - w.z2.pace);
     if (Math.abs(d) >= 5) o.push('Zone 2 pace ' + (d > 0 ? 'improved' : 'slowed') + ' by ' + Math.abs(d) + ' s/km against the previous 4 weeks' + (w.z2.hr && w.z2prev.hr ? ' (avg HR ' + w.z2.hr + ' vs ' + w.z2prev.hr + ')' : '') + '.'); }
-  if (w.current) (P.warnings || []).forEach(x => o.push(x.text));
+  if (w.current) (P.warnings || []).filter(x => x.type !== 'retest').forEach(x => o.push(x.text));
   if (w.current && P.next && P.next.xp_ok) { const t = P.next.tests.filter(x => !(x.met && x.fresh)).map(x => x.test.replace(' (RMC cadence)', '')); if (t.length) o.push('XP is enough for ' + P.next.rank + '. Tests still to pass: ' + t.join(', ') + '.'); }
   if (!o.length) o.push(w.hit >= w.planned && w.planned ? 'Full week, nothing flagged. Same again.' : 'Nothing flagged.');
   return o;
@@ -3685,11 +3814,11 @@ function vReport(){
   const dw = w.bw && w.bwPrev ? Math.round((w.bw - w.bwPrev) * 10) / 10 : null;
   const z = w.z2, zp = w.z2prev;
   return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>${pstrip('report', true)}
-  <div class="page-h"><h1>Weekly report</h1><div class="sub">${fmtDay(w.mon)} to ${fmtDay(w.sun)}${w.current ? ' · this week so far' : ''}${w.easy ? ' · taper / race / recovery' : ''}</div></div>
+  <div class="page-h"><h1>Weekly report</h1><div class="sub">${fmtDay(w.mon)} to ${fmtDay(w.sun)}${w.current ? ' · this week so far' : ''}${w.off ? ' · stood down' : isLightWeek(w.mon) ? ' · light week' : w.easy ? ' · taper / race / recovery' : ''}</div></div>
   <div class="row" style="margin-bottom:12px"><button class="btn sm" data-a="rep-nav" data-v="-1">← Earlier</button><span class="spacer"></span>${repOffset < 0 ? '<button class="btn sm" data-a="rep-nav" data-v="1">Later →</button>' : ''}</div>
-  <div class="stats">${stat('Planned sessions done', w.hit + ' / ' + w.planned)}${stat('XP earned', w.xp, w.active + ' of 7 days logged')}${stat('Streak now', (P.streak || 0) + ' days', 'best ' + (P.best_streak || 0))}${stat('Average effort', w.rpe === null ? '—' : w.rpe + ' / 10')}</div>
+  <div class="stats">${w.off ? stat('Sessions done', w.done) : stat('Planned sessions done', w.hit + ' / ' + w.planned)}${stat('XP earned', w.xp, w.active + ' of 7 days logged')}${stat('Streak now', (P.streak || 0) + ' days', 'best ' + (P.best_streak || 0))}${stat('Average effort', w.rpe === null ? '—' : w.rpe + ' / 10')}</div>
   <section><div class="label">Orders for next week</div><div class="card orders">${weekOrders(w).map(x => `<div>▸ ${esc(x)}</div>`).join('')}</div></section>
-  ${vSuggestions() ? `<section>${vSuggestions()}</section>` : ''}
+  ${w.current && vSuggestions() ? `<section>${vSuggestions()}</section>` : ''}
   <section><div class="label">Day by day</div><div class="card list" style="padding:4px 16px">${dayHtml}</div></section>
   <section><div class="label">Strength</div><div class="card list" style="padding:4px 16px">
     <div class="item"><span>Sets completed</span><b>${w.sets}</b></div>
@@ -3721,16 +3850,16 @@ const sitDone = () => store.get('cf_sit_done', '') === mondayOf(todayStr());
 function sitInit(){
   const mon = mondayOf(todayStr());
   if (sitDraft && sitDraft.mon === mon) return sitDraft;
-  sitDraft = { mon, days: DAYS.map((d, i) => { const date = addDaysStr(mon, i); return { day: d, date, plan: planOn(date) || 'Rest' }; }), usual: false };
+  sitDraft = { mon, gear: gearOf(mon), days: DAYS.map((d, i) => { const date = addDaysStr(mon, i); return { day: d, date, plan: planOn(date) || 'Rest' }; }) };
   return sitDraft;
 }
 // where each of this week's Frostline missions most likely lands
-function sitMissions(days){
-  if (CAMPAIGN.off) return { at: {}, loose: [] };
+function sitMissions(days, gear){
+  if (CAMPAIGN.off || gear === 'stand') return { at: {}, loose: [] };
   const S = campaignState(), mon = mondayOf(todayStr());
   const wi = S.started ? S.wi : (CAMPAIGN.start === mon ? 0 : -1);
   if (wi < 0 || S.ended || S.inFob) return { at: {}, loose: [] };
-  const ms = S.ms.filter(m => m.week === wi && m.kind !== 'test'), used = {}, at = {}, loose = [];
+  const ms = S.ms.filter(m => m.week === wi && m.kind !== 'test' && !(gear === 'light' && (m.kind === 'intervals' || m.kind === 'strides'))), used = {}, at = {}, loose = [];
   const fits = (m, p) => m.combat ? /event:/i.test(p) : m.kind === 'intervals' ? /interval/i.test(p) : m.kind === 'long' ? /long/i.test(p) : /run/i.test(p) && !/interval|long/i.test(p);
   ms.forEach(m => { const d = days.find(x => !used[x.date] && fits(m, x.plan)) || (m.kind !== 'intervals' && m.kind !== 'long' ? days.find(x => !used[x.date] && /run/i.test(x.plan) && !/interval/i.test(x.plan)) : null);
     if (d) { used[d.date] = 1; at[d.date] = m; } else loose.push(m); });
@@ -3759,39 +3888,45 @@ function vSitrep(){
   const stat = (k, v, s) => `<div class="sits"><span>${k}</span><b>${v}</b>${s ? `<em>${s}</em>` : ''}</div>`;
   // 01 last week
   const ratio = w.planned ? w.hit / w.planned : 1;
-  const verdict = isFobWeek(last) && !CAMPAIGN.off ? 'FOB week: rest, refit and recover. ' + (isFobWeek(mon) ? 'Missions resume ' + fmtDay(fobEnd()) + '.' : 'Fresh start from here.') : !w.planned && !w.active ? 'Quiet week: nothing was logged.' : ratio >= 1 ? 'Full week. Every planned session done.' : ratio >= 0.75 ? 'Solid week, with a gap or two.' : ratio >= 0.5 ? 'Patchy week. Tighten it up.' : 'Week lost. Reset and go again.';
+  const fobWk = !CAMPAIGN.off && isFobWeek(last), restWk = fobWk || isStandDown(last), lightWk = isLightWeek(last);
+  const verdict = fobWk ? 'FOB week: rest, refit and recover. ' + (isFobWeek(mon) ? 'Missions resume ' + fmtDay(fobEnd()) + '.' : 'Fresh start from here.')
+    : restWk ? 'Stood down. Nothing counted against you. Fresh start from here.' : lightWk && ratio >= 0.75 ? 'Light week, done as planned.' : !w.planned && !w.active ? 'Quiet week: nothing was logged.' : ratio >= 1 ? 'Full week. Every planned session done.' : ratio >= 0.75 ? 'Solid week, with a gap or two.' : ratio >= 0.5 ? 'Patchy week. Tighten it up.' : 'Week lost. Go LIGHT this week and rebuild.';
   const mc = {}; w.missed.forEach(x => { const k = x.replace(/^\w{3} /, ''); mc[k] = (mc[k] || 0) + 1; });
-  const missed = Object.keys(mc).length ? 'Missed: ' + Object.keys(mc).map(k => k + (mc[k] > 1 ? ' ×' + mc[k] : '')).join(', ') + '.' : '';
+  const missed = !restWk && Object.keys(mc).length ? 'Missed: ' + Object.keys(mc).map(k => k + (mc[k] > 1 ? ' ×' + mc[k] : '')).join(', ') + '.' : '';
   const orders = [missed].concat(weekOrders(w).filter(x => !/target|^Missed:/i.test(x) && !/^Full week|^Nothing flagged/.test(x))).filter(Boolean).slice(0, 4);
   let ops = '';
-  if (!CAMPAIGN.off) { const S = campaignState(), lw = S.started ? S.wi - 1 : -1;
+  if (!CAMPAIGN.off) { const S = campaignState(), lw = !S.started ? -1 : S.weeks[S.wi] < mon ? S.wi : S.wi - 1;      // a sector can run over more than one week
     const ms = lw >= 0 || S.ended ? S.ms.filter(m => m.week === (S.ended ? CAMPAIGN.weeks - 1 : lw)) : [];
     if (isFobWeek(last)) ops = `<div class="sitops"><div class="sitk">OP ${esc(CAMPAIGN.short)} // FOB</div><div class="sitm ok"><span>◆</span><b>${esc(CAMPAIGN.fob.name)}</b><em>Rest week, no missions</em></div></div>`;
-    else if (ms.length) ops = `<div class="sitops"><div class="sitk">OP ${esc(CAMPAIGN.short)} // SECTOR ${ms[0].week + 1}</div>${ms.map(m => `<div class="sitm ${m.done ? 'ok' : m.status === 'missed' ? 'ms' : ''}"><span>${m.done && m.grade ? GRADE[m.grade][0] : m.done ? '✓' : '✗'}</span><b>${esc(m.name)}</b><em>${m.done && m.grade ? GRADE[m.grade][1] : m.done ? 'Complete' : 'Missed'}</em></div>`).join('')}</div>`; }
+    else if (restWk) ops = '';
+    else if (ms.length) ops = `<div class="sitops"><div class="sitk">OP ${esc(CAMPAIGN.short)} // SECTOR ${ms[0].week + 1}</div>${ms.filter(m => m.done || !m.optional).map(m => `<div class="sitm ${m.done ? 'ok' : m.status === 'missed' ? 'ms' : ''}"><span>${m.done && m.grade ? GRADE[m.grade][0] : m.done ? '✓' : '✗'}</span><b>${esc(m.name)}</b><em>${m.done && m.grade ? GRADE[m.grade][1] : m.done ? 'Complete' : 'Missed'}</em></div>`).join('')}</div>`; }
   const ib = (B.inbody || []).filter(x => x.weight_kg), ibl = ib[ib.length - 1], ibp = ib[ib.length - 2];
   const dlt = (a, b, u) => a !== null && b !== null && a !== undefined && b !== undefined ? ` (${a - b > 0 ? '+' : ''}${Math.round((a - b) * 10) / 10}${u})` : '';
   const body = ibl && ibl.date >= addDaysStr(last, -7) ? `<div class="sitln">InBody ${esc(fmtDay(ibl.date))}: <b>${ibl.weight_kg} kg</b>${ibp ? dlt(ibl.weight_kg, ibp.weight_kg, '') : ''}${ibl.pbf_pct ? ` · <b>${ibl.pbf_pct}%</b> fat${ibp && ibp.pbf_pct ? dlt(ibl.pbf_pct, ibp.pbf_pct, '') : ''}` : ''}</div>` : '';
-  const s1 = `<div class="sitst">${stat('SESSIONS', w.planned ? w.hit + '/' + w.planned : w.hit || '0')}${stat('RUN', w.km + ' km', w.runs + ' run' + (w.runs === 1 ? '' : 's'))}${stat('XP', w.xp)}${stat('STREAK', P.streak || 0, 'days')}</div>
+  const s1 = `<div class="sitst">${stat('SESSIONS', restWk ? w.done : w.planned ? w.hit + '/' + w.planned : w.done)}${stat('RUN KM', w.km, w.runs + ' run' + (w.runs === 1 ? '' : 's'))}${stat('XP', w.xp)}${stat('STREAK', P.streak || 0, 'days')}</div>
     <div class="mlwhy">${esc(verdict)}</div>
     ${orders.length ? `<div class="sitord">${orders.map(x => `<div>▸ ${esc(x)}</div>`).join('')}</div>` : ''}
     ${ops}${body}${w.pbs.length ? `<div class="sitln">★ ${w.pbs.map(esc).join(' · ')}</div>` : ''}
     <button class="sitlink" data-a="sit-report">Full report ›</button>`;
   // 02 weights
-  sugCache = targetSuggestions();
+  const today0 = todayStr(); sugCache = targetSuggestions();
   const s2 = sugCache.length ? sugCache.map((s, i) => `<div class="sitw ${s.dir}"><div class="sitwh"><b>${esc(s.ex)}</b><span>${s.dir === 'up' ? '▲ UP' : '▼ EASE OFF'}</span></div>
       <div class="sitwy">${esc(s.why)}.</div>
       <div class="sitwr"><span>${s.from} →</span><input inputmode="decimal" id="sug${i}" value="${s.to}"><span>${s.unit || 'kg'}</span><i></i>
         <button class="sitb2" data-a="tg-hold" data-v="${i}">HOLD</button><button class="sitb2 go" data-a="tg-ok" data-v="${i}">APPLY</button></div></div>`).join('')
-    : '<div class="mlwhy">■ No changes due. Hold every weight this week.</div><div class="hint">A weight goes up after a session where every set hit the target.</div>';
+    : (() => { const ds = Object.keys(B.targets || {}).map(lastLift).filter(Boolean).sort(), gap = ds.length ? daysBetweenStr(ds[ds.length - 1], today0) : 0;
+      return st.gear === 'light' ? '<div class="mlwhy">▼ Light week: every session loads 10% lighter.</div><div class="hint">Your targets stay where they are and come back next week.</div>'
+        : gap >= LAYOFF ? `<div class="mlwhy">▼ ${gap} days since you last lifted: first sessions back load ${gap >= 21 ? 15 : 10}% lighter.</div><div class="hint">Your targets stay where they are and come back the session after.</div>`
+        : '<div class="mlwhy">■ No changes due. Hold every weight this week.</div><div class="hint">A weight goes up after a session where every set hit the target.</div>'; })();
   // 03 this week
-  const M = sitMissions(st.days), today = todayStr();
-  const usual = d => ((B.schedule || []).find(x => x.day === d.day) || {}).plan || 'Rest';
-  const s3 = `<div class="sitwk">${st.days.map((d, i) => { const items = planItems(d.plan).filter(x => !/^rest/i.test(x)), m = M.at[d.date], ch = d.plan !== usual(d);
+  const M = sitMissions(st.days, st.gear), today = todayStr(), usual = d => usualPlan(d.day), lit = gearLit(st.gear, st.days);
+  const hint = !CAMPAIGN.off && isFobWeek(mon) ? 'stand' : restWk || (w.planned >= 4 && ratio < 0.5) ? 'light' : '';
+  const s3 = `${vGear(lit, hint)}<div class="sitwk">${st.days.map((d, i) => { const items = planItems(d.plan).filter(x => !/^rest/i.test(x)), m = M.at[d.date], ch = d.plan !== usual(d);
       return `<button class="sitd ${d.date < today ? 'past' : ''} ${d.date === today ? 'now' : ''}" data-a="sit-day" data-v="${i}"><span class="sdn">${d.day.toUpperCase()}<em>${new Date(d.date + 'T00:00:00').getDate()}</em></span>
         <span class="sdp">${items.length ? items.map(x => `<i>${esc(itemInfo(x).label.replace(/^Rest day.*/, 'Rest'))}</i>`).join('') : '<i class="rest">Rest</i>'}${m ? `<b>→ ${esc(m.name.toUpperCase())}</b>` : ''}</span>
         <span class="sde">${ch ? '●' : '›'}</span></button>`; }).join('')}</div>
     ${M.loose.length ? `<div class="hint">No run day yet for: ${M.loose.map(m => esc(m.name)).join(', ')}.</div>` : ''}
-    <div class="hint">Tap a day to change it. Changes only apply to this week. ● marks a day that differs from your default week (Settings → Change default week).</div>`;
+    <div class="hint">Tap a day to change just that one. ● marks a change from your default week.</div>`;
   return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>
   <div class="mlog sit"><div class="eyebrow">COMMANDO FIT // WEEK OF ${esc(fmtDay(mon).toUpperCase())}</div>
     <div class="mlrhead">SITREP</div><h1 class="mlname">Monday briefing</h1>${sitDone() ? '<div class="mlwarn">Already confirmed this week. Changes save when you confirm again.</div>' : ''}
@@ -3799,20 +3934,19 @@ function vSitrep(){
     <button class="mlgo" data-a="sit-ok" style="margin-top:22px">CONFIRM ORDERS</button></div>`;
 }
 function sitSave(){
-  const st = sitInit(), today = todayStr(), usualOf = d => ((B.schedule || []).find(x => x.day === d.day) || {}).plan || 'Rest';
+  const st = sitInit(), today = todayStr();
   const inWeek = dt => dt >= st.mon && dt <= addDaysStr(st.mon, 6);
   const notes = {}; (B.overrides || []).forEach(o => { notes[o.date] = o.note || ''; });
-  let week = B.schedule || [];
-  if (st.usual) week = DAYS.map(day => { const d = st.days.find(x => x.day === day); return { day, plan: /(^|\+)\s*event:/i.test(d.plan) ? usualOf(d) : d.plan, note: ((B.schedule || []).find(x => x.day === day) || {}).note || '' }; });
+  const week = B.schedule || [];
   const usual = d => ((week.find(x => x.day === d.day) || {}).plan) || 'Rest';
   const keep = (B.overrides_all || B.overrides || []).filter(o => !inWeek(o.date)).map(o => ({ date: o.date, plan: o.plan, note: notes[o.date] || '' }));
   const mine = st.days.filter(d => d.plan !== usual(d)).map(d => ({ date: d.date, plan: d.plan, note: notes[d.date] || 'Set in the SITREP' }));
   const ov = keep.concat(mine).sort((a, b) => a.date < b.date ? -1 : 1);
-  submit('saveSchedule', { week, overrides: ov }, 'Week plan');
+  gearSave(st.mon, st.gear); submit('saveSchedule', { week, overrides: ov }, 'Week plan');
   B.schedule = week; B.overrides_all = ov.map(o => ({ date: o.date, plan: o.plan })); B.overrides = ov.filter(o => o.date >= today);
   store.set('barker_boot', B); store.set('cf_sit_done', st.mon); store.set('cf_sit_seen', st.mon); sitDraft = null;
   try { audio(); loadSfxB().then(() => { sfxB('hit', 0.3); setTimeout(() => sfxB('chirp', 0.07, 0.8), 220); }); } catch (e) {}
-  toast('Orders confirmed. Good week.'); go('home');
+  toast(st.gear === 'stand' ? 'Stood down. Rest up.' : 'Orders confirmed. Good week.'); go('home');
 }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a^="sit-"]'); if (!el) return;
@@ -3824,8 +3958,16 @@ document.addEventListener('click', e => {
     if (v === 'Rest') it = []; else it = it.includes(v) ? it.filter(x => x !== v) : it.concat([v]);
     d.plan = it.length ? it.join(' + ') : 'Rest'; openModal(sitPickHtml()); render(); }
   else if (a === 'sit-pickdone') { closeModal(); render(); }
-  else if (a === 'sit-usual') { sitInit().usual = !sitDraft.usual; render(); }
   else if (a === 'sit-ok') sitSave();
+});
+
+// the Full / Light / Stand down buttons, on the SITREP and on the WEEK screen
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a="gear"]'); if (!el) return; const v = el.dataset.v;
+  if (route === 'sitrep') { const st = sitInit(); st.gear = v; st.days = gearDays(st.days, v); }
+  else if (route === 'schedule') { wpInit(); wp.gear = v; wp.dirty = true; const mon = mondayOf(todayStr());
+    gearDays(DAYS.map((d, i) => ({ day: d, date: addDaysStr(mon, i), plan: wpPlan(addDaysStr(mon, i)) })), v).forEach(d => { if (d.plan === wp.usual[d.day]) delete wp.ov[d.date]; else wp.ov[d.date] = d.plan; }); }
+  render();
 });
 
 /* ---------- Week plan: this week (one-off changes) and usual week ---------- */
@@ -3833,7 +3975,7 @@ let wp = null, wpTab = 'week', wpOff = 0, wpPick = null;
 function wpInit(){
   if (wp) return wp;
   const notes = {}; (B.overrides || []).forEach(o => { notes[o.date] = o.note || ''; });
-  wp = { usual: {}, ov: {}, note: notes, dirty: false };
+  wp = { usual: {}, ov: {}, note: notes, dirty: false, gear: gearOf(mondayOf(todayStr())) };
   DAYS.forEach(d => { wp.usual[d] = ((B.schedule || []).find(x => x.day === d) || {}).plan || 'Rest'; });
   (B.overrides_all || B.overrides || []).forEach(o => { wp.ov[o.date] = o.plan || 'Rest'; });
   return wp;
@@ -3863,14 +4005,13 @@ function vSchedule(){
   let body;
   if (wpTab === 'week') {
     const days = DAYS.map((d, i) => { const date = addDaysStr(mon, i); return { day: d, date, plan: wpPlan(date) }; });
-    const M = wpOff === 0 ? sitMissions(days) : { at: {}, loose: [] };
-    const any = days.some(d => wp.ov[d.date] !== undefined && !/(^|\+\s*)event:/i.test(wp.ov[d.date]));
+    const M = wpOff === 0 ? sitMissions(days, wp.gear) : { at: {}, loose: [] };
     body = `<div class="wpnav1"><em>${esc(fmtDay(mon))} – ${esc(fmtDay(addDaysStr(mon, 6)))}</em></div>
+      ${wpOff === 0 ? vGear(gearLit(wp.gear, days)) : ''}
       <div class="sitwk">${days.map(d => row(d.date, d.day.toUpperCase(), new Date(d.date + 'T00:00:00').getDate(), d.plan, wp.ov[d.date] !== undefined && wp.ov[d.date] !== wp.usual[d.day],
         M.at[d.date] ? `<b>→ ${esc(M.at[d.date].name.toUpperCase())}</b>` : '', d.date < today, d.date === today)).join('')}</div>
       ${M.loose.length ? `<div class="hint">No run day yet for: ${M.loose.map(m => esc(m.name)).join(', ')}.</div>` : ''}
-      <div class="hint">Tap a day to change just that date. ● marks a change from your default week, which lives in Settings.</div>
-      ${any ? '<button class="sitlink" data-a="wp-resetwk">Reset this week to default ›</button>' : ''}`;
+      <div class="hint">Tap a day to change just that date. ● marks a change from your default week, which lives in Settings.</div>`;
   } else {
     body = `<div class="sitwk">${DAYS.map(d => row(d, d.toUpperCase(), '', wp.usual[d], false, '', false, false)).join('')}</div>
       <div class="hint">Every week starts from this. Use the WEEK button on Home or the Monday SITREP to change a single week.</div>`;
@@ -3886,7 +4027,7 @@ function wpSave(){
   const week = DAYS.map(d => ({ day: d, plan: wp.usual[d] || 'Rest', note: ((B.schedule || []).find(x => x.day === d) || {}).note || '' }));
   const ov = Object.keys(wp.ov).filter(dt => wp.ov[dt] !== wp.usual[weekdayOf(dt)] || /(^|\+\s*)event:/i.test(wp.ov[dt])).sort()
     .map(dt => ({ date: dt, plan: wp.ov[dt], note: wp.note[dt] || '' }));
-  submit('saveSchedule', { week, overrides: ov }, 'Week plan');
+  gearSave(mondayOf(today), wp.gear); submit('saveSchedule', { week, overrides: ov }, 'Week plan');
   B.schedule = week; B.overrides_all = ov.map(o => ({ date: o.date, plan: o.plan })); B.overrides = ov.filter(o => o.date >= today);
   store.set('barker_boot', B); wp = null; sitDraft = null; toast('Week plan saved'); goBack();
 }
@@ -3903,21 +4044,20 @@ document.addEventListener('click', e => {
     wp.dirty = true; openModal(wpPickHtml()); render(); }
   else if (a === 'wp-reset1') { delete wp.ov[wpPick.date]; wp.dirty = true; openModal(wpPickHtml()); render(); }
   else if (a === 'wp-done') { closeModal(); render(); }
-  else if (a === 'wp-resetwk') { const mon = addDaysStr(mondayOf(todayStr()), wpOff * 7);
-    for (let i = 0; i < 7; i++) { const dt = addDaysStr(mon, i); if (wp.ov[dt] !== undefined && !/(^|\+\s*)event:/i.test(wp.ov[dt])) delete wp.ov[dt]; }
-    wp.dirty = true; render(); }
   else if (a === 'wp-save') wpSave();
 });
 
-/* ---------- Water discipline: canteen gauge, daily target, anchors, streak ---------- */
-const WANCH = [['am', 'Commute bottle (AM)', 500], ['pm', 'Commute bottle (PM)', 500], ['cof', 'Glass with a coffee', 250, 3], ['gym', 'Gym bottle', 750]];
+/* ---------- Water discipline: canteen gauge, daily standard, streak ----------
+   Standard: about 21 ml per kg from drinks, which is 2 L for a 95 kg man (the European guideline for men is 2 L a day from drinks).
+   Half a litre more on training days, a litre on game days. A litre over the standard is above standard. */
 function waterTarget(date){
   const ib = (B.inbody || []).filter(x => num(x.weight_kg)).slice(-1)[0], w = ib ? num(ib.weight_kg) : (num((B.settings || {}).bodyweight) || 85);
-  let t = Math.round(w * 35 / 100) * 100, extra = 0;
-  const S = CAMPAIGN.off ? null : campaignState(), cm = S && S.ms.find(m => m.combat && m.combat.date === date);
-  planItems(planFor(date)).forEach(it => { if (/^event:/i.test(it) || cm) extra = Math.max(extra, 2000); else if (/long/i.test(it)) extra += 1000; else if (/^(run|swim)/i.test(it) || (B.templates && B.templates[it] && !/lunch/i.test(it))) extra += 500; });
-  return t + Math.min(2000, extra);
+  const S = CAMPAIGN.off ? null : campaignState(), items = planItems(planFor(date));
+  const game = items.some(x => /^event:/i.test(x)) || !!(S && S.ms.find(m => m.combat && m.combat.date === date));
+  return Math.max(1500, Math.round(w * 21 / 100) * 100) + (game ? 1000 : waterTrains(items) ? 500 : 0);
 }
+const waterTrains = items => items.some(x => /^(run|swim)/i.test(x) || (B.templates && B.templates[x] && B.templates[x].kind !== 'drill'));
+const WATER_ABOVE = 1000;
 function water(){
   const d = todayStr(); let W = store.get('cf_water', null);
   if (!W || W.date !== d) { const h = ((HX().water) || []).find(x => x.date === d);
@@ -3927,15 +4067,14 @@ function water(){
 let wTimer = null;
 function waterSave(W){ store.set('cf_water', W); clearTimeout(wTimer);
   wTimer = setTimeout(() => submit('saveWater', { date: W.date, ml: W.ml, target_ml: waterTarget(W.date), anchors: JSON.stringify(W.anchors) }, 'Water', true), 2500); }
-function waterAdd(ml, anchor){
-  const W = water(), t = waterTarget(W.date), was = W.ml >= t;
-  W.ml = Math.max(0, W.ml + ml); W.log.push([ml, anchor || '']);
-  if (anchor) W.anchors[anchor] = (W.anchors[anchor] || 0) + 1;
+function waterAdd(ml){
+  const W = water(), t = waterTarget(W.date), was = W.ml;
+  W.ml = Math.max(0, W.ml + ml); W.log.push([ml]);
   waterSave(W); try { audio(); loadSfxB().then(() => sfxB('chirp', 0.06, 1.3)); } catch (e) {}
-  if (!was && W.ml >= t) toast('Water target hit. +' + 10 + ' XP');
+  if (was < t && W.ml >= t) toast('Water standard met. +10 XP'); else if (was < t + WATER_ABOVE && W.ml >= t + WATER_ABOVE) toast('★ Above the standard');
 }
 function waterUndo(){ const W = water(), x = W.log.pop(); if (!x) return;
-  W.ml = Math.max(0, W.ml - x[0]); if (x[1]) W.anchors[x[1]] = Math.max(0, (W.anchors[x[1]] || 1) - 1); waterSave(W); }
+  W.ml = Math.max(0, W.ml - x[0]); waterSave(W); }
 function waterDays(){ const W = water(), m = {}; ((HX().water) || []).forEach(x => { m[x.date] = x; }); m[W.date] = { date: W.date, ml: W.ml, target: waterTarget(W.date) }; return m; }
 function waterStreak(){ const m = waterDays(), today = todayStr(); let d = today, n = 0;
   if (!(m[d] && m[d].target && m[d].ml >= m[d].target)) d = addDaysStr(d, -1);
@@ -3950,26 +4089,24 @@ const CANTEEN = '<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M6 1h4v2.5
 const L1 = ml => (ml / 1000).toFixed(1);
 function vWaterStrip(){
   if (!B.progress) return '';
-  const W = water(), t = waterTarget(W.date), pace = waterPace(t), pct = Math.min(100, W.ml / t * 100), ok = W.ml >= t, behind = !ok && !waterLate() && W.ml < pace - 250;
-  return `<div class="wstrip ${ok ? 'ok' : behind ? 'low' : ''}"><button class="wmain" data-a="water-open">${CANTEEN}<b>${L1(W.ml)}<em>/${L1(t)} L</em></b>
+  const W = water(), t = waterTarget(W.date), pace = waterPace(t), pct = Math.min(100, W.ml / t * 100), ok = W.ml >= t, star = W.ml >= t + WATER_ABOVE, behind = !ok && !waterLate() && W.ml < pace - 250;
+  return `<div class="wstrip ${ok ? 'ok' : behind ? 'low' : ''}"><button class="wmain" data-a="water-open">${CANTEEN}<b>${star ? '★ ' : ''}${L1(W.ml)}<em>/${L1(t)} L</em></b>
     <span class="wbar"><i style="width:${pct}%"></i><s style="left:${Math.min(100, pace / t * 100)}%"></s></span></button>
     <button class="wadd" data-a="water-add" data-v="500">+500</button></div>`;
 }
 function waterSheet(){
-  const W = water(), t = waterTarget(W.date), pace = waterPace(t), m = waterDays(), today = todayStr(), plan = planItems(planFor(today));
-  const training = plan.some(x => /^(run|swim|event)/i.test(x) || (B.templates && B.templates[x] && !/lunch/i.test(x)));
-  const anchors = WANCH.filter(a => a[0] !== 'gym' || training).map(([k, lab, ml, max]) => { const n = W.anchors[k] || 0, full = n >= (max || 1);
-    return `<button class="wanc ${n ? 'on' : ''}" data-a="water-anc" data-v="${k}" ${full ? 'disabled' : ''}><span>${n ? '✓' + (max ? ' ' + n + '/' + max : '') : '+'}</span>${esc(lab)}<em>${ml} ml</em></button>`; }).join('');
+  const W = water(), t = waterTarget(W.date), up = t + WATER_ABOVE, pace = waterPace(t), m = waterDays(), today = todayStr(), items = planItems(planFor(today));
   const days = [...Array(7)].map((_, i) => { const d = addDaysStr(today, i - 6), x = m[d], hit = x && x.target && x.ml >= x.target;
-    return `<span class="wd ${hit ? 'hit' : x && x.ml ? 'part' : ''} ${d === today ? 'now' : ''}"><i></i>${'MTWTFSS'[(new Date(d + 'T00:00:00').getDay() + 6) % 7]}</span>`; }).join('');
-  const st = waterStreak(), msg = W.ml >= t ? 'Target hit. Anything more is a bonus.' : waterLate() ? 'Stop for the night: sips only, so it doesn\'t wreck your sleep. Front-load tomorrow.' : W.ml < pace - 250 ? `Behind pace: aim for ${L1(pace)} L by now. A bottle sorts it.` : 'On pace. Keep sipping.';
+    return `<span class="wtd ${hit ? 'hit' : x && x.ml ? 'part' : ''} ${d === today ? 'now' : ''}"><i>${hit && x.ml >= x.target + WATER_ABOVE ? '★' : ''}</i>${'MTWTFSS'[(new Date(d + 'T00:00:00').getDay() + 6) % 7]}</span>`; }).join('');
+  const st = waterStreak(), msg = W.ml >= up ? 'Above the standard. That\'s plenty for today.' : W.ml >= t ? 'Standard met. Anything more is a bonus.' : waterLate() ? 'Stop for the night: sips only, so it doesn\'t wreck your sleep. Front-load tomorrow.' : W.ml < pace - 750 ? `Behind: the mark is at ${L1(pace)} L. A glass an hour from here, not all at once.` : W.ml < pace - 250 ? `Behind pace: aim for ${L1(pace)} L by now. A bottle sorts it.` : 'On pace. Keep sipping.';
   return `<div class="wsheet"><div class="eyebrow">WATER DISCIPLINE</div>
     <div class="wbig">${CANTEEN}<b>${L1(W.ml)}</b><em>/ ${L1(t)} L</em></div>
     <div class="wbar big"><i style="width:${Math.min(100, W.ml / t * 100)}%"></i><s style="left:${Math.min(100, pace / t * 100)}%"></s></div>
-    <div class="hint">${esc(msg)} Target: 35 ml per kg${t > Math.round(((B.inbody || []).filter(x => num(x.weight_kg)).slice(-1)[0] || {}).weight_kg * 35 / 100) * 100 ? ', plus extra for today\'s training' : ''}.</div>
+    <div class="hint">${esc(msg)}</div>
+    <div class="mlspd wstd"><label><span>STANDARD</span><b>${L1(t)} L</b><em>${items.some(x => /^event:/i.test(x)) ? 'game day' : waterTrains(items) ? 'training day' : 'rest day'}</em></label><label><span>ABOVE ★</span><b>${L1(up)} L</b><em>from any drink but alcohol</em></label></div>
     <div class="wbtns"><button class="btn" data-a="water-add" data-v="250">+250</button><button class="btn go" data-a="water-add" data-v="500">+500</button><button class="btn" data-a="water-add" data-v="750">+750</button></div>
-    <div class="label" style="margin-top:14px">Anchors</div><div class="wancs">${anchors}</div>
-    <div class="wfoot"><div class="wdays">${days}</div><div class="wst">${st ? `<b>${st}</b> day${st > 1 ? 's' : ''} on target` : 'Hit today to start a streak'}</div></div>
+    <div class="hint">Easy wins: a bottle on each commute, a glass with every coffee, a bottle at the gym.</div>
+    <div class="wfoot"><div class="wdays">${days}</div><div class="wst">${st ? `<b>${st}</b> day${st > 1 ? 's' : ''} at standard` : 'Hit today to start a streak'}</div></div>
     <div class="two" style="margin-top:12px"><button class="btn block" data-a="water-undo" ${W.log.length ? '' : 'disabled'}>Undo last</button><button class="btn block" data-a="water-close">Done</button></div></div>`;
 }
 document.addEventListener('click', e => {
@@ -3978,7 +4115,6 @@ document.addEventListener('click', e => {
   if (a === 'water-open') return openModal(waterSheet());
   if (a === 'water-close') { closeModal(); return render(); }
   if (a === 'water-add') waterAdd(Number(v));
-  else if (a === 'water-anc') { const A = WANCH.find(x => x[0] === v); waterAdd(A[2], v); }
   else if (a === 'water-undo') waterUndo();
   if (open) openModal(waterSheet()); if (route === 'home') { const y = scrollY; render(); scrollTo(0, y); }
 });
@@ -4055,11 +4191,11 @@ function vPlans(){
   <section><div class="label">Session plans</div>${T.map(t => `<button class="srow" data-a="pl-edit" data-v="${esc(t.name)}"><div><b>${esc(t.name)}</b><span>${t.kind === 'circuit' ? t.rounds + ' rounds · ' : ''}${t.items.map(i => esc(i.exercise)).join(', ')}</span></div><span class="arr">✎</span></button>`).join('')}
     <button class="btn block" data-a="pl-new">+ New session plan</button></section>
   <section><div class="label">Training phases</div>
-    ${ph.length ? `<div class="card list" style="padding:4px 16px;margin-bottom:10px">${ph.map((p, i) => `<div class="item"><span><b>${esc(p.phase)}</b> <span class="muted small">${fmtDay(p.start)} to ${fmtDay(p.end)}</span></span><button class="mini" data-a="ph2-del" data-v="${esc(p.start)}">✕</button></div>`).join('')}</div>` : ''}
+    ${ph.length ? `<div class="card list" style="padding:4px 16px;margin-bottom:10px">${ph.map((p, i) => `<div class="item"><span><b>${esc(p.phase)}</b> <span class="muted small">${fmtDay(p.start)} to ${fmtDay(p.end)}</span></span><button class="mini" data-a="ph2-del" data-v="${esc(p.start + '|' + p.end + '|' + p.phase)}">✕</button></div>`).join('')}</div>` : ''}
     <div class="form"><div class="two"><div class="f"><label>From</label>${dateField('id="phFrom"')}</div><div class="f"><label>To</label>${dateField('id="phTo"', addDaysStr(todayStr(), 6))}</div></div>
-      <div class="f"><label>Phase</label><select id="phType">${opt(['Recovery', 'Deload', 'Taper', 'Race', 'Build', 'Medical'], 'Recovery')}</select></div>
+      <div class="f"><label>Phase</label><select id="phType">${opt(['Stand down', 'Recovery', 'Deload', 'Taper', 'Race', 'Build', 'Medical'], 'Stand down')}</select></div>
       <button class="btn block" type="button" data-a="ph2-add">Add phase</button></div>
-    <div class="hint">Anything outside these dates counts as Build. Taper, Race, Recovery and Deload weeks are shaded on charts, ignored for target changes, and don't count against your rank.</div></section>
+    <div class="hint">Anything outside these dates counts as Build. Stand down holds the streak, stops the rank clock and moves the missions back, so use it for a longer break. The others are shaded on charts, ignored for weight changes, and don't count against your rank.</div></section>
   <section><div class="label">Schedule</div><button class="btn block" data-a="go" data-v="defweek">Change default week</button></section>`;
 }
 function draftFrom(t){
@@ -4138,7 +4274,7 @@ function vHistory(){
   ${all.length > histLimit ? '<section><button class="btn block" data-a="hi-more">Show more</button></section>' : ''}`;
 }
 const HMATCH = e => e.k === 'session' ? { tab: 'Sessions', match: { session_id: e.id } } : e.k === 'run' ? { tab: 'Runs', match: { run_id: e.id } } : e.k === 'swim' ? { tab: 'Swims', match: { swim_id: e.id } }
-  : e.k === 'bench' ? { tab: 'Benchmarks', match: { date: e.date, test: e.ref.test, logged_at: e.ref.logged_at } } : e.k === 'event' ? { tab: 'Events', match: { date: e.date, name: e.ref.name } }
+  : e.k === 'bench' ? { tab: 'Benchmarks', match: { date: e.date, test: e.ref.test, logged_at: e.ref.logged_at } } : e.k === 'event' ? { tab: 'Events', match: Object.assign({ date: e.date, name: e.ref.name }, e.ref.logged_at ? { logged_at: e.ref.logged_at } : {}) }
   : e.k === 'daily' ? { tab: 'Daily', match: { date: e.date } } : { tab: 'InBody', match: { date: e.date } };
 function histModal(e){
   histOpen = e; const r = e.ref; let body = '', canSave = true;
@@ -4196,6 +4332,7 @@ function histSave(){
 }
 function histDelete(){
   const e = histOpen, m = HMATCH(e), h = HX();
+  if (e.k === 'event' && (B.api || 0) < NEED_API && h.events.filter(x => x.date === e.date && x.name === e.ref.name).length > 1) return toast('This one is doubled. Leave it: the new script merges the two.', true);
   confirmBox('Delete ' + e.t + '?', fmtLong(e.date) + '. This removes it from your sheet and can\'t be undone.', 'Delete', () => {
     submit('deleteEntry', m, e.t + ' delete');
     const drop = (arr, f) => { const i = arr.findIndex(f); if (i >= 0) arr.splice(i, 1); };
@@ -4225,7 +4362,7 @@ fetch('photos/photos.json').then(r => r.ok ? r.json() : []).then(list => Promise
   .then(ok => { photos = ok.filter(Boolean); store.set('cf_photos', photos); if (['home', 'rank', 'bench', 'report', 'progress', 'run', 'swim'].includes(route) && B) render(); }).catch(() => {});
 function vHero(){
   const day = Math.floor(new Date(todayStr() + 'T00:00:00').getTime() / 864e5), s = SPIRIT[day % SPIRIT.length], hp = photos.filter(x => !x.use || x.use === 'hero' || x.hero), p = hp.length ? hp[day % hp.length] : null, q = s[2][Math.floor(day / SPIRIT.length) % s[2].length];
-  return `<div class="photo ${p ? '' : 'nophoto'}" ${p ? `style="background-image:linear-gradient(180deg,rgba(10,11,10,.15) 0%,rgba(10,11,10,.2) 45%,rgba(10,11,10,.92) 100%),url('photos/${encodeURI(p.file)}');background-position:${esc(p.pos || 'center 30%')}"` : ''}>
+  return `<div class="photo ${p ? '' : 'nophoto'}" ${p ? `style="background-image:linear-gradient(90deg,rgba(10,11,10,.5) 0%,rgba(10,11,10,0) 62%),linear-gradient(180deg,rgba(10,11,10,.15) 0%,rgba(10,11,10,.2) 45%,rgba(10,11,10,.92) 100%),url('photos/${encodeURI(p.file)}');background-position:${esc(p.pos || 'center 30%')}"` : ''}>
     <div class="pe">${esc(s[0])}</div><div class="pw">${esc(s[1])}</div><div class="pq">${esc(q)}</div>${p && p.credit ? `<div class="pc">${esc(p.credit)}</div>` : ''}</div>`;
 }
 function photoFor(use){ return photos.find(x => x.use === use) || null; }
@@ -4261,16 +4398,21 @@ function rankNotice2(){
 
 /* ---------- updates and backup ---------- */
 let updateReady = false;
+// drops the saved app files only: audio, photos and fonts stay on the phone
 async function doUpdate(){
   toast('Checking for an update…');
+  try { const r = await fetch('sw.js', { cache: 'no-store' }); if (!r.ok) throw new Error('none'); } catch (e) { return toast('That needs signal. Try again in a bit.', true); }
   try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) {}
-  try { const keys = await caches.keys(); await Promise.all(keys.filter(k => !/fonts/.test(k)).map(k => caches.delete(k))); } catch (e) {}
+  try { const keys = await caches.keys(); await Promise.all(keys.filter(k => k.indexOf(window.LOCAL ? 'cff-v' : 'cf-v') === 0).map(k => caches.delete(k))); } catch (e) {}
   location.reload();
 }
+// the page is often already the new version by the time the update finishes installing: only offer it if it is not.
+// The short wait lets the new worker take over first.
+function newerThanThis(){ return new Promise(r => setTimeout(r, 3000)).then(() => fetch('sw.js', { cache: 'no-store' })).then(r => r.text()).then(t => { const v = (t.match(/VERSION = '\w+-v(\d+)/) || [])[1]; return !v || Number(v) > Number((APP_VERSION.match(/v(\d+)/) || [])[1]); }).catch(() => true); }
 function watchUpdates(reg){
   if (!reg) return;
   reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return;
-    w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) { updateReady = true; if (route === 'home') render(); } }); });
+    w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) newerThanThis().then(yes => { if (yes) { updateReady = true; if (route === 'home') render(); } }); }); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
 }
 
@@ -4315,7 +4457,7 @@ document.addEventListener('click', e => {
     case 'ph2-add': { const from = $('#phFrom').value, to = $('#phTo').value; if (!from || !to || to < from) return toast('Check the dates', true);
       B.phases = (B.phases || []).concat([{ start: from, end: to, phase: $('#phType').value, notes: '' }]); submit('savePhases', { phases: B.phases }, 'Phases');
       store.set('barker_boot', B); render(); break; }
-    case 'ph2-del': B.phases = (B.phases || []).filter(p => p.start !== v); submit('savePhases', { phases: B.phases }, 'Phases'); store.set('barker_boot', B); render(); break;
+    case 'ph2-del': B.phases = (B.phases || []).filter(p => p.start + '|' + p.end + '|' + p.phase !== v); submit('savePhases', { phases: B.phases }, 'Phases'); store.set('barker_boot', B); render(); break;
     case 'hi-open': histModal(histCache[Number(v)]); break;
     case 'hi-more': histLimit += 40; render(); break;
     case 'hi-save': histSave(); break;
@@ -4379,6 +4521,8 @@ if (window.visualViewport) {
 /* ================= boot ================= */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(e => console.log('sw', e));
+  // once the app has settled, make sure the app itself and the voice cues are saved on the phone
+  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
 }
 window.addEventListener('offline', updateSync);
 let drawnDay = todayStr();
